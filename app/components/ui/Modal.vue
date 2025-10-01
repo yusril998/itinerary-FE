@@ -1,0 +1,129 @@
+<template>
+  <div
+    v-if="modelValue"
+    class="fixed inset-0 z-50 flex items-center justify-center"
+  >
+    <!-- Overlay blur -->
+    <div
+      class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
+      @click="handleOutsideClick"
+    ></div>
+
+    <!-- Modal Content -->
+    <div
+      class="relative bg-white rounded-xl shadow-lg"
+      :class="widthClass"
+      :data-aos="animation"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="title || 'Modal dialog'"
+    >
+      <!-- Header -->
+      <div v-if="isHeader" class="flex justify-between items-center p-4">
+        <h3 class="heading-xs font-semibold text-on-surface">
+          {{ title }}
+        </h3>
+        <button
+          v-if="showCloseButton"
+          class="text-[20px] leading-none text-on-surface hover:text-primary"
+          @click="closeModal"
+          aria-label="Close dialog"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Default slot (content) -->
+      <slot />
+
+      <!-- Footer -->
+      <div
+        v-if="isFooter"
+        class="grid grid-cols-2 gap-4 border-t border-outline rounded-b-xl mx-6 py-6 bg-white"
+      >
+        <UiButton
+          :button-type="'primary-outline'"
+          text="Cancel"
+          @click="closeModal"
+        />
+        <UiButton
+          :button-type="'primary'"
+          text="Button"
+          @click="$emit('confirm')"
+        />
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { watch, onMounted, onBeforeUnmount } from "vue";
+
+const props = defineProps({
+  modelValue: {
+    type: Boolean,
+    required: true,
+  },
+  title: {
+    type: String,
+    default: "",
+  },
+  isHeader: {
+    type: Boolean,
+    default: true,
+  },
+  isFooter: {
+    type: Boolean,
+    default: true,
+  },
+  showCloseButton: {
+    type: Boolean,
+    default: true,
+  },
+  widthClass: {
+    type: String,
+    default: "max-w-2xl",
+  },
+  closeOnOutsideClick: {
+    type: Boolean,
+    default: true,
+  },
+  animation: {
+    type: String,
+    default: "zoom-in",
+  },
+});
+
+const emit = defineEmits(["update:modelValue", "confirm"]);
+
+const closeModal = () => {
+  emit("update:modelValue", false);
+};
+
+const handleOutsideClick = () => {
+  if (props.closeOnOutsideClick) closeModal();
+};
+
+// 🚀 Disable body scroll ketika modal terbuka
+watch(
+  () => props.modelValue,
+  (val) => {
+    if (typeof document !== "undefined") {
+      document.body.style.overflow = val ? "hidden" : "";
+    }
+  },
+  { immediate: true }
+);
+
+onMounted(() => {
+  if (typeof document !== "undefined") {
+    document.body.style.overflow = props.modelValue ? "hidden" : "";
+  }
+});
+
+onBeforeUnmount(() => {
+  if (typeof document !== "undefined") {
+    document.body.style.overflow = "";
+  }
+});
+</script>
