@@ -20,48 +20,19 @@
   </button>
 </template>
 
-<script setup lang="ts">
-import type { Component } from "vue";
+<script setup>
 import { computed } from "vue";
 import { ArrowRight02Icon, ArrowLeftIcon } from "@hugeicons/core-free-icons";
 
-type ButtonSize = "small" | "large";
-type ButtonType =
-  | "primary"
-  | "primary-outline"
-  | "primary-none"
-  | "black"
-  | "black-outline"
-  | "black-none"
-  | "disable"
-  | "disable-none";
-type IconPosition = "left" | "right";
-
-const props = withDefaults(
-  defineProps<{
-    size?: ButtonSize;
-    text?: string;
-    buttonType?: ButtonType;
-    icon?: Component; // optional custom icon
-    iconPosition?: IconPosition;
-  }>(),
-  {
-    size: "large",
-    text: "status",
-    buttonType: "primary",
-    icon: undefined,
-    iconPosition: undefined,
-  }
-);
-
 const baseClass =
-  "rounded-full border flex items-center cursor-pointer justify-center gap-2  duration-300";
-const sizeClasses: Record<ButtonSize, string> = {
+  "rounded-full border flex items-center cursor-pointer justify-center gap-2 duration-300";
+
+const sizeClasses = {
   small: "h-[36px] px-4 text-xs-bold",
   large: "h-[48px] px-5 text-s-bold",
 };
 
-const typeClasses: Record<ButtonType, string> = {
+const typeClasses = {
   primary:
     "border-primary bg-primary text-white hover:bg-primary-surface hover:text-primary",
   "primary-outline":
@@ -76,15 +47,49 @@ const typeClasses: Record<ButtonType, string> = {
   "disable-none": "border-none text-surface cursor-not-allowed",
 };
 
+const props = defineProps({
+  size: {
+    type: String,
+    default: "large",
+    validator: (val) => ["small", "large"].includes(val),
+  },
+  text: {
+    type: String,
+    default: "status",
+  },
+  buttonType: {
+    type: String,
+    default: "primary",
+    validator: (val) =>
+      [
+        "primary",
+        "primary-outline",
+        "primary-none",
+        "black",
+        "black-outline",
+        "black-none",
+        "disable",
+        "disable-none",
+      ].includes(val),
+  },
+  icon: {
+    type: Object, // bisa component apa saja
+    default: undefined,
+  },
+  iconPosition: {
+    type: String,
+    default: undefined,
+    validator: (val) => ["left", "right", undefined].includes(val),
+  },
+});
+
 // ✅ logika: kalau ada custom icon → pakai itu
 // kalau tidak ada, tapi ada iconPosition → pakai default arrow sesuai posisi
 // kalau keduanya kosong → undefined
-const resolvedIcon = computed<Component | undefined>(() => {
+const resolvedIcon = computed(() => {
   if (props.icon) return props.icon;
   if (props.iconPosition === "left") return ArrowLeftIcon;
   if (props.iconPosition === "right") return ArrowRight02Icon;
   return undefined;
 });
 </script>
-
-<style lang="scss" scoped></style>

@@ -76,24 +76,34 @@
   </label>
 </template>
 
-<script setup lang="ts">
-const props = withDefaults(
-  defineProps<{
-    modelValue: boolean;
-    label: string;
-    description?: string;
-    name?: string;
-    disabled?: boolean;
-    indeterminate?: boolean;
-  }>(),
-  {
-    name: "checkbox", // ✅ default value
-    disabled: false,
-    indeterminate: false,
-  }
-);
+<script setup>
+const props = defineProps({
+  modelValue: {
+    type: Boolean,
+    required: true,
+  },
+  label: {
+    type: String,
+    required: true,
+    validator: (v) => typeof v === "string" && v.trim().length > 0,
+  },
+  description: {
+    type: String,
+    default: undefined,
+  },
+  name: {
+    type: String,
+    default: "checkbox",
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+  indeterminate: {
+    type: Boolean,
+    default: false,
+  },
+});
 
-defineEmits<{
-  (e: "update:modelValue", value: boolean): void;
-}>();
+const emit = defineEmits(["update:modelValue"]);
 </script>

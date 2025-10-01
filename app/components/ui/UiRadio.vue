@@ -20,6 +20,9 @@
     <span
       class="relative flex items-center justify-center w-5 h-5 rounded-full border"
       :class="[disabled ? 'border-surface bg-outline' : 'border-primary']"
+      role="radio"
+      :aria-checked="modelValue === value"
+      :aria-disabled="disabled"
     >
       <!-- Bulatan isi -->
       <span
@@ -48,17 +51,34 @@
   </label>
 </template>
 
-<script setup lang="ts">
-defineProps<{
-  modelValue: string | number | boolean;
-  value: string | number | boolean;
-  label: string;
-  description?: string;
-  name: string;
-  disabled?: boolean;
-}>();
+<script setup>
+const props = defineProps({
+  modelValue: {
+    type: [String, Number, Boolean],
+    required: true,
+  },
+  value: {
+    type: [String, Number, Boolean],
+    required: true,
+  },
+  label: {
+    type: String,
+    required: true,
+    validator: (v) => typeof v === "string" && v.trim().length > 0,
+  },
+  description: {
+    type: String,
+    default: undefined,
+  },
+  name: {
+    type: String,
+    default: "radio",
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+});
 
-defineEmits<{
-  (e: "update:modelValue", value: string | number | boolean): void;
-}>();
+const emit = defineEmits(["update:modelValue"]);
 </script>

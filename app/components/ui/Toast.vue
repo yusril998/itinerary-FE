@@ -1,17 +1,17 @@
-<script setup lang="ts">
+<script setup>
 import { AlertCircleIcon, Cancel01Icon } from "@hugeicons/core-free-icons";
 
-// 🔥 pakai withDefaults untuk kasih default value
-const props = withDefaults(
-  defineProps<{
-    text?: string;
-    toastType?: "danger" | "info" | "success" | "warning";
-  }>(),
-  {
-    text: "text",
-    toastType: "danger",
-  }
-);
+const props = defineProps({
+  text: {
+    type: String,
+    default: "text",
+  },
+  toastType: {
+    type: String,
+    default: "danger",
+    validator: (val) => ["danger", "info", "success", "warning"].includes(val),
+  },
+});
 
 const baseClass =
   "py-2 px-3 rounded-lg flex items-center justify-between max-w-[335px] border";

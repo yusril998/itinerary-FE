@@ -14,6 +14,9 @@
       class="relative bg-white rounded-xl shadow-lg"
       :class="widthClass"
       :data-aos="animation"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="title || 'Modal dialog'"
     >
       <!-- Header -->
       <div v-if="isHeader" class="flex justify-between items-center p-4">
@@ -24,6 +27,7 @@
           v-if="showCloseButton"
           class="text-[20px] leading-none text-on-surface hover:text-primary"
           @click="closeModal"
+          aria-label="Close dialog"
         >
           ✕
         </button>
@@ -52,35 +56,45 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { watch, onMounted, onBeforeUnmount } from "vue";
 
-const props = withDefaults(
-  defineProps<{
-    modelValue: boolean;
-    title?: string;
-    isHeader?: boolean;
-    isFooter?: boolean;
-    showCloseButton?: boolean;
-    widthClass?: string;
-    closeOnOutsideClick?: boolean;
-    animation?: string;
-  }>(),
-  {
-    title: "",
-    isHeader: true,
-    isFooter: true,
-    showCloseButton: true,
-    widthClass: "max-w-2xl",
-    closeOnOutsideClick: true,
-    animation: "zoom-in",
-  }
-);
+const props = defineProps({
+  modelValue: {
+    type: Boolean,
+    required: true,
+  },
+  title: {
+    type: String,
+    default: "",
+  },
+  isHeader: {
+    type: Boolean,
+    default: true,
+  },
+  isFooter: {
+    type: Boolean,
+    default: true,
+  },
+  showCloseButton: {
+    type: Boolean,
+    default: true,
+  },
+  widthClass: {
+    type: String,
+    default: "max-w-2xl",
+  },
+  closeOnOutsideClick: {
+    type: Boolean,
+    default: true,
+  },
+  animation: {
+    type: String,
+    default: "zoom-in",
+  },
+});
 
-const emit = defineEmits<{
-  (e: "update:modelValue", value: boolean): void;
-  (e: "confirm"): void;
-}>();
+const emit = defineEmits(["update:modelValue", "confirm"]);
 
 const closeModal = () => {
   emit("update:modelValue", false);
