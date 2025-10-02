@@ -226,7 +226,6 @@
 </template>
 
 <script setup>
-import ModalAction from "~/components/global/ModalAction.vue";
 definePageMeta({ layout: "default" });
 
 const selected = ref("option1");

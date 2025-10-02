@@ -1,99 +1,60 @@
-// composables/useAuth.js
-import { useSession } from "~/composables/useSession";
+import { useNuxtApp } from "nuxt/app";
+import { ref, computed } from "vue";
 
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export function useAuth() {
+  const { $api } = useNuxtApp();
+  // Register
+  const firstname = ref("");
+  const lastname = ref("");
 
-const validateLogin = ({ email, password }) => {
-  const errors = {};
-  if (!email || !emailRegex.test(email)) errors.email = "Email tidak valid";
-  if (!password || password.length < 6)
-    errors.password = "Password minimal 6 karakter";
-  return errors;
-};
+  // login register
+  const email = ref("");
+  const password = ref("");
 
-const validateRegister = ({ name, email, password }) => {
-  const errors = {};
-  if (!name || name.trim().length < 2) errors.name = "Nama minimal 2 karakter";
-  if (!email || !emailRegex.test(email)) errors.email = "Email tidak valid";
-  if (!password || password.length < 6)
-    errors.password = "Password minimal 6 karakter";
-  return errors;
-};
+  const loading = ref(false);
 
-export const useAuth = () => {
-  const { $api$ } = useNuxtApp();
-  const { saveSession } = useSession();
-
-  const loading = reactive({
-    login: false,
-    register: false,
-  });
-  const error = ref(null);
-  const fieldErrors = ref({}); // { email: '...', password: '...', name: '...' }
-  const resetErrors = () => {
-    error.value = null;
-    fieldErrors.value = {};
+  const register = async () => {
+    loading.value = true;
+    try {
+      const res = await $api.post("/auth/register", {
+        method: "POST",
+      });
+    } catch (error) {
+      console.log(error);
+    }
   };
 
-  const loginWithPassword = async ({ email, password }) => {
-    resetErrors();
-    // validasi
-    const v = validateLogin({ email, password });
-    if (Object.keys(v).length) {
-      fieldErrors.value = v;
-      throw new Error("Validasi gagal");
-    }
-
-    loading.login = true;
+  const login = async (email, password) => {
+    loading.value = true;
     try {
-      const res = await $api$.post({
-        url: "/auth/login",
+      const res = await $fetch("/api/login", {
+        method: "POST",
         body: { email, password },
       });
-      const { token, user, ttlMs } = res || {};
-      saveSession({ tokenValue: token, userData: user, ttlMs });
-      return res;
-    } catch (e) {
-      error.value = e?.statusMessage || e?.message || "Login gagal";
-      throw e;
+
+      user.value = res.user;
+      token.value = res.token;
+      return true;
+    } catch (err) {
+      console.error("Login failed:", err);
+      return false;
     } finally {
-      loading.login = false;
+      loading.value = false;
     }
   };
 
-  const registerWithPassword = async ({ name, email, password }) => {
-    resetErrors();
-    const v = validateRegister({ name, email, password });
-    if (Object.keys(v).length) {
-      fieldErrors.value = v;
-      throw new Error("Validasi gagal");
-    }
-
-    loading.register = true;
-    try {
-      const res = await $api$.post({
-        url: "/auth/register",
-        body: { name, email, password },
-      });
-      const { token, user, ttlMs } = res || {};
-      saveSession({ tokenValue: token, userData: user, ttlMs });
-      return res;
-    } catch (e) {
-      error.value = e?.statusMessage || e?.message || "Registrasi gagal";
-      throw e;
-    } finally {
-      loading.register = false;
-    }
+  const logout = () => {
+    user.value = null;
+    token.value = null;
   };
+
+  const isLoggedIn = computed(() => !!user.value && !!token.value);
 
   return {
-    // state
     loading,
-    error,
-    fieldErrors,
-    resetErrors,
-    // actions
-    loginWithPassword,
-    registerWithPassword,
+    login,
+    logout,
+    register,
+    isLoggedIn,
   };
-};
+}
