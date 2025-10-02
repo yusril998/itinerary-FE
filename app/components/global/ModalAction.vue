@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import { HugeiconsIcon } from "@hugeicons/vue";
 import {
   Delete02Icon,
@@ -8,32 +8,34 @@ import {
 } from "@hugeicons/core-free-icons";
 import { reactive, computed } from "vue";
 
-const props = withDefaults(
-  defineProps<{
-    modelValue: boolean;
-    contentType?: "danger" | "success" | "info";
-    title?: string;
-    description?: string;
-  }>(),
-  {
-    contentType: "info", // default type
-    title: "Default Title",
-    description: "Default description text goes here.",
-  }
-);
+const props = defineProps({
+  modelValue: {
+    type: Boolean,
+    required: true,
+  },
+  contentType: {
+    type: String,
+    default: "info", // "danger" | "success" | "info"
+  },
+  title: {
+    type: String,
+    default: "Default Title",
+  },
+  description: {
+    type: String,
+    default: "Default description text goes here.",
+  },
+});
 
-const emit = defineEmits<{
-  (e: "update:modelValue", value: boolean): void;
-  (e: "submit", payload: { name: string; email: string }): void;
-}>();
+const emit = defineEmits(["update:modelValue", "submit"]);
 
 // v-model binding
 const isOpen = computed({
   get: () => props.modelValue,
-  set: (val: boolean) => emit("update:modelValue", val),
+  set: (val) => emit("update:modelValue", val),
 });
 
-// Dummy form (opsional, bisa dihapus kalau modalnya hanya konfirmasi)
+// Dummy form (opsional)
 const form = reactive({
   name: "",
   email: "",

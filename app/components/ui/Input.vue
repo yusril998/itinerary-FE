@@ -27,7 +27,7 @@ const props = defineProps({
   type: {
     type: String,
     default: "text",
-    validator: (v) => ["text", "number", "password"].includes(v),
+    validator: (v) => ["text", "number", "password", "date"].includes(v),
   },
   currency: { type: Boolean, default: false },
   allowZero: { type: Boolean, default: true },
@@ -122,7 +122,7 @@ function onBlur(e) {
    Classes & Attrs
 ====================== */
 const base =
-  "w-full flex items-center gap-2 rounded-xl border transition outline-none disabled:bg-surface-tint disabled:text-neutral-400 disabled:cursor-not-allowed";
+  "w-full flex items-center gap-2 rounded-lg border transition outline-none disabled:bg-surface-tint disabled:text-neutral-400 disabled:cursor-not-allowed";
 
 const paddings = computed(() =>
   props.size === "sm" ? "h-10 px-4 text-sm" : "h-12 px-5 text-base"
@@ -157,10 +157,7 @@ onMounted(() => {
 <template>
   <label class="block w-full">
     <!-- Label -->
-    <span
-      v-if="label"
-      class="mb-2 block text-[14px] font-semibold text-neutral-600"
-    >
+    <span v-if="label" class="mb-[6px] block text-s-bold text-on-surface">
       {{ label }}
     </span>
 

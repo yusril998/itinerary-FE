@@ -10,6 +10,7 @@
     />
 
     {{ props.text }}
+    <slot />
 
     <!-- Icon kanan -->
     <UiIcon

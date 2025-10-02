@@ -52,6 +52,7 @@
         </p>
         <div class="mt-8 flex justify-center">
           <button
+            @click="$router.push('/trip-management')"
             class="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-medium shadow-lg hover:-translate-y-0.5 transition"
           >
             <UiIcon :icon="SparklesIcon" />

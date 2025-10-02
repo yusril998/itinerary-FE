@@ -19,13 +19,13 @@
       :aria-label="title || 'Modal dialog'"
     >
       <!-- Header -->
-      <div v-if="isHeader" class="flex justify-between items-center p-4">
-        <h3 class="heading-xs font-semibold text-on-surface">
+      <div v-if="isHeader" class="flex justify-between items-center p-8">
+        <h3 class="heading-m font-semibold text-on-surface">
           {{ title }}
         </h3>
         <button
           v-if="showCloseButton"
-          class="text-[20px] leading-none text-on-surface hover:text-primary"
+          class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary"
           @click="closeModal"
           aria-label="Close dialog"
         >
