@@ -1,0 +1,29 @@
+<template>
+  <section class="p-10 flex items-center min-h-screen justify-center">
+    <div class="grid grid-cols-1 lg:grid-cols-2">
+      <PageAuthRegisterForm v-if="$route.query.register" />
+      <PageAuthLoginForm v-else />
+      <img
+        src="/images/auth/auth-image.webp"
+        class="w-[620px] object-contain max-h-[769px]"
+        alt=""
+      />
+    </div>
+  </section>
+
+  <ModalLoading
+    v-if="auth.loading.value || firebaseAuth.loadingFirebaseAuth.value"
+  />
+</template>
+
+<script setup>
+import ModalLoading from "~/components/global/ModalLoading.vue";
+import { useAuth } from "~/composables/useAuth";
+import { useFirebaseAuth } from "../composables/useFirebaseAuth";
+import { definePageMeta } from "#imports";
+
+definePageMeta({ layout: "blank" });
+
+const auth = useAuth(); // semua state & actions sudah siap dipakai
+const firebaseAuth = useFirebaseAuth();
+</script>

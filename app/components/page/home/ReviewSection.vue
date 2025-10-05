@@ -1,12 +1,16 @@
 <template>
-  <section class="py-[100px] px-5 w-full">
+  <section class="px-5 py-12 sm:py-16 lg:py-[100px] w-full">
     <!-- Header -->
-    <div class="flex flex-col gap-3 items-center justify-center mb-[60px]">
-      <h1 class="font-bold text-[48px] max-w-[779px] text-center leading-tight">
+    <div
+      class="flex flex-col gap-3 items-center justify-center mb-8 sm:mb-10 lg:mb-[60px]"
+    >
+      <h1
+        class="font-bold max-w-[779px] text-center leading-tight text-[28px] sm:text-[36px] lg:text-[48px]"
+      >
         What Travelers Says About YourPacker
       </h1>
       <p
-        class="text-m-regular text-on-surface-variant max-w-[492px] text-center"
+        class="text-m-regular text-on-surface-variant max-w-[492px] text-center px-2"
       >
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
         tempor incididunt ut labore et dolore.
@@ -14,26 +18,28 @@
     </div>
 
     <!-- Controls -->
-    <div class="flex items-center justify-between mb-4">
+    <div class="flex items-center justify-between mb-3 sm:mb-4">
       <!-- dots -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 sm:gap-2.5">
         <button
           v-for="n in pages"
           :key="n"
           @click="goTo(n - 1)"
-          class="h-1.5 rounded-full transition-all"
+          class="rounded-full transition-all h-1 sm:h-1.5"
           :class="[
             'bg-black/20',
-            index === n - 1 ? 'w-8 bg-black/70' : 'w-4 hover:bg-black/40',
+            index === n - 1
+              ? 'w-7 sm:w-8 bg-black/70'
+              : 'w-3.5 sm:w-4 hover:bg-black/40',
           ]"
           aria-label="Go to slide"
         />
       </div>
 
       <!-- arrows -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
         <button
-          class="size-8 rounded-full border border-black/10 grid place-items-center hover:bg-black/5 disabled:opacity-40"
+          class="size-7 sm:size-8 rounded-full border border-black/10 grid place-items-center hover:bg-black/5 disabled:opacity-40"
           @click="prev"
           :disabled="index === 0"
           aria-label="Previous"
@@ -49,7 +55,7 @@
           </svg>
         </button>
         <button
-          class="size-8 rounded-full border border-black/10 grid place-items-center hover:bg-black/5 disabled:opacity-40"
+          class="size-7 sm:size-8 rounded-full border border-black/10 grid place-items-center hover:bg-black/5 disabled:opacity-40"
           @click="next"
           :disabled="index >= pages - 1"
           aria-label="Next"
@@ -86,19 +92,23 @@
         <article
           v-for="(t, i) in items"
           :key="i"
-          class="shrink-0 bg-surface-tint rounded-2xl p-6 relative"
+          class="shrink-0 bg-surface-tint rounded-2xl p-4 sm:p-5 lg:p-6 relative"
           :style="{ width: cardWidth + 'px' }"
         >
           <!-- quote icon -->
-          <div class="absolute top-4 right-4 text-black/20">
-            <img src="/images/icons/quote.png" alt="" class="size-10" />
+          <div class="absolute top-3 right-3 text-black/20">
+            <img
+              src="/images/icons/quote.png"
+              alt=""
+              class="size-8 sm:size-9 md:size-10"
+            />
           </div>
 
           <div class="flex flex-col justify-between h-full">
-            <div class="space-y-4">
+            <div class="space-y-3 sm:space-y-4">
               <div class="flex items-center gap-3">
                 <div
-                  class="shrink-0 size-[60px] rounded-full overflow-hidden ring-1 ring-black/10"
+                  class="shrink-0 size-[52px] sm:size-[60px] rounded-full overflow-hidden ring-1 ring-black/10"
                 >
                   <img
                     v-if="t.avatar"
@@ -122,11 +132,15 @@
               </div>
 
               <!-- body -->
-              <p class="mt-4 text-m-regular text-gray-700 leading-relaxed">
+              <p
+                class="mt-3 sm:mt-4 text-m-regular text-gray-700 leading-relaxed"
+              >
                 {{ t.text }}
               </p>
             </div>
-            <div class="mt-4 flex items-center gap-1 text-amber-500">
+
+            <!-- stars -->
+            <div class="mt-3 sm:mt-4 flex items-center gap-1 text-amber-500">
               <svg
                 v-for="n in 5"
                 :key="n"
@@ -141,9 +155,6 @@
               </svg>
             </div>
           </div>
-          <!-- header -->
-
-          <!-- stars -->
         </article>
       </div>
     </div>
@@ -160,7 +171,7 @@ const items = ref([
     role: "Solo Traveler",
     text: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     rating: 5,
-    avatar: "", // contoh: '/images/avatars/daniel.webp'
+    avatar: "",
   },
   {
     name: "Emma Wilson",
@@ -198,7 +209,9 @@ const index = ref(0);
 const pages = ref(1);
 const cardWidth = ref(320);
 const translateX = ref(0);
-const gap = 20;
+
+/* gap responsif: 14 (mobile), 16 (sm), 20 (lg) */
+const gap = ref(20);
 
 function initials(name) {
   return name
@@ -209,22 +222,28 @@ function initials(name) {
 }
 function perView() {
   const w = window.innerWidth;
-  if (w >= 1024) return 3;
-  if (w >= 640) return 2;
-  return 1;
+  if (w >= 1024) return 3; // desktop (tetap)
+  if (w >= 640) return 2; // tablet
+  return 1; // mobile
 }
 function recalc() {
   if (!viewport.value) return;
   const pv = perView();
   const w = viewport.value.clientWidth;
-  cardWidth.value = Math.floor((w - gap * (pv - 1)) / pv);
+
+  // set gap hanya untuk mobile/tablet (desktop tetap 20)
+  if (w >= 1024) gap.value = 20;
+  else if (w >= 640) gap.value = 16;
+  else gap.value = 14;
+
+  cardWidth.value = Math.floor((w - gap.value * (pv - 1)) / pv);
   pages.value = Math.max(1, items.value.length - pv + 1);
   index.value = Math.min(index.value, pages.value - 1);
-  translateX.value = index.value * (cardWidth.value + gap);
+  translateX.value = index.value * (cardWidth.value + gap.value);
 }
 function goTo(i) {
   index.value = Math.max(0, Math.min(i, pages.value - 1));
-  translateX.value = index.value * (cardWidth.value + gap);
+  translateX.value = index.value * (cardWidth.value + gap.value);
 }
 function next() {
   goTo(index.value + 1);
@@ -267,7 +286,3 @@ onBeforeUnmount(() => {
   window.removeEventListener("keydown", onKey);
 });
 </script>
-
-<style scoped>
-/* optional: haluskan swipe saat drag (non-snap) — sudah pakai transition di inline class */
-</style>

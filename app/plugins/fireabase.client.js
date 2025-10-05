@@ -1,19 +1,6 @@
 // plugins/firebase.client.js
 import { initializeApp } from "firebase/app";
-import {
-  getAuth,
-  setPersistence,
-  browserLocalPersistence,
-  onAuthStateChanged,
-  GoogleAuthProvider,
-  FacebookAuthProvider,
-  OAuthProvider,
-  signInWithPopup,
-  signInWithRedirect,
-  getRedirectResult,
-  signOut,
-} from "firebase/auth";
-import { useAuthStore } from "~/stores/auth";
+import { getAuth } from "firebase/auth";
 
 const shouldUseRedirect = () => {
   const ua = navigator.userAgent || "";
@@ -33,72 +20,35 @@ export default defineNuxtPlugin(async () => {
     messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGINGSENDERID,
     appId: import.meta.env.VITE_FIREBASE_APPID,
   };
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  await setPersistence(auth, browserLocalPersistence);
+  const appFire = initializeApp(firebaseConfig);
+  const auth = getAuth(appFire);
 
-  // 2) Providers
-  const googleProvider = new GoogleAuthProvider();
-  googleProvider.setCustomParameters({ prompt: "select_account" });
+  const { getRemoteConfig, fetchAndActivate } = await import(
+    "firebase/remote-config"
+  );
+  const remoteConfig = getRemoteConfig(appFire);
 
-  const facebookProvider = new FacebookAuthProvider();
-  facebookProvider.addScope("email");
+  remoteConfig.settings = {
+    minimumFetchIntervalMillis: 0,
+    fetchTimeoutMillis: 10000,
+  };
 
-  const appleProvider = new OAuthProvider("apple.com");
-  appleProvider.addScope("email");
-  appleProvider.addScope("name");
+  remoteConfig.defaultConfig = {
+    welcome_message: "Default",
+  };
 
-  // 3) Sinkron user → Pinia
-  const authStore = useAuthStore();
-  onAuthStateChanged(auth, async (firebaseUser) => {
-    if (!firebaseUser) {
-      authStore.logout();
-      return;
-    }
-    const idToken = await firebaseUser.getIdToken();
-    authStore.setAuth({
-      tokenValue: idToken,
-      userData: {
-        id: firebaseUser.uid,
-        email: firebaseUser.email || "",
-        name: firebaseUser.displayName || "",
-        avatarUrl: firebaseUser.photoURL || null,
-      },
-      ttlMs: 55 * 60 * 1000, // opsional: refresh sebelum ~1 jam
+  fetchAndActivate(remoteConfig)
+    .then(() => {
+      console.log("✅ Remote Config activated");
+    })
+    .catch((error) => {
+      console.error("❌ Remote Config activation failed:", error);
     });
-  });
 
-  // 4) Handle hasil redirect (mobile/Safari)
-  try {
-    await getRedirectResult(auth);
-  } catch {
-    /* noop */
-  }
-
-  // 5) Helper login/logout generik (dipakai composable)
-  const signInWithProvider = async ({ provider }) => {
-    if (shouldUseRedirect()) {
-      await signInWithRedirect(auth, provider);
-      return;
-    }
-    await signInWithPopup(auth, provider);
-  };
-
-  const signOutFirebase = async () => {
-    await signOut(auth);
-    authStore.logout();
-  };
-
-  // Expose ke Nuxt app
   return {
     provide: {
-      firebase: { app, auth },
-      firebaseProviders: { googleProvider, facebookProvider, appleProvider },
-      firebaseAuthFx: {
-        signInWithProvider,
-        signOutFirebase,
-        shouldUseRedirect,
-      },
+      remoteConfig,
+      auth,
     },
   };
 });

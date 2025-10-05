@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import { HugeiconsIcon } from "@hugeicons/vue";
 import {
   Delete02Icon,
@@ -8,41 +8,22 @@ import {
 } from "@hugeicons/core-free-icons";
 import { reactive, computed } from "vue";
 
-const props = withDefaults(
-  defineProps<{
-    modelValue: boolean;
-    contentType?: "danger" | "success" | "info";
-    title?: string;
-    description?: string;
-  }>(),
-  {
-    contentType: "info", // default type
-    title: "Default Title",
-    description: "Default description text goes here.",
-  }
-);
-
-const emit = defineEmits<{
-  (e: "update:modelValue", value: boolean): void;
-  (e: "submit", payload: { name: string; email: string }): void;
-}>();
-
-// v-model binding
-const isOpen = computed({
-  get: () => props.modelValue,
-  set: (val: boolean) => emit("update:modelValue", val),
+const props = defineProps({
+  contentType: {
+    type: String,
+    default: "info", // "danger" | "success" | "info"
+  },
+  title: {
+    type: String,
+    default: "Default Title",
+  },
+  description: {
+    type: String,
+    default: "Default description text goes here.",
+  },
 });
 
-// Dummy form (opsional, bisa dihapus kalau modalnya hanya konfirmasi)
-const form = reactive({
-  name: "",
-  email: "",
-});
-
-const handleSubmit = () => {
-  emit("submit", { ...form });
-  isOpen.value = false;
-};
+const emit = defineEmits(["closeModal", "submit"]);
 
 // 🎨 Dynamic styles & icons berdasarkan contentType
 const iconBoxClass = computed(() => {
@@ -87,7 +68,6 @@ const icon = computed(() => {
 
 <template>
   <UiModal
-    v-model="isOpen"
     :is-header="true"
     :is-footer="true"
     @confirm="handleSubmit"

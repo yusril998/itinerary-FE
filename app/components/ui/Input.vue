@@ -1,35 +1,18 @@
 <script setup>
 import { computed, ref, watch, onMounted, nextTick } from "vue";
 
-// ---- Props dgn validator (JS) ----
+/* ======================
+   Props (validasi - JS)
+====================== */
 const props = defineProps({
-  modelValue: {
-    // string | number | null
-    default: "",
-  },
-  placeholder: {
-    type: String,
-    default: "Placeholder",
-  },
-  label: {
-    type: String,
-    default: undefined,
-  },
-  id: {
-    type: String,
-    default: undefined,
-  },
-  disabled: {
-    type: Boolean,
-    default: false,
-  },
-  readonly: {
-    type: Boolean,
-    default: false,
-  },
+  modelValue: { default: "" }, // string | number | null
+  placeholder: { type: String, default: "Placeholder" },
+  label: { type: String, default: undefined },
+  id: { type: String, default: undefined },
+  disabled: { type: Boolean, default: false },
+  readonly: { type: Boolean, default: false },
   error: {
-    // boolean | string
-    default: false,
+    default: false, // boolean | string
     validator: (v) => typeof v === "boolean" || typeof v === "string",
   },
   size: {
@@ -37,68 +20,46 @@ const props = defineProps({
     default: "md",
     validator: (v) => ["sm", "md"].includes(v),
   },
-  prefix: {
-    type: String,
-    default: undefined,
-  },
-  suffix: {
-    type: String,
-    default: undefined,
-  },
-  leftIcon: {
-    type: String,
-    default: undefined,
-  },
-  rightIcon: {
-    type: String,
-    default: undefined,
-  },
+  prefix: { type: String, default: undefined },
+  suffix: { type: String, default: undefined },
+  leftIcon: { type: String, default: undefined },
+  rightIcon: { type: String, default: undefined },
   type: {
     type: String,
     default: "text",
-    validator: (v) => ["text", "number"].includes(v),
+    validator: (v) => ["text", "number", "password", "date"].includes(v),
   },
-  currency: {
-    type: Boolean,
-    default: false,
-  },
-  allowZero: {
-    type: Boolean,
-    default: true,
-  },
-  divider: {
-    type: Boolean,
-    default: false,
-  },
-  inputClass: {
-    type: String,
-    default: "",
-  },
+  currency: { type: Boolean, default: false },
+  allowZero: { type: Boolean, default: true },
+  divider: { type: Boolean, default: false },
+  inputClass: { type: String, default: "" },
 });
 
-// ---- Emits (JS) ----
+/* ======================
+   Emits (JS)
+====================== */
 const emit = defineEmits(["update:modelValue", "focus", "blur", "iconClick"]);
 
-// ---- State & utils ----
+/* ======================
+   State & Utils
+====================== */
 const internal = ref("");
 
 const isNumeric = computed(() => props.type === "number" || props.currency);
 
 function onlyDigits(v) {
-  // buang semua kecuali digit
-  return String(v).replace(/[^\d]/g, "");
+  return String(v ?? "").replace(/[^\d]/g, "");
 }
 
 function formatIDR(digits) {
   if (!digits) return "";
-  // remove leading zeros, kecuali allowZero
   const trimmed = String(digits).replace(/^0+(?=\d)/, "");
   return trimmed.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
 
 function toView(v) {
   if (!props.currency) return v ?? "";
-  const digits = onlyDigits(v ?? "");
+  const digits = onlyDigits(v);
   if (!digits && props.allowZero) return "0";
   return formatIDR(digits);
 }
@@ -106,11 +67,10 @@ function toView(v) {
 function toModel(v) {
   if (!props.currency) return v;
   const digits = onlyDigits(v);
-  // kembalikan angka murni (string angka) supaya aman dipost
   return digits ? digits : props.allowZero ? "0" : "";
 }
 
-// sinkron dari luar -> dalam
+/* sinkron dari luar -> dalam */
 watch(
   () => props.modelValue,
   (v) => {
@@ -119,7 +79,9 @@ watch(
   { immediate: true }
 );
 
-// ---- Handlers ----
+/* ======================
+   Handlers
+====================== */
 function onInput(e) {
   const el = e.target;
   if (props.currency) {
@@ -129,7 +91,6 @@ function onInput(e) {
     const formatted = formatIDR(digits);
     internal.value = formatted;
 
-    // hitung kasar pergeseran caret setelah format
     const delta = formatted.length - before.length;
     nextTick(() => {
       const pos = Math.max(0, caret + delta);
@@ -148,7 +109,6 @@ function onFocus(e) {
 }
 
 function onBlur(e) {
-  // normalisasi nilai kosong utk currency
   if (props.currency) {
     if (!onlyDigits(internal.value) && props.allowZero) {
       internal.value = "0";
@@ -158,49 +118,50 @@ function onBlur(e) {
   emit("blur", e);
 }
 
-// ---- Classes & attrs ----
+/* ======================
+   Classes & Attrs
+====================== */
 const base =
-  "w-full flex items-center gap-2 rounded-xl border transition outline-none disabled:bg-surface-tint disabled:text-neutral-400 disabled:cursor-not-allowed";
+  "w-full flex items-center gap-2 rounded-lg border transition outline-none disabled:bg-surface-tint disabled:text-neutral-400 disabled:cursor-not-allowed";
 
 const paddings = computed(() =>
-  props.size === "sm" ? "h-10 px-3 text-sm" : "h-12 px-4 text-base"
+  props.size === "sm" ? "h-10 px-4 text-sm" : "h-12 px-5 text-base"
 );
 
-const background = computed(() => {
-  if (props.disabled) return "bg-surface-tint";
-  return "bg-white";
-});
+const background = computed(() =>
+  props.disabled ? "bg-surface-tint" : "bg-white"
+);
 
 const border = computed(() => {
   if (props.disabled) return "border-outline";
   if (props.error) return "border-red-400 focus-within:border-red-500";
-  return "border-neutral-300 focus-within:border-neutral-900";
+  return "border-neutral-200 focus-within:border-neutral-900";
 });
 
-const textInputPadding = computed(() => {
-  // jika ada prefix/suffix atau icon, padding diatur via wrapper
-  return "flex-1 bg-white disabled:bg-surface-tint outline-none placeholder:text-neutral-400";
-});
+const textInputPadding = computed(
+  () =>
+    "flex-1 bg-transparent outline-none placeholder:text-[15px] placeholder:text-neutral-400"
+);
 
 const inputmode = computed(() => (props.currency ? "numeric" : undefined));
 const actualType = computed(() => (props.currency ? "text" : props.type));
-
 const elId = computed(
   () => props.id || `ui-input-${Math.random().toString(36).slice(2)}`
 );
 
 onMounted(() => {
-  // sinkron tampilan dengan value awal (khusus currency)
   internal.value = toView(props.modelValue);
 });
 </script>
 
 <template>
   <label class="block w-full">
-    <span v-if="label" class="mb-1.5 block text-sm text-neutral-600">
+    <!-- Label -->
+    <span v-if="label" class="mb-[6px] block text-s-bold text-on-surface">
       {{ label }}
     </span>
 
+    <!-- Wrapper -->
     <div :class="[base, paddings, border, background]">
       <!-- Left icon -->
       <Icon
@@ -208,17 +169,19 @@ onMounted(() => {
         :name="leftIcon"
         class="shrink-0"
         :class="[
-          divider ? 'border-r border-outline' : disabled ? 'text-surface' : '',
+          divider ? 'border-r border-neutral-200 pr-2 mr-1' : '',
+          disabled ? 'text-surface' : '',
         ]"
+        @click="$emit('iconClick', 'left')"
       />
 
       <!-- Prefix text -->
       <span
         v-if="prefix"
-        class="shrink-0 border-r border-outline pr-2 text-neutral-500 select-none"
-        :class="[divider ? 'border-r border-outline' : '']"
-        >{{ prefix }}</span
+        class="shrink-0 border-r border-neutral-200 pr-3 mr-1 text-neutral-500 select-none"
       >
+        {{ prefix }}
+      </span>
 
       <!-- Actual input -->
       <input
@@ -228,7 +191,7 @@ onMounted(() => {
         :disabled="disabled"
         :readonly="readonly"
         :inputmode="inputmode"
-        :class="[textInputPadding, inputClass]"
+        :class="[textInputPadding, inputClass, 'min-w-0 w-full']"
         v-model="internal"
         @input="onInput"
         @focus="onFocus"
@@ -245,15 +208,17 @@ onMounted(() => {
       <!-- Right icon -->
       <Icon
         v-if="rightIcon"
-        @click="emit('iconClick')"
         :name="rightIcon"
         class="shrink-0"
         :class="[
-          divider ? 'border-l border-outline' : disabled ? 'text-surface' : '',
+          divider ? 'border-l border-neutral-200 pl-2 ml-1' : '',
+          disabled ? 'text-surface' : '',
         ]"
+        @click="$emit('iconClick', 'right')"
       />
     </div>
 
+    <!-- Error text -->
     <p
       v-if="typeof error === 'string' && error"
       class="mt-1 text-sm text-danger"
@@ -262,3 +227,10 @@ onMounted(() => {
     </p>
   </label>
 </template>
+
+<style scoped>
+/* opsional: haluskan transisi focus */
+:deep(input)::placeholder {
+  opacity: 0.9;
+}
+</style>
