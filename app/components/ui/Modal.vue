@@ -1,8 +1,5 @@
 <template>
-  <div
-    v-if="modelValue"
-    class="fixed inset-0 z-50 flex items-center justify-center"
-  >
+  <div class="fixed inset-0 z-50 flex items-center justify-center">
     <!-- Overlay blur -->
     <div
       class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
@@ -26,7 +23,7 @@
         <button
           v-if="showCloseButton"
           class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary"
-          @click="closeModal"
+          @click="handleCloseModal"
           aria-label="Close dialog"
         >
           ✕
@@ -44,7 +41,7 @@
         <UiButton
           :button-type="'primary-outline'"
           text="Cancel"
-          @click="closeModal"
+          @click="handleCloseModal"
         />
         <UiButton
           :button-type="'primary'"
@@ -60,9 +57,9 @@
 import { watch, onMounted, onBeforeUnmount } from "vue";
 
 const props = defineProps({
-  modelValue: {
+  showModal: {
     type: Boolean,
-    required: true,
+    required: false,
   },
   title: {
     type: String,
@@ -94,19 +91,19 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(["update:modelValue", "confirm"]);
+const emit = defineEmits(["closeModal", "confirm"]);
 
-const closeModal = () => {
-  emit("update:modelValue", false);
+const handleCloseModal = () => {
+  emit("closeModal");
 };
 
 const handleOutsideClick = () => {
-  if (props.closeOnOutsideClick) closeModal();
+  if (props.closeOnOutsideClick) handleCloseModal();
 };
 
 // 🚀 Disable body scroll ketika modal terbuka
 watch(
-  () => props.modelValue,
+  () => props.showModal,
   (val) => {
     if (typeof document !== "undefined") {
       document.body.style.overflow = val ? "hidden" : "";
@@ -117,7 +114,7 @@ watch(
 
 onMounted(() => {
   if (typeof document !== "undefined") {
-    document.body.style.overflow = props.modelValue ? "hidden" : "";
+    document.body.style.overflow = props.showModal ? "hidden" : "";
   }
 });
 

@@ -11,7 +11,7 @@
 
     <!-- Trigger (read-only input) -->
     <div
-      class="flex items-center gap-2 rounded-lg border border-outline px-3 py-3 bg-white"
+      class="flex items-center rounded-lg border border-outline bg-white h-[48px] px-5"
     >
       <input
         :id="inputId"
@@ -42,7 +42,7 @@
     <div
       v-if="open"
       :id="panelId"
-      class="absolute mt-2 w-full -top-24 -right-20 rounded-lg border bg-white shadow-lg p-3 z-10"
+      class="absolute mt-2 max-w-[250px] -top-0 -right-5 rounded-lg border bg-white shadow-lg p-3 z-10"
       role="dialog"
       aria-modal="true"
     >

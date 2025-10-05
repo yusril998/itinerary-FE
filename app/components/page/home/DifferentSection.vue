@@ -1,31 +1,52 @@
 <template>
-  <section class="py-[100px] px-5 w-full">
-    <h1
-      class="font-bold text-[48px] mb-[100px] max-w-[779px] mx-auto text-center"
-    >
-      What Makes YourPacker Different From Others
-    </h1>
-    <div class="flex items-center gap-5">
-      <img
-        src="/images/home/hero-image.webp"
-        class="max-w-[400px] h-[472px] object-cover rounded-3xl"
-        alt=""
-      />
-      <div class="grid grid-cols-1 gap-5">
-        <div
-          v-for="(item, index) in list"
-          :key="index"
-          class="p-6 border border-outline rounded-3xl w-full"
-        >
-          <div class="flex items-center gap-4 mb-3">
-            <UiIcon :icon="item.name" size="32" class="text-primary" />
-            <h1 class="heading-m font-semibold text-on-surface">
-              {{ item.title }}
-            </h1>
+  <section class="px-5 py-16 sm:py-20 lg:py-24 w-full">
+    <div class="mx-auto max-w-screen-xl">
+      <h2
+        class="font-bold text-center mx-auto mb-10 sm:mb-14 lg:mb-20 max-w-[779px] text-[clamp(28px,6vw,48px)] leading-tight"
+      >
+        What Makes YourPacker Different From Others
+      </h2>
+
+      <div class="flex items-start gap-10 lg:gap-16">
+        <!-- Image -->
+        <div class="order-1">
+          <img
+            src="/images/home/hero-image.webp"
+            alt="Travel planning hero illustration"
+            class="w-full max-w-[480px] lg:max-w-[400px] lg:min-w-[400px] h-auto lg:h-[472px] object-cover rounded-2xl lg:rounded-3xl mx-auto lg:mx-0"
+            loading="lazy"
+            decoding="async"
+          />
+          <!-- Jika pakai Nuxt Image:
+          <NuxtImg src="/images/home/hero-image.webp" alt="..." width="400" height="472"
+                   sizes="(max-width:1024px) 80vw, 400px"
+                   class="w-full max-w-[480px] lg:max-w-[400px] h-auto lg:h-[472px] object-cover rounded-2xl lg:rounded-3xl mx-auto lg:mx-0" />
+          -->
+        </div>
+
+        <!-- List cards -->
+        <div class="order-2">
+          <div class="grid grid-cols-1 md:grid-cols-1 gap-5">
+            <div
+              v-for="(item, index) in list"
+              :key="index"
+              class="p-5 sm:p-6 border border-outline rounded-2xl sm:rounded-3xl w-full bg-white/50 backdrop-blur-[2px] dark:bg-white/10 transition hover:shadow-lg hover:-translate-y-0.5"
+            >
+              <div class="flex items-center gap-3 sm:gap-4 mb-2.5 sm:mb-3">
+                <UiIcon
+                  :icon="item.name"
+                  size="28"
+                  class="text-primary shrink-0"
+                />
+                <h3 class="heading-m font-semibold text-on-surface">
+                  {{ item.title }}
+                </h3>
+              </div>
+              <p class="text-m-regular text-on-surface-variant">
+                {{ item.subtitle }}
+              </p>
+            </div>
           </div>
-          <p class="text-m-regular text-on-surface-variant">
-            {{ item.subtitle }}
-          </p>
         </div>
       </div>
     </div>
@@ -33,6 +54,7 @@
 </template>
 
 <script setup>
+import { ref } from "vue";
 import {
   Note02Icon,
   UserGroup03Icon,
@@ -61,4 +83,14 @@ const list = ref([
 ]);
 </script>
 
-<style lang="scss" scoped></style>
+<style scoped>
+/* Optional fallback jika utilitas belum ada */
+.text-m-regular {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.heading-m {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+</style>

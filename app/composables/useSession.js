@@ -1,18 +1,31 @@
-import { useAuthStore } from "~/stores/auth";
+// composables/useSession.js
 
 export const useSession = () => {
-  const auth = useAuthStore();
+  const saveSession = ({ access_token, expires_at }) => {
+    try {
+      const tokenCookie = useCookie("access_token", {
+        path: "/",
+        sameSite: "lax",
+        maxAge: expires_at
+          ? Math.floor((new Date(expires_at) - new Date()) / 1000)
+          : 60 * 60 * 24, // default 1 hari kalau expired tidak ada
+      });
 
-  const saveSession = ({ tokenValue, userData, ttlMs }) => {
-    if (!tokenValue || !userData) {
-      throw new Error("Data session tidak lengkap");
-    }
-    auth.setAuth({ tokenValue, userData, ttlMs });
+      tokenCookie.value = access_token;
+    } catch (error) {}
   };
 
+  // Hapus session
   const clearSession = () => {
-    auth.logout();
+    const tokenCookie = useCookie("access_token");
+    tokenCookie.value = null;
   };
 
-  return { saveSession, clearSession };
+  // Ambil session (kalau dibutuhkan)
+  const getSession = () => {
+    const tokenCookie = useCookie("access_token");
+    return tokenCookie.value;
+  };
+
+  return { saveSession, clearSession, getSession };
 };

@@ -9,10 +9,6 @@ import {
 import { reactive, computed } from "vue";
 
 const props = defineProps({
-  modelValue: {
-    type: Boolean,
-    required: true,
-  },
   contentType: {
     type: String,
     default: "info", // "danger" | "success" | "info"
@@ -27,24 +23,7 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(["update:modelValue", "submit"]);
-
-// v-model binding
-const isOpen = computed({
-  get: () => props.modelValue,
-  set: (val) => emit("update:modelValue", val),
-});
-
-// Dummy form (opsional)
-const form = reactive({
-  name: "",
-  email: "",
-});
-
-const handleSubmit = () => {
-  emit("submit", { ...form });
-  isOpen.value = false;
-};
+const emit = defineEmits(["closeModal", "submit"]);
 
 // 🎨 Dynamic styles & icons berdasarkan contentType
 const iconBoxClass = computed(() => {
@@ -89,7 +68,6 @@ const icon = computed(() => {
 
 <template>
   <UiModal
-    v-model="isOpen"
     :is-header="true"
     :is-footer="true"
     @confirm="handleSubmit"

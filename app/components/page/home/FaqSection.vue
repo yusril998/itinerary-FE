@@ -1,8 +1,12 @@
 <template>
-  <section class="py-[100px] px-5 w-full">
+  <section class="px-5 py-12 sm:py-16 lg:py-[100px] w-full">
     <!-- Header -->
-    <div class="flex flex-col gap-3 items-center justify-center mb-[60px]">
-      <h1 class="font-bold text-[48px] max-w-[779px] text-center">
+    <div
+      class="flex flex-col gap-3 items-center text-center mb-10 sm:mb-14 lg:mb-[60px]"
+    >
+      <h1
+        class="font-bold max-w-[779px] text-[28px] sm:text-[32px] lg:text-[48px] leading-tight"
+      >
         Frequently Asked Questions
       </h1>
       <p class="text-m-regular text-on-surface-variant">
@@ -11,14 +15,22 @@
     </div>
 
     <!-- Content -->
-    <div class="flex flex-col lg:flex-row gap-[60px] items-stretch">
-      <!-- IMG wrapper: ikut tinggi konten sebelah kanan -->
-      <div class="w-full lg:w-[400px] rounded-3xl overflow-hidden self-stretch">
-        <img
-          src="/images/home/hero-image.webp"
-          class="w-full h-full object-cover"
-          alt="FAQ Illustration"
-        />
+    <div
+      class="flex flex-col lg:flex-row gap-8 sm:gap-10 lg:gap-[60px] items-stretch"
+    >
+      <!-- IMG wrapper: ikut tinggi konten di desktop, rasio stabil di mobile -->
+      <div
+        class="w-full lg:w-[400px] rounded-2xl lg:rounded-3xl overflow-hidden self-stretch"
+      >
+        <div class="relative aspect-[4/3] lg:aspect-auto lg:h-full">
+          <img
+            src="/images/home/hero-image.webp"
+            class="absolute inset-0 w-full h-full object-cover"
+            alt="FAQ Illustration"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
 
       <!-- Accordion -->
@@ -26,37 +38,34 @@
         <div
           v-for="(item, i) in faqs"
           :key="i"
-          class="pb-8 border-b mb-8 border-outline"
+          class="pb-6 sm:pb-7 lg:pb-8 border-b mb-6 sm:mb-7 lg:mb-8 border-outline"
         >
           <!-- Row: title + action -->
-          <div class="flex items-center justify-between gap-4">
-            <div class="heading-xs font-semibold text-on-surface">
+          <div
+            class="flex items-start sm:items-center justify-between gap-3 sm:gap-4"
+          >
+            <div class="heading-xs font-semibold text-on-surface pr-2">
               {{ item.q }}
             </div>
 
-            <!-- Pakai UiButton jika ada -->
             <UiButton
               :button-type="openIndex === i ? 'black-outline' : 'black'"
               :text="openIndex === i ? 'View less' : 'View more'"
               icon-position="right"
+              :aria-expanded="openIndex === i ? 'true' : 'false'"
+              :aria-controls="`faq-panel-${i}`"
               @click="toggle(i)"
+              class="shrink-0"
             />
-
-            <!-- Jika tidak punya UiButton, bisa pakai fallback:
-            <button
-              class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black text-white text-sm hover:opacity-90"
-              @click="toggle(i)"
-            >
-              {{ openIndex === i ? 'View less' : 'View more' }}
-            </button>
-            -->
           </div>
 
           <!-- Answer -->
           <transition name="acc">
             <div
               v-show="openIndex === i"
-              class="mt-3 text-on-surface-variant text-m-regular overflow-hidden"
+              :id="`faq-panel-${i}`"
+              role="region"
+              class="mt-2.5 sm:mt-3 text-on-surface-variant text-m-regular overflow-hidden"
             >
               {{ item.a }}
             </div>
@@ -93,15 +102,14 @@ const faqs = ref([
   },
 ]);
 
-const openIndex = ref(0); // default buka item pertama
-
+const openIndex = ref(0);
 function toggle(i) {
   openIndex.value = openIndex.value === i ? -1 : i;
 }
 </script>
 
 <style scoped>
-/* Transition sederhana untuk accordion */
+/* Transisi tetap sama; ini hanya contoh basic */
 .acc-enter-from,
 .acc-leave-to {
   max-height: 0;
@@ -113,7 +121,7 @@ function toggle(i) {
 }
 .acc-enter-to,
 .acc-leave-from {
-  max-height: 400px; /* cukup besar untuk konten pendek */
+  max-height: 400px;
   opacity: 1;
 }
 </style>

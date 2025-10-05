@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-screen bg-white">
+  <div class="flex h-screen bg-surface-tint">
     <!-- Sidebar -->
     <LayoutSidebar />
 

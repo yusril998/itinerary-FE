@@ -1,7 +1,6 @@
 <template>
   <section class="p-10 flex items-center min-h-screen justify-center">
     <div class="grid grid-cols-1 lg:grid-cols-2">
-      <!-- LEFT: form -->
       <PageAuthRegisterForm v-if="$route.query.register" />
       <PageAuthLoginForm v-else />
       <img
@@ -11,36 +10,20 @@
       />
     </div>
   </section>
+
+  <ModalLoading
+    v-if="auth.loading.value || firebaseAuth.loadingFirebaseAuth.value"
+  />
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
-import { definePageMeta } from "~~/node_modules/nuxt/dist/pages/runtime/composables";
+import ModalLoading from "~/components/global/ModalLoading.vue";
+import { useAuth } from "~/composables/useAuth";
+import { useFirebaseAuth } from "../composables/useFirebaseAuth";
+import { definePageMeta } from "#imports";
 
-const form = ref({
-  firstName: "",
-  lastName: "",
-  email: "",
-  password: "",
-});
-const showPassword = ref(false);
+definePageMeta({ layout: "blank" });
 
-const isValid = computed(
-  () =>
-    form.value.firstName &&
-    form.value.lastName &&
-    /\S+@\S+\.\S+/.test(form.value.email) &&
-    (form.value.password?.length || 0) >= 8
-);
-
-function onSubmit() {
-  // TODO: ganti dengan action sebenarnya (mis. panggil API / Firebase)
-  alert(
-    `Registered: ${form.value.firstName} ${form.value.lastName} <${form.value.email}>`
-  );
-}
-
-definePageMeta({
-  layout: "blank",
-});
+const auth = useAuth(); // semua state & actions sudah siap dipakai
+const firebaseAuth = useFirebaseAuth();
 </script>

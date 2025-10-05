@@ -12,14 +12,22 @@
         />
       </EmptyState>
     </div>
-    <PageTripModalCreateItinerary v-model="openModalCreate" />
+    <PageTripModalCreateItinerary
+      v-if="openModalCreate"
+      @closeModal="openModalCreate = false"
+    />
   </section>
 </template>
 
 <script setup>
 import { PlusSignIcon } from "@hugeicons/core-free-icons";
 import EmptyState from "~/components/global/EmptyState.vue";
-definePageMeta({ layout: "dashboard" });
+
+definePageMeta({
+  layout: "dashboard",
+
+  requiresAuth: true,
+});
 
 const openModalCreate = ref(false);
 

@@ -11,7 +11,7 @@
     <!-- Trigger -->
     <button
       type="button"
-      class="flex h-12 w-full mt-[3px] items-center gap-2 rounded-lg border border-outline bg-white px-3 py-2 text-left transition hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+      class="flex h-12 w-full mt-[3px] items-center gap-2 rounded-lg border border-outline bg-white px-5 py-2 text-left transition hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
       :aria-expanded="open ? 'true' : 'false'"
       :aria-controls="dropdownId"
       @click="toggle"

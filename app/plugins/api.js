@@ -1,7 +1,5 @@
 // plugins/api.js
 export default defineNuxtPlugin(() => {
-  const auth = useAuthStore?.();
-
   const api = $fetch.create({
     baseURL: import.meta.env.VITE_API_URL,
     headers: { "Content-Type": "application/json" },
@@ -9,14 +7,18 @@ export default defineNuxtPlugin(() => {
 
     onRequest({ options }) {
       try {
-        const store = auth || useAuthStore?.();
-        if (store?.token) {
+        // Ambil token dari cookie
+        const accessToken = useCookie("access_token").value;
+
+        if (accessToken) {
           options.headers = {
             ...options.headers,
-            Authorization: `Bearer ${store.token}`,
+            Authorization: `Bearer ${accessToken}`,
           };
         }
-      } catch (_) {}
+      } catch (err) {
+        console.warn("Error reading access token:", err);
+      }
     },
 
     onResponse({ response }) {
@@ -31,10 +33,21 @@ export default defineNuxtPlugin(() => {
 
     onResponseError({ response }) {
       if (response?.status === 401) {
+        // Hapus token & redirect ke /auth
+        const token = useCookie("access_token");
+        token.value = null;
+
+        // Optional: kalau kamu punya logout logic
         try {
-          (auth || useAuthStore?.())?.logout?.();
+          const authStore = useAuthStore?.();
+          authStore?.logout?.();
         } catch (_) {}
+
+        if (process.client) {
+          navigateTo("/auth");
+        }
       }
+
       throw createError({
         statusCode: response?.status || 500,
         statusMessage: response?._data?.message || "Request error",
@@ -42,7 +55,7 @@ export default defineNuxtPlugin(() => {
     },
   });
 
-  // langsung kasih method di instance api
+  // Shortcut methods
   api.get = (url, opts = {}) => api(url, { ...opts, method: "GET" });
   api.post = (url, body, opts = {}) =>
     api(url, { ...opts, method: "POST", body });
@@ -50,7 +63,5 @@ export default defineNuxtPlugin(() => {
     api(url, { ...opts, method: "PUT", body });
   api.delete = (url, opts = {}) => api(url, { ...opts, method: "DELETE" });
 
-  return {
-    provide: { api },
-  };
+  return { provide: { api } };
 });

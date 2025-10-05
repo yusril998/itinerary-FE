@@ -10,13 +10,20 @@
     </div>
     <div class="max-w-[380px] w-full">
       <div class="mb-6">
-        <UiInput placeholder="Enter your email" label="Email" />
+        <UiInput
+          placeholder="Enter your email"
+          v-model="email"
+          label="Email"
+          :error="errors.email"
+        />
       </div>
       <div class="mb-6">
         <UiInput
+          v-model="password"
           placeholder="At least 8 character"
           type="password"
           label="Password"
+          :error="errors.password"
         />
       </div>
       <div
@@ -25,7 +32,7 @@
         Forgot Password?
       </div>
       <div class="grid grid-cols-1 gap-8">
-        <UiButton buttonType="disable" text="Login" />
+        <UiButton @click="login" buttonType="primary" text="Login" />
         <div class="relative text-center my-1">
           <span
             class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-px bg-gray-200"
@@ -34,6 +41,7 @@
         </div>
         <div class="grid grid-cols-2 gap-4">
           <button
+            @click="firebaseAuth.loginWithGoogle()"
             class="w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center"
           >
             <img src="/images/icons/google.webp" alt="" class="size-5" />
@@ -65,6 +73,11 @@
 
 <script setup>
 import { useRouter } from "vue-router";
+import { useAuth } from "../../../composables/useAuth";
+import { useFirebaseAuth } from "../../../composables/useFirebaseAuth";
+
+const { email, password, login, errors } = useAuth();
+const firebaseAuth = useFirebaseAuth();
 
 const router = useRouter();
 
