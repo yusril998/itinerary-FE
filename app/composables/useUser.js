@@ -1,6 +1,7 @@
 import moment from "moment";
 import { ref } from "vue";
 import { useToastStore } from "../stores/toast";
+import { useUserStore } from "../stores/user";
 
 // Global State
 const firstname = ref("");
@@ -34,9 +35,11 @@ const errors = ref({
 export function useUser() {
   const { $api } = useNuxtApp();
   const toastStore = useToastStore();
+  const user = useUserStore();
   const getMe = async () => {
     try {
       const res = await $api.get("/auth/me");
+      user.setUser(res);
       firstname.value = res.name.split(" ")[0] || "";
       lastname.value = res.name.split(" ")[1] || "";
       email.value = res.email;
