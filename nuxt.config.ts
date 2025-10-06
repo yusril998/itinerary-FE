@@ -1,13 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
-  // Mode universal default (SSR). Untuk "frontend-only" bisa set ssr:false (lihat catatan performa di bawah).
   compatibilityDate: "2025-07-15",
-
-  // app: {
-  //   pageTransition: { name: "page", mode: "out-in" },
-  //   layoutTransition: { name: "layout", mode: "out-in" },
-  // },
 
   modules: [
     "@nuxt/image",
@@ -18,7 +12,6 @@ export default defineNuxtConfig({
 
   css: ["~/assets/css/main.css"],
 
-  // Tailwind v4 via Vite plugin
   vite: {
     plugins: [tailwindcss()],
     build: { target: "esnext", cssCodeSplit: true, minify: "esbuild" },
@@ -46,16 +39,51 @@ export default defineNuxtConfig({
     },
   },
 
-  // Runtime config untuk base API (aman untuk frontend)
   runtimeConfig: {
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE || "https://api.example.com",
     },
   },
 
-  // Contoh route rules performa (lihat bagian performa)
   routeRules: {
     "/": { prerender: true },
     "/app/**": { ssr: false },
+  },
+
+  // **Head global configuration untuk OG dan favicon**
+  app: {
+    head: {
+      title: "YourPacker",
+      meta: [
+        {
+          name: "description",
+          content:
+            "    AI takes care of the details, so you can focus on the adventure.",
+        },
+        // Open Graph
+        { property: "og:title", content: "Your Packer" },
+        {
+          property: "og:description",
+          content:
+            "    AI takes care of the details, so you can focus on the adventure.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: "https://app.goitinerary.xyz/" },
+        { name: "twitter:image", content: "/images/icons/logo.webp" },
+        // Twitter card
+        { name: "twitter:title", content: "Your Packer" },
+        {
+          name: "twitter:description",
+          content:
+            "    AI takes care of the details, so you can focus on the adventure.",
+        },
+        { name: "twitter:image", content: "/images/icons/logo.webp" },
+      ],
+      link: [
+        // Favicon
+        { rel: "icon", type: "image/png", href: "/favicon.ico" },
+        { rel: "apple-touch-icon", href: "/favicon.ico" },
+      ],
+    },
   },
 });
