@@ -14,15 +14,6 @@
         alt="Logo"
         @click="$router.push('/')"
       />
-      <button
-        class="absolute top-2 -right-3 w-6 h-6 flex items-center justify-center bg-primary text-white rounded-full shadow"
-        @click="isOpen = !isOpen"
-      >
-        <Icon
-          :name="isOpen ? 'mdi:chevron-left' : 'mdi:chevron-right'"
-          size="16"
-        />
-      </button>
     </div>
 
     <!-- Title -->

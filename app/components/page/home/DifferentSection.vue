@@ -7,7 +7,7 @@
         What Makes YourPacker Different From Others
       </h2>
 
-      <div class="flex items-start gap-10 lg:gap-16">
+      <div class="flex md:flex-row flex-col items-start gap-10 lg:gap-16">
         <!-- Image -->
         <div class="order-1">
           <img

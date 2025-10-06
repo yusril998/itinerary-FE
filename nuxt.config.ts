@@ -4,10 +4,10 @@ export default defineNuxtConfig({
   // Mode universal default (SSR). Untuk "frontend-only" bisa set ssr:false (lihat catatan performa di bawah).
   compatibilityDate: "2025-07-15",
 
-  app: {
-    pageTransition: { name: "page", mode: "default" },
-    layoutTransition: { name: "layout", mode: "default" },
-  },
+  // app: {
+  //   pageTransition: { name: "page", mode: "out-in" },
+  //   layoutTransition: { name: "layout", mode: "out-in" },
+  // },
 
   modules: [
     "@nuxt/image",

@@ -8,10 +8,5 @@ export default defineNuxtPlugin(() => {
       duration: 800, // durasi animasi
       once: true, // animasi hanya sekali
     });
-
-    // refresh saat route berubah
-    window.addEventListener("resize", () => {
-      AOS.refresh();
-    });
   }
 });

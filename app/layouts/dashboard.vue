@@ -14,4 +14,18 @@
       </main>
     </div>
   </div>
+  <ToastNotif
+    :message="toastStore.message"
+    :type="toastStore.type"
+    :showToast="toastStore.showToast"
+  />
 </template>
+<script setup>
+import { useToastStore } from "../stores/toast";
+import ToastNotif from "../components/global/ToastNotif.vue";
+import { onMounted } from "vue";
+const toastStore = useToastStore();
+onMounted(() => {
+  toastStore.handleCloseToast();
+});
+</script>
