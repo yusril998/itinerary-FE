@@ -150,6 +150,12 @@
         </ul>
       </div>
     </div>
+    <p
+      v-if="typeof error === 'string' && error"
+      class="mt-1 text-sm text-danger"
+    >
+      {{ error }}
+    </p>
   </div>
 </template>
 
@@ -171,6 +177,10 @@ const props = defineProps({
   placeholder: { type: String, default: "Pilih" },
   searchable: { type: Boolean, default: true }, // ⬅️ opsional search
   searchPlaceholder: { type: String, default: "Cari" },
+  error: {
+    default: false, // boolean | string
+    validator: (v) => typeof v === "boolean" || typeof v === "string",
+  },
   clearable: { type: Boolean, default: true },
   disabled: { type: Boolean, default: false },
   maxTagCount: { type: Number, default: 3 },

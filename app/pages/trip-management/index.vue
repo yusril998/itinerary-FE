@@ -29,6 +29,10 @@ definePageMeta({
   requiresAuth: true,
 });
 
+useHead({
+  title: "YourPacker | Trip Management",
+});
+
 const openModalCreate = ref(false);
 
 const tabs = [

@@ -37,15 +37,16 @@
       <!-- Actions -->
       <div class="flex items-center gap-2 sm:gap-3">
         <button
-          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border text-s-bold font-semibold border-white/30 hover:bg-white/10"
+          class="hidden sm:inline-flex items-center gap-2 px-5 h-[48px] rounded-full border text-s-bold font-semibold border-white/30 hover:bg-white/10"
         >
           <UiIcon :icon="SmartPhone02Icon" size="20" />
           <span class="hidden md:inline">Get app</span>
           <span class="md:hidden">App</span>
         </button>
+
         <button
           @click="$router.push('/auth')"
-          class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-3 rounded-full text-s-bold font-semibold bg-white text-gray-900 hover:opacity-90"
+          class="inline-flex items-center gap-2 px-5 h-[48px] rounded-full text-s-bold font-semibold bg-white text-gray-900 hover:opacity-90"
         >
           <span class="text-sm sm:text-base">Sign up free</span>
         </button>
@@ -95,9 +96,8 @@
       >
         <!-- Mobile: scrollable row -->
         <div
-          class="md:hidden flex items-center gap-6 bg-white/25 backdrop-blur-md rounded-xl px-4 py-4 overflow-x-auto snap-x snap-mandatory no-scrollbar"
+          class="md:hidden flex items-center justify-between bg-white/25 backdrop-blur-md rounded-xl px-4 py-4 no-scrollbar"
           aria-label="Partner brands"
-          data-aos="fade-up"
           data-aos-duration="700"
           data-aos-once="true"
         >
@@ -105,10 +105,9 @@
             v-for="(item, i) in brands"
             :key="`m-${i}`"
             :src="item"
-            class="h-8 w-auto shrink-0 snap-start"
+            class="max-h-[10px] w-full max-w-[50px] shrink-0 object-contain"
             alt=""
             loading="lazy"
-            data-aos="fade-up"
             :data-aos-delay="i * 80"
             data-aos-duration="600"
             data-aos-once="true"
@@ -121,6 +120,7 @@
           data-aos="fade-up"
           data-aos-duration="700"
           data-aos-once="true"
+          data-aos-offset="-1000"
         >
           <img
             v-for="(item, i) in brands"

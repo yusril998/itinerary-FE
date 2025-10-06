@@ -14,25 +14,49 @@
       <UiInput
         label="First Name"
         v-model="firstname"
+        :error="errors.firstname"
         placeholder="First name"
       />
-      <UiInput label="Last Name" v-model="lastname" placeholder="Last name" />
-      <UiInput label="Email" v-model="email" placeholder="Enter your email" />
-      <UiInputDate label="Date of Birth" class="w-full" />
+      <UiInput
+        label="Last Name"
+        :error="errors.lastname"
+        v-model="lastname"
+        placeholder="Last name"
+      />
+      <UiInput
+        label="Email"
+        :error="errors.email"
+        v-model="email"
+        placeholder="Enter your email"
+      />
+      <UiInput
+        type="date"
+        v-model="dob"
+        label="Date of Birth"
+        class="w-full"
+        :error="errors.dob"
+      />
       <UiDropdown
-        v-model="departure"
+        v-model="gender"
         :options="list"
         :searchable="false"
+        :error="errors.gender"
         label="Gender"
+        :errors="errors.gender"
         placeholder="Select Gender"
       />
       <UiInput
         label="Phone Number"
         v-model="phone"
+        :error="errors.phone"
         placeholder="Enter your phone number"
       />
       <div class="col-span-2">
-        <UiInput label="Address" placeholder="Enter your address" />
+        <UiInput
+          label="Address"
+          v-model="address"
+          placeholder="Enter your address"
+        />
       </div>
     </div>
   </section>
@@ -41,10 +65,19 @@
 <script setup>
 import { Edit02Icon } from "@hugeicons/core-free-icons";
 import { useUser } from "../../../composables/useUser";
+import UiInput from "../../ui/Input.vue";
 
-const { firstname, lastname, email, phone, editUser } = useUser();
-
-const departure = ref(null);
+const {
+  firstname,
+  lastname,
+  email,
+  phone,
+  gender,
+  address,
+  dob,
+  editUser,
+  errors,
+} = useUser();
 
 const list = ref([
   { label: "Male", value: "male" },

@@ -4,10 +4,12 @@
       <div class="col-span-1 relative" data-aos="fade-up">
         <PageProfilePhotoSection />
       </div>
-      <div class="col-span-2" data-aos="fade-up">
+      <div class="col-span-2 flex flex-col gap-5" data-aos="fade-up">
         <PageProfilePersonalSection />
+        <PageProfileSocialMediaSection />
       </div>
     </section>
+
     <GlobalModalLoading v-if="user.loading.value" />
   </ClientOnly>
 </template>
@@ -25,6 +27,10 @@ onMounted(() => {
 definePageMeta({
   layout: "dashboard",
   requiresAuth: true,
+});
+
+useHead({
+  title: "YourPacker | Profile",
 });
 </script>
 

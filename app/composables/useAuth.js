@@ -3,11 +3,13 @@ import { useNuxtApp } from "nuxt/app";
 import { ref, computed, reactive, toRaw, toRefs } from "vue";
 import { useSession } from "./useSession";
 import { useUserStore } from "../stores/user";
+import { useToastStore } from "../stores/toast";
 
 const loading = ref(false);
 
 export function useAuth() {
   const { $api } = useNuxtApp();
+  const toastStore = useToastStore();
   const saveSession = useSession();
   const accessToken = useCookie("access_token");
   const refreshToken = useCookie("refresh_token");
@@ -116,7 +118,12 @@ export function useAuth() {
       });
       await verifyFirebaseIdLogin(res.firebase_uid);
     } catch (e) {
-      console.log(e);
+      toastStore.handleShowToast({
+        isShow: true,
+        message: "Login Failed!",
+        timer: 3000,
+        type: "success",
+      });
     } finally {
       loading.value = false;
     }
@@ -134,10 +141,20 @@ export function useAuth() {
         expires_at: token.expires_at,
       });
       userStore.setUser(res.user);
-
+      toastStore.handleShowToast({
+        isShow: true,
+        message: "Login successfully!",
+        timer: 3000,
+        type: "success",
+      });
       router.push("/profile");
     } catch (error) {
-      console.error(error);
+      toastStore.handleShowToast({
+        isShow: true,
+        message: "Login Failed!",
+        timer: 3000,
+        type: "success",
+      });
     }
   };
 
@@ -162,10 +179,21 @@ export function useAuth() {
         expires_at: res.access_token.expires_at,
       });
       userStore.setUser(res.user);
+      toastStore.handleShowToast({
+        isShow: true,
+        message: "Login successfully!",
+        timer: 3000,
+        type: "success",
+      });
       router.push("/profile");
       return true;
     } catch (e) {
-      console.log(e);
+      toastStore.handleShowToast({
+        isShow: true,
+        message: "Login Failed!",
+        timer: 3000,
+        type: "success",
+      });
     } finally {
       loading.value = false;
     }

@@ -23,6 +23,9 @@ import { useFirebaseAuth } from "../composables/useFirebaseAuth";
 import { definePageMeta } from "#imports";
 
 definePageMeta({ layout: "blank" });
+useHead({
+  title: "YourPacker | Authentications",
+});
 
 const auth = useAuth(); // semua state & actions sudah siap dipakai
 const firebaseAuth = useFirebaseAuth();

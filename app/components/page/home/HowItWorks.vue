@@ -1,6 +1,6 @@
 <template>
   <!-- SECTION 1 -->
-  <section class="px-5 py-16 sm:py-20 lg:py-24 w-full">
+  <section class="px-5 py-16 sm:py-20 lg:px-20 lg:py-24 w-full">
     <div class="mx-auto max-w-screen-xl">
       <h2
         class="font-semibold text-center mb-10 sm:mb-14 lg:mb-20 text-[clamp(32px,6vw,48px)]"
@@ -9,7 +9,7 @@
       </h2>
 
       <div
-        class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16"
+        class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-[80px]"
       >
         <!-- Image -->
         <div class="order-1">
@@ -78,10 +78,10 @@
   </section>
 
   <!-- SECTION 2 (dibalik urutan di desktop) -->
-  <section class="px-5 py-16 sm:py-20 lg:py-24 w-full">
+  <section class="px-5 py-16 sm:py-20 lg:px-20 lg:py-24 w-full">
     <div class="mx-auto max-w-screen-xl">
       <div
-        class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16"
+        class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-[80px]"
       >
         <!-- Text -->
         <div class="order-2 lg:order-1 flex flex-col gap-6">
@@ -147,10 +147,10 @@
   </section>
 
   <!-- SECTION 3 -->
-  <section class="px-5 py-16 sm:py-20 lg:py-24 w-full">
+  <section class="px-5 py-16 sm:py-20 lg:px-20 lg:py-24 w-full">
     <div class="mx-auto max-w-screen-xl">
       <div
-        class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16"
+        class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-[80px]"
       >
         <!-- Image -->
         <div class="order-1">

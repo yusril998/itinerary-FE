@@ -164,21 +164,23 @@ onMounted(() => {
     <!-- Wrapper -->
     <div :class="[base, paddings, border, background]">
       <!-- Left icon -->
-      <Icon
-        v-if="leftIcon"
-        :name="leftIcon"
-        class="shrink-0"
-        :class="[
-          divider ? 'border-r border-neutral-200 pr-2 mr-1' : '',
-          disabled ? 'text-surface' : '',
-        ]"
-        @click="$emit('iconClick', 'left')"
-      />
+      <div v-if="leftIcon" class="flex items-center gap-2">
+        <Icon
+          :name="leftIcon"
+          class="shrink-0"
+          :class="[
+            divider ? 'border-r border-danger pr-2 mr-1' : '',
+            disabled ? 'text-surface' : '',
+          ]"
+          @click="$emit('iconClick', 'left')"
+        />
+        -
+      </div>
 
       <!-- Prefix text -->
       <span
         v-if="prefix"
-        class="shrink-0 border-r border-neutral-200 pr-3 mr-1 text-neutral-500 select-none"
+        class="shrink-0 border-r border-outline pr-3 mr-1 text-neutral-500 select-none"
       >
         {{ prefix }}
       </span>

@@ -1,5 +1,6 @@
+import moment from "moment";
 import { ref } from "vue";
-import { useUserStore } from "../stores/user";
+import { useToastStore } from "../stores/toast";
 
 // Global State
 const firstname = ref("");
@@ -10,43 +11,201 @@ const phone = ref("");
 const gender = ref(null);
 const address = ref("");
 const loading = ref(false);
+const selectedFile = ref(null);
+const previewUrl = ref(null);
+const fileInput = ref(null);
+const socialMedia = ref({
+  facebook: "",
+  instagram: "",
+  tiktok: "",
+  youtube: "",
+});
+
+// Object untuk menampung error validasi
+const errors = ref({
+  firstname: null,
+  lastname: null,
+  email: null,
+  dob: null,
+  phone: null,
+  gender: null,
+});
 
 export function useUser() {
   const { $api } = useNuxtApp();
-  const useStore = useUserStore();
-
+  const toastStore = useToastStore();
   const getMe = async () => {
     try {
       const res = await $api.get("/auth/me");
-      firstname.value = res.name.split(" ")[0];
-      lastname.value = res.name.split(" ")[1];
+      firstname.value = res.name.split(" ")[0] || "";
+      lastname.value = res.name.split(" ")[1] || "";
       email.value = res.email;
       phone.value = res.phone_number;
-    } catch (error) {}
+      previewUrl.value = res.profile.photo;
+      dob.value = moment(res.profile.birthday).format("YYYY-MM-DD");
+      address.value = res.profile.address;
+      gender.value = res.profile.gender;
+      socialMedia.value.facebook = res.profile.facebook;
+      socialMedia.value.instagram = res.profile.instagram;
+      socialMedia.value.tiktok = res.profile.tiktok;
+      socialMedia.value.youtube = res.profile.youtube;
+    } catch (error) {
+      console.error("Failed to fetch user:", error);
+    }
+  };
+
+  // Validasi sebelum edit
+  const validateUser = () => {
+    // reset errors
+    errors.value = {
+      firstname: null,
+      lastname: null,
+      email: null,
+      dob: null,
+      phone: null,
+      gender: null,
+    };
+
+    let isValid = true;
+
+    if (!firstname.value.trim()) {
+      errors.value.firstname = "First name is required";
+      isValid = false;
+    }
+    if (!lastname.value.trim()) {
+      errors.value.lastname = "Last name is required";
+      isValid = false;
+    }
+    if (!email.value.trim()) {
+      errors.value.email = "Email is required";
+      isValid = false;
+    }
+    if (!dob.value) {
+      errors.value.dob = "Date of birth is required";
+      isValid = false;
+    }
+    if (!phone.value.trim()) {
+      errors.value.phone = "Phone number is required";
+      isValid = false;
+    }
+    if (!gender.value) {
+      errors.value.gender = "Gender is required";
+      isValid = false;
+    }
+
+    return isValid;
   };
 
   const editUser = async () => {
+    if (!validateUser()) return;
+
     loading.value = true;
     try {
-      const res = await $api.put("user", {
-        name: `${firstname.value} ${lastname.value}`,
-        phone_number: phone.value,
+      const formData = new FormData();
+      formData.append("name", `${firstname.value} ${lastname.value}`);
+      formData.append("phone_number", phone.value);
+      formData.append("birthday", dob.value);
+      formData.append("gender", gender.value);
+      formData.append("address", address.value || "");
+      formData.append("facebook", socialMedia.value.facebook || "");
+      formData.append("instagram", socialMedia.value.instagram || "");
+      formData.append("tiktok", socialMedia.value.tiktok || "");
+      formData.append("youtube", socialMedia.value.youtube || "");
+      if (selectedFile.value) {
+        formData.append("photo", selectedFile.value);
+      }
+
+      await $api.put("user", formData);
+      await getMe();
+      // optional: clear errors after successful update
+      errors.value = {
+        firstname: null,
+        lastname: null,
+        email: null,
+        dob: null,
+        phone: null,
+        gender: null,
+      };
+      toastStore.handleShowToast({
+        isShow: true,
+        message: "Profile updated successfully!",
+        timer: 3000,
+        type: "success",
       });
-      console.log(res);
-      getMe();
     } catch (error) {
+      toastStore.handleShowToast({
+        isShow: true,
+        message: "Profile update failed!",
+        timer: 3000,
+        type: "danger",
+      });
     } finally {
       loading.value = false;
     }
   };
 
+  const openFilePicker = () => {
+    fileInput.value?.click();
+  };
+
+  const handleFileChange = (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    // Validasi tipe file
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
+      toastStore.handleShowToast({
+        isShow: true,
+        message: "Only JPG and PNG files are allowed",
+        timer: 3000,
+        type: "danger",
+      });
+      if (fileInput.value) fileInput.value.value = "";
+      return;
+    }
+
+    // Validasi ukuran file (maks 1 MB)
+    if (file.size > 1_048_576) {
+      toastStore.handleShowToast({
+        isShow: true,
+        message: "File size must be less than 1 MB",
+        timer: 3000,
+        type: "danger",
+      });
+      if (fileInput.value) fileInput.value.value = "";
+      return;
+    }
+
+    // Reset error photo jika lolos validasi
+
+    selectedFile.value = file;
+    previewUrl.value = URL.createObjectURL(file);
+    editUser();
+  };
+
+  const removePhoto = () => {
+    selectedFile.value = null;
+    editUser();
+  };
+
   return {
     getMe,
     editUser,
+    openFilePicker,
+    handleFileChange,
+    removePhoto,
     firstname,
     lastname,
     email,
+    gender,
+    address,
+    dob,
     phone,
     loading,
+    selectedFile,
+    previewUrl,
+    fileInput,
+    socialMedia,
+    errors, // <-- expose errors ke komponen
   };
 }
