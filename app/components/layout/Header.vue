@@ -14,11 +14,20 @@
         @click="toggle"
       >
         <img
+          v-if="user?.user?.profile?.photo"
+          :src="user?.user?.profile?.photo"
+          alt="Profile"
+          class="w-8 h-8 rounded-full object-cover"
+        />
+        <img
+          v-else
           src="/images/auth/auth-image.webp"
           alt="Profile"
           class="w-8 h-8 rounded-full object-cover"
         />
-        <span class="text-sm font-medium text-gray-700">Mario Siregar</span>
+        <span class="text-sm font-medium text-gray-700">{{
+          user?.user?.name
+        }}</span>
         <svg
           class="w-4 h-4 text-gray-500 transition-transform"
           :class="{ 'rotate-180': open }"
@@ -70,8 +79,10 @@
 <script setup>
 import { ref } from "vue";
 import { useAuth } from "../../composables/useAuth";
+import { useUserStore } from "../../stores/user";
 
 const auth = useAuth();
+const user = useUserStore();
 
 const open = ref(false);
 const toggle = () => (open.value = !open.value);
