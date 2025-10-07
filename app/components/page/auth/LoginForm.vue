@@ -1,7 +1,11 @@
 <template>
   <div class="flex flex-col justify-center">
     <div class="mb-5 md:mb-[60px]">
-      <img src="/images/icons/logo.webp" class="w-[170px] mb-6" alt="" />
+      <img
+        src="/images/icons/logo.webp"
+        class="w-[170px] md:hidden block mb-6"
+        alt=""
+      />
       <h1
         class="font-semibold text-[24px] md:text-[28px] font-sora mb-[3px] md:mb-4"
       >
@@ -31,16 +35,9 @@
           :error="errors.password"
         />
       </div>
-      <div class="mb-[14px] md:mb-6">
-        <UiInput
-          v-model="confirmPassword"
-          placeholder="At least 8 character"
-          type="password"
-          label="Confirm Password"
-          :error="errors.confirmPassword"
-        />
-      </div>
+
       <div
+        @click="$router.push('/forgot-password')"
         class="text-s-bold text-primary hover:underline cursor-pointer text-end mb-6 md:mb-8"
       >
         Forgot Password?
@@ -90,7 +87,7 @@ import { useRouter } from "vue-router";
 import { useAuth } from "../../../composables/useAuth";
 import { useFirebaseAuth } from "../../../composables/useFirebaseAuth";
 
-const { email, password, login, errors, confirmPassword } = useAuth();
+const { email, password, login, errors } = useAuth();
 const firebaseAuth = useFirebaseAuth();
 
 const router = useRouter();
