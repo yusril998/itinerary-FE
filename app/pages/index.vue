@@ -8,6 +8,7 @@
     <PageHomeFaqSection />
     <PageHomeReviewSection />
     <PageHomeBannerSection />
+    <LayoutFooter />
   </ClientOnly>
 </template>
 

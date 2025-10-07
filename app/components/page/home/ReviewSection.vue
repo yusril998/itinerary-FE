@@ -1,23 +1,23 @@
 <template>
-  <section class="px-5 py-12 sm:py-16 lg:py-[100px] w-full">
+  <section class="px-6 py-[60px] sm:py-16 lg:py-[100px] w-full">
     <!-- Header -->
     <div
-      class="flex flex-col gap-3 items-center justify-center mb-8 sm:mb-10 lg:mb-[60px]"
+      class="flex flex-col gap-3 items-center justify-center mb-10 lg:mb-[60px]"
     >
       <h1
-        class="font-bold max-w-[779px] text-center leading-tight text-[28px] sm:text-[36px] lg:text-[48px]"
+        class="font-bold max-w-[779px] text-center leading-normal text-[28px] sm:text-[36px] lg:text-[48px]"
       >
         What Travelers Says About YourPacker
       </h1>
       <p
-        class="text-m-regular text-on-surface-variant max-w-[492px] text-center px-2"
+        class="text-s font-montserrat md:text-m text-on-surface-variant max-w-[492px] text-center px-2"
       >
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore.
+        Hear from real users who’ve transformed the way they travel with our AI.
       </p>
     </div>
 
     <!-- Controls -->
+    <!-- Controls (tetap, tapi menyesuaikan pages dinamis) -->
     <div class="flex items-center justify-between mb-3 sm:mb-4">
       <!-- dots -->
       <div class="flex items-center gap-2 sm:gap-2.5">
@@ -73,42 +73,27 @@
       </div>
     </div>
 
-    <!-- Viewport -->
-    <div
-      ref="viewport"
-      class="overflow-hidden"
-      @pointerdown="onPointerDown"
-      @pointerup="onPointerUp"
-      @pointerleave="onPointerLeave"
-      @pointercancel="onPointerLeave"
-    >
-      <!-- Track -->
-      <div
-        ref="track"
-        class="flex transition-transform duration-500 will-change-transform"
-        :style="{ transform: `translateX(-${translateX}px)`, gap: gap + 'px' }"
-      >
-        <!-- Cards -->
+    <!-- ====== MOBILE: 3 kartu vertikal per halaman ====== -->
+    <div class="sm:hidden">
+      <div class="flex flex-col" :style="{ gap: gap + 'px' }">
         <article
-          v-for="(t, i) in items"
-          :key="i"
-          class="shrink-0 bg-surface-tint rounded-2xl p-4 sm:p-5 lg:p-6 relative"
-          :style="{ width: cardWidth + 'px' }"
+          v-for="(t, i) in items.slice(
+            index * mobilePerPage,
+            index * mobilePerPage + mobilePerPage
+          )"
+          :key="`m-${i}-${t.name}`"
+          class="bg-surface-tint rounded-2xl p-4 relative"
         >
-          <!-- quote icon -->
+          <!-- (ISI KARTU SAMA seperti punyamu) -->
           <div class="absolute top-3 right-3 text-black/20">
-            <img
-              src="/images/icons/quote.png"
-              alt=""
-              class="size-8 sm:size-9 md:size-10"
-            />
+            <img src="/images/icons/quote.png" alt="" class="size-8" />
           </div>
 
           <div class="flex flex-col justify-between h-full">
-            <div class="space-y-3 sm:space-y-4">
+            <div class="space-y-3">
               <div class="flex items-center gap-3">
                 <div
-                  class="shrink-0 size-[52px] sm:size-[60px] rounded-full overflow-hidden ring-1 ring-black/10"
+                  class="shrink-0 size-[52px] rounded-full overflow-hidden ring-1 ring-black/10"
                 >
                   <img
                     v-if="t.avatar"
@@ -131,16 +116,92 @@
                 </div>
               </div>
 
-              <!-- body -->
-              <p
-                class="mt-3 sm:mt-4 text-m-regular text-gray-700 leading-relaxed"
-              >
+              <p class="mt-3 text-m-regular text-gray-700 leading-relaxed">
                 {{ t.text }}
               </p>
             </div>
 
-            <!-- stars -->
-            <div class="mt-3 sm:mt-4 flex items-center gap-1 text-amber-500">
+            <div class="mt-3 flex items-center gap-1 text-amber-500">
+              <svg
+                v-for="n in 5"
+                :key="n"
+                viewBox="0 0 24 24"
+                class="size-4"
+                :fill="n <= t.rating ? 'currentColor' : 'none'"
+                :stroke="n <= t.rating ? 'currentColor' : '#e5e7eb'"
+              >
+                <path
+                  d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                />
+              </svg>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ====== ≥SM: carousel horizontal yang ada sekarang ====== -->
+    <div
+      ref="viewport"
+      class="overflow-hidden hidden sm:block"
+      @pointerdown="onPointerDown"
+      @pointerup="onPointerUp"
+      @pointerleave="onPointerLeave"
+      @pointercancel="onPointerLeave"
+    >
+      <div
+        ref="track"
+        class="flex transition-transform duration-500 will-change-transform"
+        :style="{ transform: `translateX(-${translateX}px)`, gap: gap + 'px' }"
+      >
+        <article
+          v-for="(t, i) in items"
+          :key="`d-${i}-${t.name}`"
+          class="shrink-0 bg-surface-tint rounded-2xl p-5 lg:p-6 relative"
+          :style="{ width: cardWidth + 'px' }"
+        >
+          <!-- (ISI KARTU SAMA seperti punyamu) -->
+          <div class="absolute top-3 right-3 text-black/20">
+            <img
+              src="/images/icons/quote.png"
+              alt=""
+              class="size-9 lg:size-10"
+            />
+          </div>
+
+          <div class="flex flex-col justify-between h-full">
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">
+                <div
+                  class="shrink-0 size-[60px] rounded-full overflow-hidden ring-1 ring-black/10"
+                >
+                  <img
+                    v-if="t.avatar"
+                    :src="t.avatar"
+                    :alt="t.name"
+                    class="w-full h-full object-cover"
+                  />
+                  <div
+                    v-else
+                    class="w-full h-full grid place-items-center bg-gray-200 text-gray-600 text-sm"
+                  >
+                    {{ initials(t.name) }}
+                  </div>
+                </div>
+                <div>
+                  <div class="font-semibold text-m-bold">{{ t.name }}</div>
+                  <div class="text-xs text-s-regular text-on-surface-variant">
+                    {{ t.role }}
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-4 text-m-regular text-gray-700 leading-relaxed">
+                {{ t.text }}
+              </p>
+            </div>
+
+            <div class="mt-4 flex items-center gap-1 text-amber-500">
               <svg
                 v-for="n in 5"
                 :key="n"
@@ -203,15 +264,15 @@ const items = ref([
   },
 ]);
 
-/* state & util */
 const viewport = ref(null);
 const index = ref(0);
 const pages = ref(1);
 const cardWidth = ref(320);
 const translateX = ref(0);
 
-/* gap responsif: 14 (mobile), 16 (sm), 20 (lg) */
 const gap = ref(20);
+const isMobile = ref(false);
+const mobilePerPage = 3;
 
 function initials(name) {
   return name
@@ -220,30 +281,45 @@ function initials(name) {
     .slice(0, 2)
     .join("");
 }
+
 function perView() {
   const w = window.innerWidth;
-  if (w >= 1024) return 3; // desktop (tetap)
-  if (w >= 640) return 2; // tablet
-  return 1; // mobile
+  if (w >= 1024) return 3;
+  if (w >= 640) return 2;
+  return 1;
 }
+
 function recalc() {
-  if (!viewport.value) return;
-  const pv = perView();
-  const w = viewport.value.clientWidth;
+  const w = window.innerWidth;
+  isMobile.value = w < 640;
 
-  // set gap hanya untuk mobile/tablet (desktop tetap 20)
-  if (w >= 1024) gap.value = 20;
-  else if (w >= 640) gap.value = 16;
-  else gap.value = 14;
+  if (isMobile.value) {
+    // Mobile: 3 item/halaman, vertikal (tanpa translateX)
+    gap.value = 14;
+    pages.value = Math.max(1, Math.ceil(items.value.length / mobilePerPage));
+    index.value = Math.min(index.value, pages.value - 1);
+    translateX.value = 0; // tidak dipakai di mobile
+  } else {
+    // ≥sm: carousel horizontal seperti biasa
+    if (!viewport.value) return;
+    const pv = perView();
+    const vw = viewport.value.clientWidth;
 
-  cardWidth.value = Math.floor((w - gap.value * (pv - 1)) / pv);
-  pages.value = Math.max(1, items.value.length - pv + 1);
-  index.value = Math.min(index.value, pages.value - 1);
-  translateX.value = index.value * (cardWidth.value + gap.value);
+    if (vw >= 1024) gap.value = 20;
+    else if (vw >= 640) gap.value = 16;
+
+    cardWidth.value = Math.floor((vw - gap.value * (pv - 1)) / pv);
+    pages.value = Math.max(1, items.value.length - pv + 1);
+    index.value = Math.min(index.value, pages.value - 1);
+    translateX.value = index.value * (cardWidth.value + gap.value);
+  }
 }
+
 function goTo(i) {
   index.value = Math.max(0, Math.min(i, pages.value - 1));
-  translateX.value = index.value * (cardWidth.value + gap.value);
+  if (!isMobile.value) {
+    translateX.value = index.value * (cardWidth.value + gap.value);
+  }
 }
 function next() {
   goTo(index.value + 1);
@@ -252,12 +328,14 @@ function prev() {
   goTo(index.value - 1);
 }
 
-/* drag/swipe */
+/* drag/swipe (hanya untuk ≥sm) */
 let startX = 0;
 function onPointerDown(e) {
+  if (isMobile.value) return;
   startX = e.clientX;
 }
 function onPointerUp(e) {
+  if (isMobile.value) return;
   const dx = e.clientX - startX;
   if (Math.abs(dx) > 50) {
     if (dx < 0) next();
@@ -269,13 +347,11 @@ function onPointerLeave() {
   startX = 0;
 }
 
-/* keyboard */
 function onKey(e) {
   if (e.key === "ArrowRight") next();
   else if (e.key === "ArrowLeft") prev();
 }
 
-/* lifecycle */
 onMounted(() => {
   recalc();
   window.addEventListener("resize", recalc);

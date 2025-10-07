@@ -1,10 +1,19 @@
 <script setup>
 import { useAuth } from "~/composables/useAuth";
 import { useFirebaseAuth } from "../../../composables/useFirebaseAuth";
+import { useUser } from "../../../composables/useUser";
 
 const auth = useAuth();
-const { firstname, lastname, email, password, loading, register, errors } =
-  useAuth();
+const {
+  firstname,
+  lastname,
+  email,
+  password,
+  loading,
+  register,
+  errors,
+  confirmPassword,
+} = useAuth();
 
 const firebaseAuth = useFirebaseAuth();
 
@@ -73,6 +82,15 @@ const switchForm = () => {
           type="password"
           label="Password"
           :error="errors.password"
+        />
+      </div>
+      <div class="mb-[14px] md:mb-6">
+        <UiInput
+          v-model="confirmPassword"
+          placeholder="At least 8 character"
+          type="password"
+          label="Confirm Password"
+          :error="errors.confirmPassword"
         />
       </div>
 

@@ -125,7 +125,7 @@ const base =
   "w-full flex items-center gap-2 rounded-lg border transition outline-none disabled:bg-surface-tint disabled:text-neutral-400 disabled:cursor-not-allowed";
 
 const paddings = computed(() =>
-  props.size === "sm" ? "h-10 px-4 text-sm" : "h-12 px-5 text-base"
+  props.size === "sm" ? "h-10 px-4 text-sm" : "h-12 px-3 text-base"
 );
 
 const background = computed(() =>
@@ -227,7 +227,7 @@ onMounted(() => {
     <!-- Error text -->
     <p
       v-if="typeof error === 'string' && error"
-      class="mt-1 text-sm text-danger"
+      class="mt-1 text-xs text-danger"
     >
       {{ error }}
     </p>

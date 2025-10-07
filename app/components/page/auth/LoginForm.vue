@@ -31,6 +31,15 @@
           :error="errors.password"
         />
       </div>
+      <div class="mb-[14px] md:mb-6">
+        <UiInput
+          v-model="confirmPassword"
+          placeholder="At least 8 character"
+          type="password"
+          label="Confirm Password"
+          :error="errors.confirmPassword"
+        />
+      </div>
       <div
         class="text-s-bold text-primary hover:underline cursor-pointer text-end mb-6 md:mb-8"
       >
@@ -81,7 +90,7 @@ import { useRouter } from "vue-router";
 import { useAuth } from "../../../composables/useAuth";
 import { useFirebaseAuth } from "../../../composables/useFirebaseAuth";
 
-const { email, password, login, errors } = useAuth();
+const { email, password, login, errors, confirmPassword } = useAuth();
 const firebaseAuth = useFirebaseAuth();
 
 const router = useRouter();

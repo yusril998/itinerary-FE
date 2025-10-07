@@ -6,6 +6,7 @@
       </div>
       <div class="col-span-2 flex flex-col gap-5" data-aos="fade-up">
         <PageProfilePersonalSection />
+        <hr class="text-outline" />
         <PageProfileSocialMediaSection />
       </div>
     </section>

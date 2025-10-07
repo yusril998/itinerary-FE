@@ -1,5 +1,5 @@
 <template>
-  <section class="px-5 py-12 sm:py-16 lg:py-[100px] w-full">
+  <section class="px-6 py-[60px] sm:py-16 lg:py-[100px] w-full">
     <!-- Header -->
     <div
       class="flex flex-col gap-3 items-center justify-center mb-10 sm:mb-14 lg:mb-[60px]"
@@ -22,12 +22,17 @@
         :key="index"
         class="w-full bg-surface-tint rounded-2xl lg:rounded-3xl p-5 sm:p-6"
       >
-        <UiIcon :icon="item.name" class="text-primary mb-3 sm:mb-4" size="32" />
+        <UiIcon
+          :icon="item.name"
+          class="text-primary mb-3 sm:mb-4 size-6 md:size-8"
+        />
         <div class="space-y-1.5 sm:space-y-2">
-          <h1 class="heading-m font-semibold text-on-surface">
+          <h1
+            class="text-heading-xs md:text-heading-m font-semibold text-on-surface"
+          >
             {{ item.title }}
           </h1>
-          <span class="text-m-regular text-on-surface-variant">
+          <span class="text-s md:text-m font-normal text-on-surface-variant">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
             eiusmod tempor.
           </span>

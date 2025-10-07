@@ -1,5 +1,5 @@
 <template>
-  <section class="px-5 py-12 sm:py-16 lg:py-[100px] w-full">
+  <section class="px-5 py-[60px] sm:py-16 lg:py-[100px] w-full">
     <!-- Header -->
     <div
       class="flex flex-col gap-3 items-center text-center mb-10 sm:mb-14 lg:mb-[60px]"
@@ -9,7 +9,7 @@
       >
         Frequently Asked Questions
       </h1>
-      <p class="text-m-regular text-on-surface-variant">
+      <p class="text-s font-montserrat text-on-surface-variant">
         Everything you need to know about the itinerary product and features.
       </p>
     </div>
@@ -20,7 +20,7 @@
     >
       <!-- IMG wrapper: ikut tinggi konten di desktop, rasio stabil di mobile -->
       <div
-        class="w-full lg:w-[400px] rounded-2xl lg:rounded-3xl overflow-hidden self-stretch"
+        class="lg:w-[400px] rounded-2xl lg:rounded-3xl overflow-hidden self-stretch"
       >
         <div class="relative aspect-[4/3] lg:aspect-auto lg:h-full">
           <img
@@ -34,7 +34,7 @@
       </div>
 
       <!-- Accordion -->
-      <div class="flex-1 self-center">
+      <div class="flex-1 w-full self-center">
         <div
           v-for="(item, i) in faqs"
           :key="i"
@@ -44,7 +44,9 @@
           <div
             class="flex items-start sm:items-center justify-between gap-3 sm:gap-4"
           >
-            <div class="heading-xs font-semibold text-on-surface pr-2">
+            <div
+              class="text-m md:text-heading-xs font-semibold text-on-surface pr-2"
+            >
               {{ item.q }}
             </div>
 
@@ -55,7 +57,7 @@
               :aria-expanded="openIndex === i ? 'true' : 'false'"
               :aria-controls="`faq-panel-${i}`"
               @click="toggle(i)"
-              class="shrink-0"
+              customClass="shrink-0 hidden md:flex w-max"
             />
           </div>
 
@@ -65,11 +67,20 @@
               v-show="openIndex === i"
               :id="`faq-panel-${i}`"
               role="region"
-              class="mt-2.5 sm:mt-3 text-on-surface-variant text-m-regular overflow-hidden"
+              class="mt-2.5 sm:mt-3 text-on-surface-variant text-s md:text-m overflow-hidden"
             >
               {{ item.a }}
             </div>
           </transition>
+          <UiButton
+            :button-type="openIndex === i ? 'black-outline' : 'black'"
+            :text="openIndex === i ? 'View less' : 'View more'"
+            icon-position="right"
+            :aria-expanded="openIndex === i ? 'true' : 'false'"
+            :aria-controls="`faq-panel-${i}`"
+            @click="toggle(i)"
+            customClass="shrink-0 block md:hidden mt-3"
+          />
         </div>
       </div>
     </div>
@@ -94,11 +105,11 @@ const faqs = ref([
   },
   {
     q: "How does billing work?",
-    a: "We bill monthly or annually depending on your choice. Invoices are emailed and available in your account.",
+    a: "Billing is handled securely on a monthly or annual basis, depending on your chosen plan. You’ll receive a detailed invoice after each payment for your records.",
   },
   {
     q: "How do I change my account email?",
-    a: "Go to Account → Profile and update your primary email. We will send a confirmation link.",
+    a: "Just head to your account settings, select Profile, and update your email address. You’ll receive a confirmation link to verify your new email for security purposes.",
   },
 ]);
 

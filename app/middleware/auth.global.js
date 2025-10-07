@@ -19,15 +19,15 @@ export default defineNuxtRouteMiddleware((to, from) => {
     const lastRoute = useCookie("last_protected_route");
 
     // Kalau ada rute terakhir, arahkan ke sana
-    if (lastRoute.value) {
-      return navigateTo(lastRoute.value);
-    }
+    // if (lastRoute.value) {
+    //   return navigateTo(lastRoute.value);
+    // }
 
     // Kalau tidak ada, fallback
-    if (process.client) {
-      window.history.length > 1 ? window.history.back() : navigateTo("/");
-    } else {
-      return navigateTo("/");
-    }
+    // if (process.client) {
+    //   window.history.length > 1 ? window.history.back() : navigateTo("/");
+    // } else {
+    return navigateTo("/");
+    // }
   }
 });
