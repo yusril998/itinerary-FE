@@ -1,5 +1,5 @@
 <template>
-  <section class="px-5 py-12 sm:py-16 lg:py-[100px] w-full">
+  <section class="px-6 py-[60px] sm:py-16 lg:py-[100px] w-full">
     <!-- Header -->
     <div
       class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-6 mb-10 sm:mb-14 lg:mb-[60px]"
@@ -11,7 +11,7 @@
           Popular Destination
         </h1>
         <p
-          class="text-on-surface-variant text-[15px] sm:text-[16px] lg:text-[18px]"
+          class="text-on-surface-variant text-[14px] font-montserrat sm:text-[16px] lg:text-[18px]"
         >
           Explore popular destination and start planning your trip.
         </p>
@@ -22,7 +22,7 @@
           button-type="black"
           :text="'Explore more'"
           icon-position="right"
-          class="w-full sm:w-auto"
+          class="w-max sm:w-auto"
         />
       </div>
     </div>
@@ -31,11 +31,7 @@
     <div
       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-4 sm:mb-5"
     >
-      <div
-        v-for="(d, i) in row1"
-        :key="'r1-' + i"
-        :class="['col-span-1', d.span]"
-      >
+      <div v-for="(d, i) in row1" :key="'r1-' + i" :class="[d.span]">
         <div
           class="relative rounded-2xl lg:rounded-3xl overflow-hidden group cursor-pointer h-[240px] sm:h-[300px] lg:h-[390px]"
         >
@@ -80,11 +76,7 @@
 
     <!-- ROW 2: grid 12 kolom di desktop (4 | 3 | 2) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
-      <div
-        v-for="(d, i) in row2"
-        :key="'r2-' + i"
-        :class="['col-span-1', d.span]"
-      >
+      <div v-for="(d, i) in row2" :key="'r2-' + i" :class="[d.span]">
         <div
           class="relative rounded-2xl lg:rounded-3xl overflow-hidden group cursor-pointer h-[240px] sm:h-[300px] lg:h-[390px]"
         >

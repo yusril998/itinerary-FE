@@ -1,5 +1,5 @@
 <template>
-  <section class="py-16 sm:py-20 lg:py-[100px] md:mx-0 mx-5">
+  <section class=" ">
     <div
       class="relative rounded-2xl sm:rounded-3xl overflow-hidden w-full h-[260px] md:h-[420px]"
     >
@@ -17,7 +17,7 @@
       <div class="absolute inset-0 grid place-items-center text-center px-4">
         <div class="max-w-[720px] mx-auto">
           <h2
-            class="text-white font-semibold leading-tight text-[22px] sm:text-3xl md:text-5xl"
+            class="text-white font-semibold leading-tight w-[320px] md:w-full text-[22px] sm:text-3xl md:text-5xl"
           >
             Let's Plan Your Amazing<br class="hidden sm:block" />
             Trip With Us
@@ -28,7 +28,7 @@
             aria-label="Start your AI journey"
           >
             <UiIcon :icon="SparklesIcon" />
-            <span class="text-sm sm:text-base">Start your AI journey</span>
+            <span class="text-sm sm:text-base">Get started</span>
           </button>
         </div>
       </div>

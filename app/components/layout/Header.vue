@@ -3,12 +3,14 @@
     class="flex items-center justify-between p-6 border-b border-[#E5E6E6] bg-white relative"
   >
     <!-- Judul halaman -->
-    <h1 class="heading-s font-semibold capitalize">
-      {{ $route.name.split("-").join(" ") }}
+    <h1
+      class="text-[14px] font-montserrat md:text-[20px] font-semibold capitalize"
+    >
+      {{ title }}
     </h1>
 
     <!-- Dropdown Profil -->
-    <div class="relative">
+    <div class="relative md:block hidden">
       <button
         class="flex items-center gap-3 px-3 py-2 rounded-lg border border-transparent hover:border-[#E5E6E6] hover:bg-gray-50 transition"
         @click="toggle"
@@ -80,13 +82,22 @@
 import { ref } from "vue";
 import { useAuth } from "../../composables/useAuth";
 import { useUserStore } from "../../stores/user";
+import { useRoute } from "vue-router";
 
 const auth = useAuth();
 const user = useUserStore();
+const route = useRoute();
 
 const open = ref(false);
 const toggle = () => (open.value = !open.value);
 
+// util fallback: ubah 'trip-management-id' → 'Trip Management Id'
+const startCase = (s = "") =>
+  s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+const title = computed(() => {
+  return route.meta?.headerTitle || startCase(String(route.name || ""));
+});
 function logout() {
   // contoh handler logout
   auth.logout();

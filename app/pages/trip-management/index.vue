@@ -1,7 +1,12 @@
 <template>
   <section class="flex flex-col flex-1">
     <UiTabs :tabs="tabs" v-model="active" />
-    <div class="flex-1 flex flex-col items-center justify-center">
+    <div
+      class="grid 2xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mt-5"
+    >
+      <CardItinerary />
+    </div>
+    <!-- <div class="flex-1 flex flex-col items-center justify-center">
       <EmptyState>
         <UiButton
           @click="openModalCreate = true"
@@ -11,7 +16,7 @@
           text="New Trip"
         />
       </EmptyState>
-    </div>
+    </div> -->
     <PageTripModalCreateItinerary
       v-if="openModalCreate"
       @closeModal="openModalCreate = false"
@@ -22,6 +27,7 @@
 <script setup>
 import { PlusSignIcon } from "@hugeicons/core-free-icons";
 import EmptyState from "~/components/global/EmptyState.vue";
+import CardItinerary from "../../components/page/trip/CardItinerary.vue";
 
 definePageMeta({
   layout: "dashboard",
@@ -33,6 +39,19 @@ useHead({
   title: "YourPacker | Trip Management",
 });
 
+const width = ref(0);
+
+function updateWidth() {
+  width.value = window.innerWidth;
+}
+
+onMounted(() => {
+  window.addEventListener("resize", updateWidth);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("resize", updateWidth);
+});
 const openModalCreate = ref(false);
 
 const tabs = [

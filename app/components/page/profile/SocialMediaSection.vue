@@ -2,13 +2,6 @@
   <section class="bg-white w-full rounded-3xl overflow-y-visible p-6">
     <div class="flex items-center justify-between mb-7">
       <h1 class="heading-xs font-semibold">Social Media</h1>
-      <UiButton
-        @click="editUser"
-        buttonType="primary-none"
-        text="Edit"
-        iconPosition="left"
-        :icon="Edit02Icon"
-      />
     </div>
     <div class="grid grid-cols-2 gap-6">
       <UiInput

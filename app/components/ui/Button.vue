@@ -1,6 +1,11 @@
 <template>
   <button
-    :class="[baseClass, sizeClasses[props.size], typeClasses[props.buttonType]]"
+    :class="[
+      baseClass,
+      sizeClasses[props.size],
+      typeClasses[props.buttonType],
+      customClass,
+    ]"
   >
     <!-- Icon kiri -->
     <UiIcon
@@ -29,8 +34,8 @@ const baseClass =
   "rounded-full border flex items-center cursor-pointer justify-center gap-2 duration-300";
 
 const sizeClasses = {
-  small: "h-[36px] px-4 text-xs-bold",
-  large: "h-[48px] px-5 text-s-bold",
+  small: "h-[36px] px-4 text-xs font-semibold",
+  large: "h-[48px] px-5 text-s font-semibold",
 };
 
 const typeClasses = {
@@ -76,6 +81,10 @@ const props = defineProps({
   icon: {
     type: Object, // bisa component apa saja
     default: undefined,
+  },
+  customClass: {
+    type: String,
+    default: "",
   },
   iconPosition: {
     type: String,
