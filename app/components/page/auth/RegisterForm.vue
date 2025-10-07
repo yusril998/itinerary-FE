@@ -27,15 +27,22 @@ const switchForm = () => {
 
 <template>
   <div class="flex flex-col justify-center">
-    <div class="mb-[60px]">
-      <h1 class="font-semibold text-[28px] mb-4">Register✨</h1>
-      <p class="text-on-surface text-m-regular">
-        Lorem ipsum dolor sit amet consectetur.
+    <div class="mb-5 md:mb-[60px]">
+      <img src="/images/icons/logo.webp" class="w-[170px] mb-6" alt="" />
+      <h1
+        class="font-semibold text-[24px] md:text-[28px] font-sora mb-[3px] md:mb-4"
+      >
+        Register✨
+      </h1>
+      <p class="text-on-surface text-s-regular md:text-m-regular">
+        Sign up to start planning smarter trips with ease
       </p>
     </div>
 
     <div class="max-w-[400px] w-full">
-      <div class="grid grid-cols-2 gap-4 mb-6">
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 gap-[14px] md:gap-4 mb-[14px] md:mb-6"
+      >
         <UiInput
           placeholder="First Name"
           v-model="firstname"
@@ -50,7 +57,7 @@ const switchForm = () => {
         />
       </div>
 
-      <div class="mb-6">
+      <div class="mb-[14px] md:mb-6">
         <UiInput
           placeholder="Enter your email"
           v-model="email"
@@ -59,7 +66,7 @@ const switchForm = () => {
         />
       </div>
 
-      <div class="mb-6">
+      <div class="mb-[14px] md:mb-6">
         <UiInput
           v-model="password"
           placeholder="At least 8 character"
@@ -69,7 +76,7 @@ const switchForm = () => {
         />
       </div>
 
-      <div class="grid grid-cols-1 gap-8">
+      <div class="grid grid-cols-1 gap-6 md:gap-8">
         <!-- PENTING: panggil onSubmit + disabled saat loading / invalid -->
         <UiButton
           buttonType="primary"

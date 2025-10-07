@@ -1,15 +1,20 @@
 <template>
   <div class="flex flex-col justify-center">
-    <div class="mb-[60px]">
-      <h1 class="font-semibold text-[28px] mb-4">Login✨</h1>
-      <p
-        class="text-on-surface text-m-regular Lorem ipsum dolor sit amet consectetur."
+    <div class="mb-5 md:mb-[60px]">
+      <img src="/images/icons/logo.webp" class="w-[170px] mb-6" alt="" />
+      <h1
+        class="font-semibold text-[24px] md:text-[28px] font-sora mb-[3px] md:mb-4"
       >
-        Lorem ipsum dolor sit amet consectetur.
+        Login✨
+      </h1>
+      <p
+        class="text-on-surface font-montserrat text-s-regular md:text-m-regular Lorem ipsum dolor sit amet consectetur."
+      >
+        Log in to unlock your ultimate smart trip planner experience
       </p>
     </div>
     <div class="max-w-[380px] w-full">
-      <div class="mb-6">
+      <div class="mb-[14px] md:mb-6">
         <UiInput
           placeholder="Enter your email"
           v-model="email"
@@ -17,7 +22,7 @@
           :error="errors.email"
         />
       </div>
-      <div class="mb-6">
+      <div class="mb-[14px] md:mb-6">
         <UiInput
           v-model="password"
           placeholder="At least 8 character"
@@ -27,7 +32,7 @@
         />
       </div>
       <div
-        class="text-s-bold text-primary hover:underline cursor-pointer text-end mb-8"
+        class="text-s-bold text-primary hover:underline cursor-pointer text-end mb-6 md:mb-8"
       >
         Forgot Password?
       </div>
@@ -42,13 +47,13 @@
         <div class="grid grid-cols-2 gap-4">
           <button
             @click="firebaseAuth.loginWithGoogle()"
-            class="w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center"
+            class="max-w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center"
           >
             <img src="/images/icons/google.webp" alt="" class="size-5" />
             Google
           </button>
           <button
-            class="w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center"
+            class="max-w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center"
           >
             <img src="/images/icons/facebook.webp" alt="" class="size-5" />
             Facebook

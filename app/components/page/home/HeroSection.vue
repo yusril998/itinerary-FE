@@ -1,7 +1,7 @@
 <template>
   <section
     ref="root"
-    class="relative mx-3 sm:mx-5 mt-4 mb-20 overflow-hidden text-white rounded-2xl sm:rounded-3xl flex flex-col justify-between min-h-[70svh] md:min-h-[80svh] xl:h-[867px]"
+    class="relative mx-3 md:mx-5 mt-4 mb-[60px] md:mb-[100px] overflow-hidden text-white rounded-2xl sm:rounded-3xl flex flex-col justify-between min-h-[70svh] md:min-h-[80svh] xl:h-[867px]"
   >
     <!-- BG parallax -->
     <div
@@ -15,12 +15,9 @@
       }"
     ></div>
 
-    <!-- Overlay: gradien halus atas-bawah -->
+    <!-- Overlay: gradient -->
     <div
-      class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-b from-[#031C17]/60 via-[#05372C26] to-[#031C17]/50"
-      data-aos="fade-in"
-      data-aos-duration="500"
-      data-aos-once="true"
+      class="absolute inset-0 z-[2] pointer-events-none bg-[#05372C26]"
     ></div>
 
     <!-- Top bar -->
@@ -30,9 +27,11 @@
       data-aos-duration="700"
       data-aos-once="true"
     >
-      <div class="font-bold text-2xl sm:text-[28px] lg:text-[34px]">
-        YourPacker
-      </div>
+      <img
+        src="/images/icons/logo-2.webp"
+        class="w-[125px] md:w-[203px] object-cover"
+        alt=""
+      />
 
       <!-- Actions -->
       <div class="flex items-center gap-2 sm:gap-3">
@@ -59,19 +58,21 @@
         class="max-w-screen-xl mx-auto w-full px-4 sm:px-6 lg:px-[60px] py-10 sm:py-14 lg:py-20 flex items-center justify-center"
       >
         <div
-          class="text-center max-w-2xl sm:max-w-3xl lg:max-w-4xl mx-auto"
+          class="text-center"
           data-aos="zoom-in"
           data-aos-duration="800"
           data-aos-delay="100"
           data-aos-once="true"
         >
-          <h1 class="font-semibold leading-tight text-[clamp(32px,7vw,80px)]">
+          <h1
+            class="font-semibold leading-tight text-[clamp(32px,7vw,80px)] font-sora"
+          >
             Travel Planning
             <br class="hidden md:block" />
             Made Easy With AI
           </h1>
           <p
-            class="mt-4 sm:mt-6 opacity-95 text-[15px] sm:text-[17px] lg:text-[18px]"
+            class="mt-4 font-montserrat sm:mt-6 opacity-95 text-[14px] sm:text-[17px] lg:text-[18px]"
           >
             AI takes care of the details, so you can focus on the adventure.
           </p>
@@ -85,54 +86,6 @@
               <span class="text-sm sm:text-base">Start your AI journey</span>
             </button>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Brand strip -->
-    <div class="relative z-10 w-full">
-      <div
-        class="max-w-screen-xl mx-auto w-full px-4 sm:px-6 lg:px-[60px] pb-4 sm:pb-6"
-      >
-        <!-- Mobile: scrollable row -->
-        <div
-          class="md:hidden flex items-center justify-between bg-white/25 backdrop-blur-md rounded-xl px-4 py-4 no-scrollbar"
-          aria-label="Partner brands"
-          data-aos-duration="700"
-          data-aos-once="true"
-        >
-          <img
-            v-for="(item, i) in brands"
-            :key="`m-${i}`"
-            :src="item"
-            class="max-h-[10px] w-full max-w-[50px] shrink-0 object-contain"
-            alt=""
-            loading="lazy"
-            :data-aos-delay="i * 80"
-            data-aos-duration="600"
-            data-aos-once="true"
-          />
-        </div>
-
-        <!-- Desktop: grid -->
-        <div
-          class="hidden md:grid h-[88px] lg:h-[96px] grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 items-center gap-x-6 gap-y-4 bg-[#FFFFFF3D] backdrop-blur-md rounded-2xl px-6 py-4"
-          data-aos="fade-up"
-          data-aos-duration="700"
-          data-aos-once="true"
-          data-aos-offset="-1000"
-        >
-          <img
-            v-for="(item, i) in brands"
-            :key="`d-${i}`"
-            :src="item"
-            class="max-w-[120px] mx-auto max-h-[32px]"
-            alt=""
-            loading="lazy"
-            data-aos="fade-up"
-            data-aos-duration="600"
-            data-aos-once="true"
-          />
         </div>
       </div>
     </div>

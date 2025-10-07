@@ -193,7 +193,11 @@ onMounted(() => {
         :disabled="disabled"
         :readonly="readonly"
         :inputmode="inputmode"
-        :class="[textInputPadding, inputClass, 'min-w-0 w-full']"
+        :class="[
+          textInputPadding,
+          inputClass,
+          'min-w-0 w-full border-none focus:border-none focus:outline-none',
+        ]"
         v-model="internal"
         @input="onInput"
         @focus="onFocus"

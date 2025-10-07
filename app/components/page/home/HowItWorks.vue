@@ -1,15 +1,15 @@
 <template>
   <!-- SECTION 1 -->
-  <section class="px-5 py-16 sm:py-20 lg:px-20 lg:py-24 w-full">
+  <section class="px-5 py-[60px] sm:py-20 lg:px-20 lg:py-[100px] w-full">
     <div class="mx-auto max-w-screen-xl">
       <h2
-        class="font-semibold text-center mb-10 sm:mb-14 lg:mb-20 text-[clamp(32px,6vw,48px)]"
+        class="font-semibold text-center mb-10 sm:mb-14 lg:mb-[100px] text-[clamp(32px,6vw,48px)]"
       >
         How it Works
       </h2>
 
       <div
-        class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-[80px]"
+        class="grid grid-cols-1 lg:grid-cols-2 items-center gap-6 lg:gap-[80px]"
       >
         <!-- Image -->
         <div class="order-1">
@@ -28,16 +28,16 @@
         <!-- Text -->
         <div class="order-2 flex flex-col gap-6">
           <h3
-            class="font-semibold text-[clamp(24px,4.5vw,48px)] leading-tight max-w-[680px]"
+            class="font-semibold text-[clamp(28px,4.5vw,48px)] leading-tight max-w-[680px]"
           >
             Boost Your Efficiency 10x in Creating the Perfect Travel Plan
           </h3>
 
-          <div class="grid grid-cols-1 gap-5">
+          <div class="grid grid-cols-1 gap-3 md:gap-5">
             <!-- Item -->
             <div class="flex items-start md:items-center gap-4 max-w-[560px]">
               <div
-                class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-primary flex items-center justify-center shrink-0"
+                class="size-10 md:size-[48px] rounded-full bg-primary flex items-center justify-center shrink-0"
               >
                 <img
                   src="/images/icons/heart.webp"
@@ -56,7 +56,7 @@
             <!-- Item -->
             <div class="flex items-start md:items-center gap-4 max-w-[560px]">
               <div
-                class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-primary flex items-center justify-center shrink-0"
+                class="size-10 md:size-[48px] rounded-full bg-primary flex items-center justify-center shrink-0"
               >
                 <img
                   src="/images/icons/chat.webp"
@@ -78,7 +78,7 @@
   </section>
 
   <!-- SECTION 2 (dibalik urutan di desktop) -->
-  <section class="px-5 py-16 sm:py-20 lg:px-20 lg:py-24 w-full">
+  <section class="px-5 py-[60px] sm:py-20 lg:px-20 lg:py-[100px] w-full">
     <div class="mx-auto max-w-screen-xl">
       <div
         class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-[80px]"
@@ -147,7 +147,7 @@
   </section>
 
   <!-- SECTION 3 -->
-  <section class="px-5 py-16 sm:py-20 lg:px-20 lg:py-24 w-full">
+  <section class="px-5 py-[60px] sm:py-20 lg:px-20 lg:py-[100px] w-full">
     <div class="mx-auto max-w-screen-xl">
       <div
         class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-[80px]"

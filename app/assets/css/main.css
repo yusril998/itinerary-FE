@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "flowbite";
+@plugin "flowbite/plugin";
+@source "../../node_modules/flowbite";
 
 /* Tailwind v4: define token tema */
 @layer base {
@@ -19,6 +22,14 @@
   html {
     font-family: "Montserrat", system-ui, sans-serif;
   }
+}
+
+/* scoped style khusus input custom */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  box-shadow: none !important;
 }
 /* util tambahan supaya mudah dipakai di komponen */
 .font-mons {
