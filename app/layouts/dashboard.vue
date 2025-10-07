@@ -1,5 +1,5 @@
 <template>
-  <div class="h-screen bg-white flex flex-col md:flex-row">
+  <div class="h-screen bg-surface-tint flex flex-col md:flex-row">
     <!-- Sidebar untuk md+ -->
     <div class="hidden md:flex md:flex-col">
       <LayoutSidebar />

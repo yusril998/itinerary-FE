@@ -37,7 +37,11 @@ const switchForm = () => {
 <template>
   <div class="flex flex-col justify-center">
     <div class="mb-5 md:mb-[60px]">
-      <img src="/images/icons/logo.webp" class="w-[170px] mb-6" alt="" />
+      <img
+        src="/images/icons/logo.webp"
+        class="w-[170px] md:hidden block mb-6"
+        alt=""
+      />
       <h1
         class="font-semibold text-[24px] md:text-[28px] font-sora mb-[3px] md:mb-4"
       >

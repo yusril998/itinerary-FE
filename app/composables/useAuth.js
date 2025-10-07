@@ -101,7 +101,6 @@ export function useAuth() {
 
     const emailVal = String(email.value || "").trim();
     const passVal = String(pw ?? password.value ?? "");
-    const cpw = String(confirmPassword.value || ""); // <— NEW
 
     if (!emailVal) {
       errors.email = "Email is required";
@@ -111,12 +110,6 @@ export function useAuth() {
 
     const pwErr = validatePassword(passVal);
     if (pwErr) errors.password = pwErr;
-
-    if (!cpw) {
-      errors.confirmPassword = "Please confirm your password";
-    } else if (pw !== cpw) {
-      errors.confirmPassword = "Passwords do not match";
-    }
 
     return !errors.email && !errors.password;
   };
