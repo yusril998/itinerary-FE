@@ -15,6 +15,10 @@
         email you instructions to reset your password.
       </p>
 
+      <div v-if="isError" class="mb-7">
+        <UiToast text="Email not found — please check and try again " />
+      </div>
+
       <!-- Input Email -->
       <UiInput
         v-model="email"
@@ -54,6 +58,7 @@ const { $api } = useNuxtApp();
 const email = ref("");
 const errors = reactive({ email: "" });
 const loading = ref(false);
+const isError = ref(false);
 
 // --- Email validation ---
 const validateEmail = (value) => {
@@ -64,7 +69,7 @@ const validateEmail = (value) => {
 // --- Handle submit ---
 const handleSubmit = async () => {
   errors.email = "";
-
+  isError.value = false;
   // 1️⃣ Validasi email sebelum submit
   if (!email.value) {
     errors.email = "Email is required";
@@ -82,7 +87,7 @@ const handleSubmit = async () => {
     const res = await $api.post("/auth/check-by-email", { email: email.value });
     console.log("Response:", res);
   } catch (error) {
-    console.error(error);
+    isError.value = true;
   } finally {
     loading.value = false;
   }
