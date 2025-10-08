@@ -30,13 +30,13 @@ const typeClasses = {
   <div :class="[baseClass, typeClasses[props.toastType]]">
     <div class="flex items-center gap-2">
       <UiIcon :icon="AlertCircleIcon" size="20" />
-      <h1 class="text-xs-regular">{{ props.text }}</h1>
+      <h1 class="text-xs">{{ props.text }}</h1>
     </div>
-    <UiIcon
+    <!-- <UiIcon
       @click="emit('closeToast')"
       class="cursor-pointer"
       :icon="Cancel01Icon"
       size="20"
-    />
+    /> -->
   </div>
 </template>
