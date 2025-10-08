@@ -19,7 +19,6 @@
 <script setup>
 import ModalLoading from "~/components/global/ModalLoading.vue";
 import { useAuth } from "~/composables/useAuth";
-import { useFirebaseAuth } from "../composables/useFirebaseAuth";
 import { definePageMeta } from "#imports";
 
 definePageMeta({ layout: "blank" });
