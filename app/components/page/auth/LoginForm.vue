@@ -37,7 +37,7 @@
       </div>
 
       <div
-        @click="$router.push('/forgot-password')"
+        @click="$router.push('/auth/forgot-password')"
         class="text-s-bold text-primary hover:underline cursor-pointer text-end mb-6 md:mb-8"
       >
         Forgot Password?

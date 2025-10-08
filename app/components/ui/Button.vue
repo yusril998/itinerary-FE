@@ -6,6 +6,8 @@
       typeClasses[props.buttonType],
       customClass,
     ]"
+    :disabled="buttonType === 'disable'"
+    @click="emit('doAction')"
   >
     <!-- Icon kiri -->
     <UiIcon
@@ -92,6 +94,8 @@ const props = defineProps({
     validator: (val) => ["left", "right", undefined].includes(val),
   },
 });
+
+const emit = defineEmits(["doAction"]);
 
 // ✅ logika: kalau ada custom icon → pakai itu
 // kalau tidak ada, tapi ada iconPosition → pakai default arrow sesuai posisi
