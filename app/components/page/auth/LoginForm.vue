@@ -16,6 +16,12 @@
       >
         Log in to unlock your ultimate smart trip planner experience
       </p>
+      <UiToast
+        v-if="errorMsg"
+        :toastType="'danger'"
+        class="mt-7"
+        :text="errorMsg"
+      />
     </div>
     <div class="max-w-[380px] w-full">
       <div class="mb-[14px] md:mb-6">
@@ -87,7 +93,7 @@ import { useRouter } from "vue-router";
 import { useAuth } from "../../../composables/useAuth";
 import { useFirebaseAuth } from "../../../composables/useFirebaseAuth";
 
-const { email, password, login, errors } = useAuth();
+const { email, password, login, errors, errorMsg } = useAuth();
 const firebaseAuth = useFirebaseAuth();
 
 const router = useRouter();
