@@ -1,4 +1,3 @@
-// composables/useOpenMailbox.js
 export function useOpenMailbox() {
   const providerInbox = (email) => {
     const domain = (email?.split("@")[1] || "").toLowerCase();

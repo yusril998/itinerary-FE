@@ -3,12 +3,11 @@ import { defineStore } from "pinia";
 export const useAuthStore = defineStore(
   "auth",
   () => {
-    const token = ref(null); // menyimpan token (firebase ID token / token app kamu)
-    const user = ref(null); // menyimpan data user { id, email, name, avatarUrl }
+    const token = ref(null);
+    const user = ref(null);
 
-    const expiredAt = ref(null); // opsional: untuk cek masa berlaku token
+    const expiredAt = ref(null);
 
-    // set session (token + user + ttl opsional)
     const setAuth = ({ tokenValue, userData, ttlMs }) => {
       token.value = tokenValue;
       user.value = {
@@ -22,14 +21,12 @@ export const useAuthStore = defineStore(
       }
     };
 
-    // hapus session
     const logout = () => {
       token.value = null;
       user.value = null;
       expiredAt.value = null;
     };
 
-    // getters
     const isAuthenticated = computed(() => !!token.value && !!user.value?.id);
     const isExpired = computed(
       () => expiredAt.value && Date.now() > expiredAt.value

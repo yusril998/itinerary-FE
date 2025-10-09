@@ -160,7 +160,6 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import { Calendar01Icon } from "@hugeicons/core-free-icons";
 
-/* Props & emits */
 const props = defineProps({
   modelValue: { type: Date, default: null },
   placeholder: { type: String, default: "dd/mm/yyyy" },
@@ -169,12 +168,10 @@ const props = defineProps({
 });
 const emit = defineEmits(["update:modelValue"]);
 
-/* IDs */
 const rand = Math.random().toString(36).slice(2, 8);
 const inputId = computed(() => props.id ?? `date-input-${rand}`);
 const panelId = `date-panel-${rand}`;
 
-/* State */
 const root = ref(null);
 const inputEl = ref(null);
 const open = ref(false);
@@ -184,16 +181,14 @@ const init = props.modelValue ?? today;
 const currentMonth = ref(init.getMonth());
 const currentYear = ref(init.getFullYear());
 const selected = ref(props.modelValue ?? null);
-const mode = ref("date"); // 'date' | 'month' | 'year'
+const mode = ref("date");
 const yearBase = ref(Math.floor(currentYear.value / 12) * 12);
 
-/* Display text */
 const inputText = computed(() => {
   if (!selected.value) return "";
   return formatDate(selected.value);
 });
 
-/* Calendar data */
 const days = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const months = [
   "Januari",
@@ -231,7 +226,6 @@ const daysInMonth = computed(() =>
   new Date(currentYear.value, currentMonth.value + 1, 0).getDate()
 );
 
-/* Helpers */
 function formatDate(d) {
   const dd = String(d.getDate()).padStart(2, "0");
   const mm = String(d.getMonth() + 1).padStart(2, "0");
@@ -245,7 +239,6 @@ function setPanelTo(d) {
   yearBase.value = Math.floor(currentYear.value / 12) * 12;
 }
 
-/* Events */
 function toggle() {
   open.value = !open.value;
   mode.value = "date";
@@ -323,7 +316,6 @@ onBeforeUnmount(() =>
   document.removeEventListener("mousedown", onClickOutside)
 );
 
-/* Sync with v-model */
 watch(
   () => props.modelValue,
   (v) => {

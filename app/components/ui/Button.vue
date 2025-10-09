@@ -81,7 +81,7 @@ const props = defineProps({
       ].includes(val),
   },
   icon: {
-    type: Object, // bisa component apa saja
+    type: Object,
     default: undefined,
   },
   customClass: {
@@ -97,9 +97,6 @@ const props = defineProps({
 
 const emit = defineEmits(["doAction"]);
 
-// ✅ logika: kalau ada custom icon → pakai itu
-// kalau tidak ada, tapi ada iconPosition → pakai default arrow sesuai posisi
-// kalau keduanya kosong → undefined
 const resolvedIcon = computed(() => {
   if (props.icon) return props.icon;
   if (props.iconPosition === "left") return ArrowLeftIcon;

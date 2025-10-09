@@ -3,13 +3,12 @@ import { ref, onMounted, onBeforeUnmount, watch, nextTick } from "vue";
 
 const props = defineProps({
   modelValue: { type: Number, required: true },
-  tabs: { type: Array, required: true }, // [{ label, icon? }]
+  tabs: { type: Array, required: true },
 });
 const emit = defineEmits(["update:modelValue"]);
 
 const setActive = (i) => emit("update:modelValue", i);
 
-// refs & state
 const scroller = ref(null);
 const showLeft = ref(false);
 const showRight = ref(false);
@@ -42,9 +41,7 @@ onMounted(() => {
   const el = scroller.value;
   if (!el) return;
 
-  // translate scroll wheel vertikal -> horizontal
   const onWheel = (e) => {
-    // kalau user memang geser horizontal, hormati itu
     const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
     if (!horizontal) {
       el.scrollLeft += e.deltaY;
@@ -56,7 +53,6 @@ onMounted(() => {
   el.addEventListener("wheel", onWheel, { passive: false });
   window.addEventListener("resize", updateShadows);
 
-  // init
   nextTick(() => {
     updateShadows();
     scrollToActive();
@@ -80,7 +76,6 @@ watch(
 
 <template>
   <div class="relative">
-    <!-- gradient kiri/kanan muncul hanya saat bisa scroll -->
     <div
       v-show="showLeft"
       class="pointer-events-none absolute left-0 top-0 h-full w-6 bg-gradient-to-r from-white to-transparent"
@@ -118,7 +113,6 @@ watch(
 </template>
 
 <style scoped>
-/* sembunyikan scrollbar (cross-browser) */
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }

@@ -178,7 +178,6 @@ const open = ref(false);
 const toggle = () => (open.value = !open.value);
 const close = () => (open.value = false);
 
-// util fallback: ubah 'trip-management-id' → 'Trip Management Id'
 const startCase = (s = "") =>
   s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
@@ -191,13 +190,10 @@ function logout() {
   close();
 }
 
-// Tutup ketika pindah route
 watch(
   () => route.fullPath,
   () => close()
 );
 </script>
 
-<style scoped>
-/* opsional */
-</style>
+<style scoped></style>

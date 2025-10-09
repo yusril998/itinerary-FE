@@ -65,7 +65,6 @@
 </template>
 
 <script setup>
-// Buat ID unik untuk setiap instance
 const uniqueId = Math.random().toString(36).substring(2, 8);
 const buttonId = `dropdownButton-${uniqueId}`;
 const dropdownId = `dropdownMenu-${uniqueId}`;

@@ -1,4 +1,3 @@
-<!-- layouts/default.vue -->
 <template>
   <div class="min-h-dvh flex flex-col bg-white text-neutral-900">
     <!-- Header -->

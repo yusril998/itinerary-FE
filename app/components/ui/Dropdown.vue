@@ -1,4 +1,3 @@
-<!-- components/DropdownSelect.vue -->
 <template>
   <div
     ref="root"
@@ -172,10 +171,10 @@ import {
 const props = defineProps({
   label: { type: String, default: "" },
   options: { type: Array, default: () => [] },
-  modelValue: { default: null }, // single:any | multiple:any[]
+  modelValue: { default: null },
   multiple: { type: Boolean, default: false },
   placeholder: { type: String, default: "Pilih" },
-  searchable: { type: Boolean, default: true }, // ⬅️ opsional search
+  searchable: { type: Boolean, default: true },
   searchPlaceholder: { type: String, default: "Cari" },
   error: {
     default: false, // boolean | string
@@ -185,8 +184,8 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
   maxTagCount: { type: Number, default: 3 },
   emptyText: { type: String, default: "Tidak ada hasil" },
-  filter: { type: Function, default: null }, // optional custom filter(option, query)
-  by: { type: String, default: "value" }, // key to compare equality if value is object
+  filter: { type: Function, default: null },
+  by: { type: String, default: "value" },
 });
 
 const emit = defineEmits(["update:modelValue", "change", "open", "close"]);
@@ -298,7 +297,6 @@ function openPanel() {
       if (props.searchable) {
         searchEl.value?.focus();
       } else {
-        // tanpa search: langsung fokus ke list agar keyboard nav aktif
         listEl.value?.focus();
         activeIndex.value = Math.min(
           activeIndex.value,
@@ -331,7 +329,6 @@ function onTriggerKeydown(e) {
     selectedItems.value.length &&
     !open.value
   ) {
-    // Hapus tag terakhir
     removeValue(selectedItems.value[selectedItems.value.length - 1].value);
   }
 }
@@ -356,9 +353,7 @@ function onSearchKeydown(e) {
   }
 }
 
-/* Keyboard navigation saat searchable=false (focus pada list) */
 function onListKeydown(e) {
-  // quick find dengan mengetik huruf
   if (!props.searchable && /^[a-z0-9 ]$/i.test(e.key)) {
     query.value += e.key.toLowerCase();
   }
@@ -384,7 +379,6 @@ function onListKeydown(e) {
   }
 }
 
-// click outside
 function handleClickOutside(e) {
   if (!root.value) return;
   if (!root.value.contains(e.target)) closePanel();
@@ -395,7 +389,6 @@ onBeforeUnmount(() =>
   document.removeEventListener("click", handleClickOutside)
 );
 
-// close panel when disabled becomes true
 watch(
   () => props.disabled,
   (d) => {
@@ -404,6 +397,4 @@ watch(
 );
 </script>
 
-<style scoped>
-/* sesuaikan util warna dengan theme tailwind kamu bila perlu */
-</style>
+<style scoped></style>

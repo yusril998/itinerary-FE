@@ -57,9 +57,7 @@ export function useUser() {
     }
   };
 
-  // Validasi sebelum edit
   const validateUser = () => {
-    // reset errors
     errors.value = {
       firstname: null,
       lastname: null,
@@ -120,7 +118,6 @@ export function useUser() {
 
       await $api.put("user", formData);
       await getMe();
-      // optional: clear errors after successful update
       errors.value = {
         firstname: null,
         lastname: null,
@@ -155,7 +152,6 @@ export function useUser() {
     const file = event.target.files[0];
     if (!file) return;
 
-    // Validasi tipe file
     if (!["image/jpeg", "image/png"].includes(file.type)) {
       toastStore.handleShowToast({
         isShow: true,
@@ -167,7 +163,6 @@ export function useUser() {
       return;
     }
 
-    // Validasi ukuran file (maks 1 MB)
     if (file.size > 1_048_576) {
       toastStore.handleShowToast({
         isShow: true,
@@ -178,8 +173,6 @@ export function useUser() {
       if (fileInput.value) fileInput.value.value = "";
       return;
     }
-
-    // Reset error photo jika lolos validasi
 
     selectedFile.value = file;
     previewUrl.value = URL.createObjectURL(file);

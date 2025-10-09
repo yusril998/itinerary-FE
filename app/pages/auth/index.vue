@@ -26,6 +26,6 @@ useHead({
   title: "YourPacker | Authentications",
 });
 
-const auth = useAuth(); // semua state & actions sudah siap dipakai
+const auth = useAuth();
 const firebaseAuth = useFirebaseAuth();
 </script>

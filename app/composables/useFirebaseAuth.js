@@ -8,7 +8,6 @@ import { useSession } from "./useSession";
 import { useUserStore } from "../stores/user";
 import { useRouter } from "vue-router";
 
-// Global State
 const loadingFirebaseAuth = ref(false);
 
 export const useFirebaseAuth = () => {
@@ -18,13 +17,11 @@ export const useFirebaseAuth = () => {
   const router = useRouter();
   const error = ref(null);
 
-  // deteksi redirect / popup
   const isMobile = () => {
     const ua = navigator.userAgent || "";
     return /Android|iPhone|iPad|iPod/i.test(ua);
   };
 
-  /** 🔹 Login dengan Google */
   const loginWithGoogle = async () => {
     loadingFirebaseAuth.value = true;
     error.value = null;
@@ -42,7 +39,6 @@ export const useFirebaseAuth = () => {
 
       const user = result.user;
 
-      // kirim ke API backend kamu
       const res = await $api.post("/auth/firebase", {
         firebase_uid: user.uid,
       });
@@ -64,7 +60,6 @@ export const useFirebaseAuth = () => {
     }
   };
 
-  /** 🔹 Login dengan Facebook */
   const loginWithFacebook = async () => {
     loadingFirebaseAuth.value = true;
     error.value = null;

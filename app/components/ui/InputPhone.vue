@@ -69,7 +69,6 @@ const selectedCountry = computed(() => {
   );
 });
 
-// sinkron dari luar -> dalam (jaga2 kalau v-model berubah dari parent)
 watch(
   () => props.modelValue,
   (v) => {
@@ -77,7 +76,6 @@ watch(
   }
 );
 
-// emit saat negara berubah
 watch(selectedCode, (code) => {
   const c = props.countries.find((c) => c.code === code);
   if (c) emit("countryChange", c);

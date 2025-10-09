@@ -1,4 +1,3 @@
-// composables/useForgotPassword.js
 import {
   getAuth,
   sendPasswordResetEmail,
@@ -6,13 +5,11 @@ import {
   confirmPasswordReset,
 } from "firebase/auth";
 
-// ===== Shared (singleton) state di luar fungsi (lintas komponen/halaman) =====
 const isError = ref(false);
 const isSended = ref(false);
 const isSuccess = ref(false);
 const email = ref("");
 
-// Optional: status validasi link reset dari email Firebase
 const linkValid = ref(false);
 
 export const useForgotPassword = () => {
@@ -90,7 +87,7 @@ export const useForgotPassword = () => {
     try {
       const auth = getAuth();
       const mail = await verifyPasswordResetCode(auth, code);
-      if (mail) email.value = mail; // prefill email dari kode Firebase
+      if (mail) email.value = mail;
       linkValid.value = true;
     } catch (e) {
       isError.value = true;
