@@ -101,7 +101,6 @@ const handleOutsideClick = () => {
   if (props.closeOnOutsideClick) handleCloseModal();
 };
 
-// 🚀 Disable body scroll ketika modal terbuka
 watch(
   () => props.showModal,
   (val) => {

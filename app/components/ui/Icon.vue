@@ -1,6 +1,5 @@
-<!-- components/UiIcon.vue -->
 <script setup>
-import { HugeiconsIcon } from "@hugeicons/vue"; // ← ini yang kurang
+import { HugeiconsIcon } from "@hugeicons/vue";
 
 defineProps({
   icon: { type: Object, required: true },

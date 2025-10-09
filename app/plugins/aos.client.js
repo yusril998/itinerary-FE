@@ -5,8 +5,8 @@ export default defineNuxtPlugin(() => {
   // eslint-disable-next-line nuxt/prefer-import-meta
   if (process.client) {
     AOS.init({
-      duration: 800, // durasi animasi
-      once: true, // animasi hanya sekali
+      duration: 800,
+      once: true,
     });
   }
 });

@@ -7,7 +7,6 @@ export default defineNuxtPlugin(() => {
 
     onRequest({ options }) {
       try {
-        // Ambil token dari cookie
         const accessToken = useCookie("access_token").value;
 
         if (accessToken) {
@@ -33,11 +32,9 @@ export default defineNuxtPlugin(() => {
 
     onResponseError({ response }) {
       if (response?.status === 401) {
-        // Hapus token & redirect ke /auth
         const token = useCookie("access_token");
         token.value = null;
 
-        // Optional: kalau kamu punya logout logic
         try {
           const authStore = useAuthStore?.();
           authStore?.logout?.();
@@ -47,15 +44,9 @@ export default defineNuxtPlugin(() => {
           navigateTo("/auth");
         }
       }
-
-      // throw createError({
-      //   statusCode: response?.status || 500,
-      //   statusMessage: response?._data?.message || "Request error",
-      // });
     },
   });
 
-  // Shortcut methods
   api.get = (url, opts = {}) => api(url, { ...opts, method: "GET" });
   api.post = (url, body, opts = {}) =>
     api(url, { ...opts, method: "POST", body });

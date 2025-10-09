@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch, onMounted, nextTick } from "vue";
 import { AlertDiamondIcon } from "@hugeicons/core-free-icons";
-import { EyeIcon, ViewOffSlashIcon } from "@hugeicons/core-free-icons"; // 👈 tambahan
+import { EyeIcon, ViewOffSlashIcon } from "@hugeicons/core-free-icons";
 
 const props = defineProps({
   modelValue: { default: "" },
@@ -37,11 +37,8 @@ const props = defineProps({
 const emit = defineEmits(["update:modelValue", "focus", "blur", "iconClick"]);
 
 const internal = ref("");
-const showPassword = ref(false); // 👈 state baru
+const showPassword = ref(false);
 
-// ======================
-// Helpers
-// ======================
 const isNumeric = computed(() => props.type === "number" || props.currency);
 
 function onlyDigits(v) {
@@ -72,9 +69,6 @@ watch(
   { immediate: true }
 );
 
-// ======================
-// Handlers
-// ======================
 function onInput(e) {
   const el = e.target;
   if (props.currency) {
@@ -112,9 +106,6 @@ function toggleShowPassword() {
   showPassword.value = !showPassword.value;
 }
 
-// ======================
-// Classes & Attrs
-// ======================
 const base =
   "w-full flex items-center gap-2 rounded-lg border transition outline-none disabled:bg-surface-tint disabled:text-neutral-400 disabled:cursor-not-allowed";
 

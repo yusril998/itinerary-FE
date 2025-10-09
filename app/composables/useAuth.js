@@ -5,7 +5,7 @@ import { useSession } from "./useSession";
 import { useUserStore } from "../stores/user";
 import { useToastStore } from "../stores/toast";
 
-const loading = ref(false); // shared di seluruh instance
+const loading = ref(false);
 
 export function useAuth() {
   const { $api } = useNuxtApp();
@@ -15,31 +15,27 @@ export function useAuth() {
   const refreshToken = useCookie("refresh_token");
   const userStore = useUserStore();
 
-  // ====== STATE ======
   const firstname = ref("");
   const lastname = ref("");
   const email = ref("");
   const password = ref("");
-  const confirmPassword = ref(""); // <— NEW
+  const confirmPassword = ref("");
   const username = ref("");
 
   const user = ref(null);
   const token = ref(null);
   const errorMsg = ref(null);
 
-  // Router
   const router = useRouter();
 
-  // Objek error per-field (untuk dikirim / ditampilkan)
   const errors = reactive({
     firstname: "",
     lastname: "",
     email: "",
     password: "",
-    confirmPassword: "", // <— NEW
+    confirmPassword: "",
   });
 
-  // ====== HELPERS: VALIDATION RULES ======
   const isEmail = (v) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || "").trim());
 
@@ -68,7 +64,6 @@ export function useAuth() {
     errorMsg.value = null;
   };
 
-  // ====== VALIDASI REGISTER ======
   const validateRegister = () => {
     clearErrors();
 
@@ -89,7 +84,6 @@ export function useAuth() {
     const pwErr = validatePasswordRegister(pw);
     if (pwErr) errors.password = pwErr;
 
-    // <— NEW: cek konfirmasi
     if (!cpw) {
       errors.confirmPassword = "Please confirm your password";
     } else if (pw !== cpw) {
@@ -105,7 +99,6 @@ export function useAuth() {
     );
   };
 
-  // ====== VALIDASI LOGIN ======
   const validateLogin = (em, pw) => {
     clearErrors();
 
@@ -124,7 +117,6 @@ export function useAuth() {
     return !errors.email && !errors.password;
   };
 
-  // ====== ACTIONS ======
   const register = async () => {
     if (!validateRegister()) {
       const err = { type: "validation", errors: toRaw(errors) };
@@ -231,7 +223,6 @@ export function useAuth() {
   const isLoggedIn = computed(() => !!user.value && !!token.value);
 
   return {
-    // state
     ...toRefs({ loading }),
     user,
     token,
