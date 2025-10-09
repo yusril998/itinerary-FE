@@ -18,7 +18,6 @@
     <div
       class="flex flex-col lg:flex-row gap-8 sm:gap-10 lg:gap-[60px] items-stretch"
     >
-      <!-- IMG wrapper: ikut tinggi konten di desktop, rasio stabil di mobile -->
       <div
         class="lg:w-[400px] rounded-2xl lg:rounded-3xl overflow-hidden self-stretch"
       >
@@ -120,7 +119,6 @@ function toggle(i) {
 </script>
 
 <style scoped>
-/* Transisi tetap sama; ini hanya contoh basic */
 .acc-enter-from,
 .acc-leave-to {
   max-height: 0;

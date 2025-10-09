@@ -90,7 +90,6 @@
       </div>
     </div>
 
-    <!-- Safe area pad untuk mobile -->
     <div class="h-[max(env(safe-area-inset-bottom),0px)]"></div>
   </section>
 </template>
@@ -100,7 +99,7 @@ import { ref, onMounted, onBeforeUnmount, computed } from "vue";
 import { SparklesIcon, SmartPhone02Icon } from "@hugeicons/core-free-icons";
 
 const props = defineProps({
-  image: { type: String, required: true }, // contoh: "/images/home/hero-image.webp"
+  image: { type: String, required: true },
   strength: { type: Number, default: 70 },
 });
 
@@ -117,11 +116,10 @@ const brands = [
   "/images/icons/traveloka.webp",
 ];
 
-// Kurangi kekuatan parallax di mobile/tablet
 const effectiveStrength = computed(() => {
-  if (innerWidth.value < 640) return Math.round(props.strength * 0.35); // sm
-  if (innerWidth.value < 1024) return Math.round(props.strength * 0.6); // md
-  return props.strength; // lg+
+  if (innerWidth.value < 640) return Math.round(props.strength * 0.35);
+  if (innerWidth.value < 1024) return Math.round(props.strength * 0.6);
+  return props.strength;
 });
 
 let rafId = 0;
@@ -196,7 +194,6 @@ onBeforeUnmount(() => {
   transform: translateZ(0);
 }
 
-/* sembunyikan scrollbar untuk row mobile brand strip */
 .no-scrollbar {
   scrollbar-width: none; /* Firefox */
 }

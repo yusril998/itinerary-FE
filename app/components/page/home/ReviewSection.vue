@@ -16,8 +16,6 @@
       </p>
     </div>
 
-    <!-- Controls -->
-    <!-- Controls (tetap, tapi menyesuaikan pages dinamis) -->
     <div class="flex items-center justify-between mb-3 sm:mb-4">
       <!-- dots -->
       <div class="flex items-center gap-2 sm:gap-2.5">
@@ -73,7 +71,6 @@
       </div>
     </div>
 
-    <!-- ====== MOBILE: 3 kartu vertikal per halaman ====== -->
     <div class="sm:hidden">
       <div class="flex flex-col" :style="{ gap: gap + 'px' }">
         <article
@@ -140,7 +137,6 @@
       </div>
     </div>
 
-    <!-- ====== ≥SM: carousel horizontal yang ada sekarang ====== -->
     <div
       ref="viewport"
       class="overflow-hidden hidden sm:block"
@@ -160,7 +156,6 @@
           class="shrink-0 bg-surface-tint rounded-2xl p-5 lg:p-6 relative"
           :style="{ width: cardWidth + 'px' }"
         >
-          <!-- (ISI KARTU SAMA seperti punyamu) -->
           <div class="absolute top-3 right-3 text-black/20">
             <img
               src="/images/icons/quote.png"
@@ -225,7 +220,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
 
-/* data contoh */
 const items = ref([
   {
     name: "Daniel Carter",
@@ -294,13 +288,11 @@ function recalc() {
   isMobile.value = w < 640;
 
   if (isMobile.value) {
-    // Mobile: 3 item/halaman, vertikal (tanpa translateX)
     gap.value = 14;
     pages.value = Math.max(1, Math.ceil(items.value.length / mobilePerPage));
     index.value = Math.min(index.value, pages.value - 1);
-    translateX.value = 0; // tidak dipakai di mobile
+    translateX.value = 0;
   } else {
-    // ≥sm: carousel horizontal seperti biasa
     if (!viewport.value) return;
     const pv = perView();
     const vw = viewport.value.clientWidth;
@@ -328,7 +320,6 @@ function prev() {
   goTo(index.value - 1);
 }
 
-/* drag/swipe (hanya untuk ≥sm) */
 let startX = 0;
 function onPointerDown(e) {
   if (isMobile.value) return;
