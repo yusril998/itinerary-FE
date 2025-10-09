@@ -4,9 +4,9 @@
       <div class="col-span-1 relative" data-aos="fade-up">
         <PageProfilePhotoSection />
       </div>
-      <div class="col-span-2 flex flex-col gap-5" data-aos="fade-up">
+      <div class="col-span-2 flex flex-col gap-5 bg-white" data-aos="fade-up">
         <PageProfilePersonalSection />
-        <hr class="text-outline" />
+        <hr class="text-outline mx-6" />
         <PageProfileSocialMediaSection />
       </div>
     </section>

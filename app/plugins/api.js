@@ -48,10 +48,10 @@ export default defineNuxtPlugin(() => {
         }
       }
 
-      throw createError({
-        statusCode: response?.status || 500,
-        statusMessage: response?._data?.message || "Request error",
-      });
+      // throw createError({
+      //   statusCode: response?.status || 500,
+      //   statusMessage: response?._data?.message || "Request error",
+      // });
     },
   });
 

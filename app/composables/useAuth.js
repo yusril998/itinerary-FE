@@ -43,10 +43,20 @@ export function useAuth() {
   const isEmail = (v) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || "").trim());
 
+  const validatePasswordRegister = (v) => {
+    const s = String(v || "");
+
+    if (s.length < 8) return "Password must be at least 8 characters";
+    if (!/[A-Za-z]/.test(s)) return "Password must contain at least one letter";
+    if (!/[0-9]/.test(s)) return "Password must contain at least one number";
+
+    return ""; // valid
+  };
+
   const validatePassword = (v) => {
     const s = String(v || "");
-    if (s.length < 8) return "Password must be at least 8 character";
-    return ""; // valid
+    if (s.length === 0) return "Password is required.";
+    return "";
   };
 
   const clearErrors = () => {
@@ -76,7 +86,7 @@ export function useAuth() {
       errors.email = "Please enter a valid email address";
     }
 
-    const pwErr = validatePassword(pw);
+    const pwErr = validatePasswordRegister(pw);
     if (pwErr) errors.password = pwErr;
 
     // <— NEW: cek konfirmasi
@@ -139,7 +149,7 @@ export function useAuth() {
         isShow: true,
         message: "Login Failed!",
         timer: 3000,
-        type: "success",
+        type: "danger",
       });
     } finally {
       loading.value = false;
@@ -205,12 +215,7 @@ export function useAuth() {
       router.push("/profile");
       return true;
     } catch (e) {
-      toastStore.handleShowToast({
-        isShow: true,
-        message: "Login Failed!",
-        timer: 3000,
-        type: "success",
-      });
+      errorMsg.value = "Invalid email or password";
     } finally {
       loading.value = false;
     }

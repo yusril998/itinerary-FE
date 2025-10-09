@@ -10,26 +10,31 @@
     </h1>
 
     <!-- Dropdown Profil -->
-    <div class="relative md:block hidden">
+    <div
+      class="relative md:block hidden"
+      v-click-outside="{ handler: close, esc: true }"
+    >
       <button
         class="flex items-center gap-3 px-3 py-2 rounded-lg border border-transparent hover:border-[#E5E6E6] hover:bg-gray-50 transition"
         @click="toggle"
+        :aria-expanded="open ? 'true' : 'false'"
+        aria-haspopup="menu"
       >
         <img
           v-if="user?.user?.profile?.photo"
           :src="user?.user?.profile?.photo"
           alt="Profile"
-          class="w-8 h-8 rounded-full object-cover"
+          class="size-11 rounded-full object-cover"
         />
         <img
           v-else
           src="/images/auth/auth-image.webp"
           alt="Profile"
-          class="w-8 h-8 rounded-full object-cover"
+          class="size-11 rounded-full object-cover"
         />
-        <span class="text-sm font-medium text-gray-700">{{
-          user?.user?.name
-        }}</span>
+        <span class="text-m font-medium text-gray-700">
+          {{ user?.user?.name }}
+        </span>
         <svg
           class="w-4 h-4 text-gray-500 transition-transform"
           :class="{ 'rotate-180': open }"
@@ -37,6 +42,7 @@
           stroke="currentColor"
           stroke-width="2"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path
             stroke-linecap="round"
@@ -57,21 +63,93 @@
       >
         <div
           v-if="open"
-          class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 overflow-hidden z-50"
+          class="absolute right-0 mt-2 w-[320px] p-2 bg-white rounded-lg shadow-lg border border-gray-100 overflow-hidden z-50"
+          role="menu"
         >
-          <NuxtLink
-            to="/profile"
-            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+          <div
+            class="p-4 mb-4 bg-surface-tint rounded-[16px] flex items-center justify-center gap-5"
           >
-            Profile
-          </NuxtLink>
+            <img
+              v-if="user?.user?.profile?.photo"
+              :src="user?.user?.profile?.photo"
+              alt="Profile"
+              class="size-[60px] rounded-full object-cover"
+            />
+            <img
+              v-else
+              src="/images/auth/auth-image.webp"
+              alt="Profile"
+              class="size-[60px] rounded-full object-cover"
+            />
+            <div class="space-y-1">
+              <h1 class="text-heading-xs fontmontserrat font-semibold">
+                {{ user?.user?.name }}
+              </h1>
+              <p class="text-s text-on-surface-variant">
+                {{ user?.user?.email }}
+              </p>
+            </div>
+          </div>
 
-          <button
-            class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50"
-            @click="logout"
-          >
-            Logout
-          </button>
+          <div class="mx-[16px]">
+            <NuxtLink
+              to="/profile"
+              class="flex items-center gap-3 mb-4"
+              @click="close"
+            >
+              <UiIcon :icon="PlusSignIcon" size="22" />
+              <h1 class="text-s font-montserrat">New trip</h1>
+            </NuxtLink>
+            <NuxtLink
+              to="/profile"
+              class="flex items-center gap-3 mb-4"
+              @click="close"
+            >
+              <UiIcon :icon="Location01Icon" size="22" />
+              <h1 class="text-s font-montserrat">My trip</h1>
+            </NuxtLink>
+            <NuxtLink
+              to="/profile"
+              class="flex items-center gap-3 mb-4"
+              @click="close"
+            >
+              <UiIcon :icon="Settings01Icon" size="22" />
+              <h1 class="text-s font-montserrat">Account settings</h1>
+            </NuxtLink>
+          </div>
+
+          <hr class="mb-4 text-outline" />
+
+          <div class="mx-[16px]">
+            <NuxtLink
+              to="/profile"
+              class="flex items-center gap-3 mb-4"
+              @click="close"
+            >
+              <UiIcon :icon="Shield02Icon" size="22" />
+              <h1 class="text-s font-montserrat">Privacy policy</h1>
+            </NuxtLink>
+            <NuxtLink
+              to="/profile"
+              class="flex items-center gap-3 mb-4"
+              @click="close"
+            >
+              <UiIcon :icon="File01Icon" size="22" />
+              <h1 class="text-s font-montserrat">Term & condition</h1>
+            </NuxtLink>
+          </div>
+
+          <hr class="mb-4 text-outline" />
+
+          <div class="mx-[16px]">
+            <div
+              @click="logout"
+              class="flex items-center cursor-pointer gap-3 mb-4"
+            >
+              <UiIcon :icon="Logout02Icon" class="text-danger" size="22" />
+              <h1 class="text-s font-montserrat text-danger">Sign out</h1>
+            </div>
+          </div>
         </div>
       </transition>
     </div>
@@ -79,10 +157,18 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, computed, watch } from "vue";
 import { useAuth } from "../../composables/useAuth";
 import { useUserStore } from "../../stores/user";
 import { useRoute } from "vue-router";
+import {
+  PlusSignIcon,
+  Location01Icon,
+  Settings01Icon,
+  Shield02Icon,
+  File01Icon,
+  Logout02Icon,
+} from "@hugeicons/core-free-icons";
 
 const auth = useAuth();
 const user = useUserStore();
@@ -90,6 +176,7 @@ const route = useRoute();
 
 const open = ref(false);
 const toggle = () => (open.value = !open.value);
+const close = () => (open.value = false);
 
 // util fallback: ubah 'trip-management-id' → 'Trip Management Id'
 const startCase = (s = "") =>
@@ -98,13 +185,19 @@ const startCase = (s = "") =>
 const title = computed(() => {
   return route.meta?.headerTitle || startCase(String(route.name || ""));
 });
+
 function logout() {
-  // contoh handler logout
   auth.logout();
-  open.value = false;
+  close();
 }
+
+// Tutup ketika pindah route
+watch(
+  () => route.fullPath,
+  () => close()
+);
 </script>
 
 <style scoped>
-/* Tambahan opsional agar klik luar menutup dropdown */
+/* opsional */
 </style>
