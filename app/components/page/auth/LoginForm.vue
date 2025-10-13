@@ -59,13 +59,13 @@
         <div class="grid grid-cols-2 gap-4">
           <button
             @click="firebaseAuth.loginWithGoogle()"
-            class="max-w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center"
+            class="max-w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center cursor-pointer"
           >
             <img src="/images/icons/google.webp" alt="" class="size-5" />
             Google
           </button>
           <button
-            class="max-w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center"
+            class="max-w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center cursor-pointer"
           >
             <img src="/images/icons/facebook.webp" alt="" class="size-5" />
             Facebook
@@ -75,7 +75,9 @@
           <span class="text-s-regular text-on-surface-variant"
             >Don’t have an account?</span
           >
-          <span @click="switchForm" class="text-primary text-s-bold"
+          <span
+            @click="switchForm"
+            class="text-primary text-s-bold cursor-pointer"
             >Register</span
           >
         </div>
