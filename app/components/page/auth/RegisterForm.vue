@@ -116,7 +116,7 @@ const switchForm = () => {
         <div class="grid grid-cols-2 gap-4">
           <button
             @click="log"
-            class="w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center"
+            class="w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center cursor-pointer"
           >
             <img src="/images/icons/google.webp" alt="" class="size-5" />
             Google
@@ -124,7 +124,7 @@ const switchForm = () => {
           <button
             @click="onFacebook"
             :disabled="auth.loading"
-            class="w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center"
+            class="w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center cursor-pointer"
           >
             <img src="/images/icons/facebook.webp" alt="" class="size-5" />
             Facebook
@@ -135,7 +135,12 @@ const switchForm = () => {
           <span class="text-s-regular text-on-surface-variant"
             >Already have an account?</span
           >
-          <p @click="switchForm" class="text-primary text-s-bold">Login</p>
+          <p
+            @click="switchForm"
+            class="text-primary text-s-bold cursor-pointer"
+          >
+            Login
+          </p>
         </div>
 
         <div class="text-center text-s-regular text-on-surface-variant">

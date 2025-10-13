@@ -36,7 +36,7 @@
       <!-- Actions -->
       <div class="flex items-center gap-2 sm:gap-3">
         <button
-          class="hidden sm:inline-flex items-center gap-2 px-5 h-[48px] rounded-full border text-s-bold font-semibold border-white/30 hover:bg-white/10"
+          class="hidden cursor-pointer sm:inline-flex items-center gap-2 px-5 h-[48px] rounded-full border text-s-bold font-semibold border-white/30 hover:bg-white/10"
         >
           <UiIcon :icon="SmartPhone02Icon" size="20" />
           <span class="hidden md:inline">Get app</span>
@@ -45,7 +45,7 @@
 
         <button
           @click="$router.push('/auth')"
-          class="inline-flex items-center gap-2 px-5 h-[48px] rounded-full text-s-bold font-semibold bg-white text-gray-900 hover:opacity-90"
+          class="inline-flex items-center gap-2 px-5 h-[48px] rounded-full text-s-bold font-semibold bg-white text-gray-900 hover:opacity-90 cursor-pointer"
         >
           <span class="text-sm sm:text-base">Sign up free</span>
         </button>
@@ -80,7 +80,7 @@
           <div class="mt-6 sm:mt-8 flex justify-center">
             <button
               @click="$router.push('/trip-management')"
-              class="group inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white text-black font-medium shadow-lg hover:-translate-y-0.5 transition"
+              class="group inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white text-black font-medium shadow-lg hover:-translate-y-0.5 transition cursor-pointer"
             >
               <UiIcon :icon="SparklesIcon" />
               <span class="text-sm sm:text-base">Start your AI journey</span>
