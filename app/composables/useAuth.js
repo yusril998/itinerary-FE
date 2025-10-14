@@ -137,12 +137,7 @@ export function useAuth() {
 
       await verifyFirebaseIdLogin(res.firebase_uid);
     } catch (e) {
-      toastStore.handleShowToast({
-        isShow: true,
-        message: "Login Failed!",
-        timer: 3000,
-        type: "danger",
-      });
+      errorMsg.value = "User with this email already exists";
     } finally {
       loading.value = false;
     }
