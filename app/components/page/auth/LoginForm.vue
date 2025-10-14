@@ -23,7 +23,7 @@
         :text="errorMsg"
       />
     </div>
-    <div class="max-w-[380px] w-full">
+    <form class="max-w-[380px] w-full" @submit.prevent="login">
       <div class="mb-[14px] md:mb-6">
         <UiInput
           placeholder="Enter your email"
@@ -86,7 +86,7 @@
           <b>Privacy Policy</b>
         </div>
       </div>
-    </div>
+    </form>
   </div>
 </template>
 

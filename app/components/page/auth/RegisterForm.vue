@@ -13,6 +13,7 @@ const {
   register,
   errors,
   confirmPassword,
+  errorMsg,
 } = useAuth();
 
 const firebaseAuth = useFirebaseAuth();
@@ -50,9 +51,15 @@ const switchForm = () => {
       <p class="text-on-surface text-s-regular md:text-m-regular">
         Sign up to start planning smarter trips with ease
       </p>
+      <UiToast
+        v-if="errorMsg"
+        :toastType="'danger'"
+        class="mt-7"
+        :text="errorMsg"
+      />
     </div>
 
-    <div class="max-w-[400px] w-full">
+    <form class="max-w-[380px] w-full" @submit.prevent="login">
       <div
         class="grid grid-cols-1 md:grid-cols-2 gap-[14px] md:gap-4 mb-[14px] md:mb-6"
       >
@@ -148,6 +155,6 @@ const switchForm = () => {
           <b>Privacy Policy</b>
         </div>
       </div>
-    </div>
+    </form>
   </div>
 </template>

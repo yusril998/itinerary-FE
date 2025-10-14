@@ -44,6 +44,15 @@
         </button>
 
         <button
+          v-if="user.email.value && user.email.value.trim() !== ''"
+          @click="$router.push('/profile')"
+          class="inline-flex items-center gap-2 px-5 h-[48px] rounded-full text-s-bold font-semibold bg-white text-gray-900 hover:opacity-90 cursor-pointer"
+        >
+          <span class="text-sm sm:text-base">Profile</span>
+        </button>
+
+        <button
+          v-else
           @click="$router.push('/auth')"
           class="inline-flex items-center gap-2 px-5 h-[48px] rounded-full text-s-bold font-semibold bg-white text-gray-900 hover:opacity-90 cursor-pointer"
         >
@@ -97,6 +106,10 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, computed } from "vue";
 import { SparklesIcon, SmartPhone02Icon } from "@hugeicons/core-free-icons";
+import { useUser } from "../../../composables/useUser";
+
+const user = useUser();
+console.log(user);
 
 const props = defineProps({
   image: { type: String, required: true },
