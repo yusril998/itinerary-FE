@@ -20,15 +20,6 @@
             :icon="Upload04Icon"
             @click="openFilePicker"
           />
-
-          <!-- Tombol Delete -->
-          <UiButton
-            buttonType="primary-outline"
-            text="Delete Photo"
-            icon-position="left"
-            :icon="Delete01Icon"
-            @click="removePhoto"
-          />
         </div>
       </div>
     </div>
