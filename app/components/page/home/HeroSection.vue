@@ -109,7 +109,6 @@ import { SparklesIcon, SmartPhone02Icon } from "@hugeicons/core-free-icons";
 import { useUser } from "../../../composables/useUser";
 
 const user = useUser();
-console.log(user);
 
 const props = defineProps({
   image: { type: String, required: true },
@@ -165,6 +164,7 @@ function onResize() {
 let observer;
 
 onMounted(() => {
+  user.getMe();
   if (typeof window === "undefined") return;
 
   innerWidth.value = window.innerWidth || 1024;

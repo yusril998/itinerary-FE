@@ -1,12 +1,12 @@
 <template>
   <section class="flex flex-col flex-1">
     <UiTabs :tabs="tabs" v-model="active" />
-    <div
+    <!-- <div
       class="grid 2xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mt-5"
     >
       <CardItinerary />
-    </div>
-    <!-- <div class="flex-1 flex flex-col items-center justify-center">
+    </div>  -->
+    <div class="flex-1 flex flex-col items-center justify-center">
       <EmptyState>
         <UiButton
           @click="openModalCreate = true"
@@ -16,10 +16,18 @@
           text="New Trip"
         />
       </EmptyState>
-    </div> -->
+    </div>
     <PageTripModalCreateItinerary
-      v-if="openModalCreate"
-      @closeModal="openModalCreate = false"
+      v-show="openModalCreate"
+      v-model="openModalCreate"
+      @openGenerate="handleOpenGenerate"
+      @doneGenerate="isGenerateDone = true"
+    />
+
+    <PageTripModalGenerateItinerary
+      v-show="openModalGenerate"
+      v-model="openModalGenerate"
+      :isLoadingDone="isGenerateDone"
     />
   </section>
 </template>
@@ -53,6 +61,17 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", updateWidth);
 });
 const openModalCreate = ref(false);
+const openModalGenerate = ref(false);
+const isGenerateDone = ref(false);
+
+const handleOpenGenerate = () => {
+  isGenerateDone.value = false;
+  openModalGenerate.value = true;
+};
+
+watch(openModalGenerate, (val) => {
+  if (!val) isGenerateDone.value = false;
+});
 
 const tabs = [
   { label: "All Trips" },
