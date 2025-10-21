@@ -20,12 +20,14 @@
     <PageTripModalCreateItinerary
       v-show="openModalCreate"
       v-model="openModalCreate"
-      @openGenerate="openModalGenerate = true"
+      @openGenerate="handleOpenGenerate"
+      @doneGenerate="isGenerateDone = true"
     />
 
     <PageTripModalGenerateItinerary
       v-show="openModalGenerate"
       v-model="openModalGenerate"
+      :isLoadingDone="isGenerateDone"
     />
   </section>
 </template>
@@ -60,6 +62,16 @@ onBeforeUnmount(() => {
 });
 const openModalCreate = ref(false);
 const openModalGenerate = ref(false);
+const isGenerateDone = ref(false);
+
+const handleOpenGenerate = () => {
+  isGenerateDone.value = false;
+  openModalGenerate.value = true;
+};
+
+watch(openModalGenerate, (val) => {
+  if (!val) isGenerateDone.value = false;
+});
 
 const tabs = [
   { label: "All Trips" },

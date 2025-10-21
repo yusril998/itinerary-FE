@@ -70,10 +70,11 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted, onBeforeUnmount } from "vue";
+import { ref, watch, onBeforeUnmount } from "vue";
 
 const props = defineProps({
   modelValue: Boolean,
+  isLoadingDone: Boolean,
 });
 const emit = defineEmits(["update:modelValue"]);
 
@@ -84,7 +85,7 @@ let intervalId = null;
 const steps = [
   {
     title: "Understanding your needs",
-    subtitle: "Processing the travel requirement for the trip to Bali.",
+    subtitle: "Processing the travel requirement for your trip...",
   },
   {
     title: "Scouting out the perfect attraction for you.",
@@ -98,11 +99,32 @@ const steps = [
     title: "Optimizing your travel details...",
     subtitle: "Calculating the route distance.",
   },
-  {
-    title: "Your itinerary is ready to go!",
-    subtitle: "",
-  },
+  { title: "Your itinerary is ready to go!", subtitle: "" },
 ];
+
+function startProgress() {
+  activeStep.value = 0;
+  clearInterval(intervalId);
+
+  intervalId = setInterval(() => {
+    if (activeStep.value < 3) {
+      activeStep.value++;
+    }
+  }, 2000);
+}
+
+watch(
+  () => props.isLoadingDone,
+  (done) => {
+    if (done) {
+      clearInterval(intervalId);
+      activeStep.value = 4;
+      setTimeout(() => {
+        isOpen.value = false;
+      }, 2000);
+    }
+  }
+);
 
 watch(
   () => props.modelValue,
@@ -113,34 +135,7 @@ watch(
 );
 watch(isOpen, (val) => emit("update:modelValue", val));
 
-function startProgress() {
-  activeStep.value = 0;
-
-  clearInterval(intervalId);
-  intervalId = setInterval(() => {
-    if (activeStep.value < steps.length) {
-      activeStep.value++;
-    } else {
-      clearInterval(intervalId);
-      setTimeout(() => {
-        isOpen.value = false;
-      }, 2000);
-    }
-  }, 2000);
-}
-
 onBeforeUnmount(() => {
   clearInterval(intervalId);
 });
 </script>
-
-<style scoped>
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.5s;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-</style>

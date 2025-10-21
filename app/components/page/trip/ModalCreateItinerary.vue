@@ -120,7 +120,7 @@ import { useRouter } from "vue-router";
 import { tripResponse } from "~/datas/tripResponse";
 
 const props = defineProps({ modelValue: Boolean });
-const emit = defineEmits(["update:modelValue"]);
+const emit = defineEmits(["update:modelValue", "openGenerate", "doneGenerate"]);
 
 const isOpen = computed({
   get: () => props.modelValue,
@@ -240,47 +240,26 @@ const handleSubmit = async () => {
 
   isSubmitting.value = true;
 
+  const payload = {
+    trip_name: tripName.value,
+    who: Number(single.value),
+    budget: budget.value,
+    departure: departure.value,
+    destination: destination.value,
+    start_date: startDate.value,
+    end_date: endDate.value,
+  };
+
+  isOpen.value = false;
+  emit("openGenerate");
+
   try {
-    const payload = {
-      trip_name: tripName.value,
-      who: Number(single.value),
-      budget: budget.value,
-      departure: departure.value,
-      destination: destination.value,
-      start_date: startDate.value,
-      end_date: endDate.value,
-    };
+    const res = await generateTrip(payload);
+    console.log("Response dari generateTrip:", res);
+    emit("doneGenerate");
+    localStorage.setItem("tripResponse", JSON.stringify(res?.data ?? res));
 
-    isOpen.value = false;
-
-    emit("openGenerate");
-
-    setTimeout(async () => {
-      try {
-        // await generateTrip(payload);
-
-        localStorage.setItem("tripResponse", JSON.stringify(tripResponse.data));
-
-        toastStore.handleShowToast({
-          isShow: true,
-          message: "Itinerary generated successfully!",
-          type: "success",
-          timer: 3000,
-        });
-
-        router.push("/trip-management/create");
-      } catch (error) {
-        console.error(error);
-        toastStore.handleShowToast({
-          isShow: true,
-          message: "Failed to generate itinerary",
-          type: "error",
-          timer: 3000,
-        });
-      } finally {
-        isSubmitting.value = false;
-      }
-    }, 11000);
+    router.push("/trip-management/create");
   } catch (error) {
     console.error(error);
     toastStore.handleShowToast({
