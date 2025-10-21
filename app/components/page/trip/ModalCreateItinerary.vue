@@ -255,7 +255,6 @@ const handleSubmit = async () => {
 
   try {
     const res = await generateTrip(payload);
-    console.log("Response dari generateTrip:", res);
     emit("doneGenerate");
     localStorage.setItem("tripResponse", JSON.stringify(res?.data ?? res));
 
