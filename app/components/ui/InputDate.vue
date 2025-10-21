@@ -4,7 +4,7 @@
     <label
       v-if="label"
       :for="inputId"
-      class="mb-[6px] block text-s-bold text-on-surface"
+      class="mb-[6px] block text-s-bold text-on-surface font-semibold"
     >
       {{ label }}
     </label>
@@ -177,7 +177,17 @@ const inputEl = ref(null);
 const open = ref(false);
 
 const today = new Date();
-const init = props.modelValue ?? today;
+let init;
+
+if (props.modelValue) {
+  init =
+    props.modelValue instanceof Date
+      ? props.modelValue
+      : new Date(props.modelValue);
+} else {
+  init = today;
+}
+
 const currentMonth = ref(init.getMonth());
 const currentYear = ref(init.getFullYear());
 const selected = ref(props.modelValue ?? null);

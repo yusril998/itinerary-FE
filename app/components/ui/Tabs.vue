@@ -86,7 +86,10 @@ watch(
     />
 
     <!-- SCROLLER -->
-    <div ref="scroller" class="overflow-x-auto scrollbar-none -mx-2 px-2">
+    <div
+      ref="scroller"
+      class="overflow-x-auto scrollbar-none -mx-2 px-2 border-b border-gray-200"
+    >
       <div class="inline-flex gap-8 whitespace-nowrap">
         <button
           v-for="(tab, index) in props.tabs"
@@ -100,7 +103,7 @@ watch(
           }"
         >
           <component v-if="tab.icon" :is="tab.icon" class="w-4 h-4" />
-          <span>{{ tab.label }}</span>
+          <span class="cursor-pointer p-2">{{ tab.label }}</span>
 
           <span
             v-if="props.modelValue === index"

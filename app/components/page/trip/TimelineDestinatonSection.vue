@@ -1,12 +1,49 @@
 <template>
-  <section class="grid grid-cols-1 gap-[18px]">
-    <CardTImelineDestination />
-    <CardTImelineDestination type="beach" />
+  <section class="grid grid-cols-1">
+    <CardTimelineDestination
+      v-for="(item, index) in items"
+      :key="index"
+      :title="item.title"
+      :type="item.type"
+      :thumbnail="item.thumbnail"
+      :description="item.description"
+      :time-text="item.time"
+      :price-text="item.cost_estimate"
+      :order="index"
+      :distance-km="item.distance_km"
+      :google-maps-url="item.google_maps_url"
+      @click="openDetail(item.title, item.description)"
+      class="cursor-pointer"
+    />
+
+    <ModalDetail
+      :show="Boolean(selectedPlace)"
+      :name="selectedPlace"
+      :description="selectedDescription"
+      @close="selectedPlace = null"
+    />
   </section>
 </template>
 
 <script setup>
-import CardTImelineDestination from "./CardTImelineDestination.vue";
+import { ref } from "vue";
+import CardTimelineDestination from "./CardTimelineDestination.vue";
+import ModalDetail from "@/components/ModalDetail.vue";
+
+const props = defineProps({
+  items: {
+    type: Array,
+    required: true,
+  },
+});
+
+const selectedPlace = ref(null);
+const selectedDescription = ref(null);
+
+const openDetail = (name, description) => {
+  selectedPlace.value = name;
+  selectedDescription.value = description;
+};
 </script>
 
-<style lang="scss" scoped></style>
+<style scoped></style>

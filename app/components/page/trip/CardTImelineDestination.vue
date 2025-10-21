@@ -1,4 +1,15 @@
 <template>
+  <!-- Hotel -->
+  <div class="flex items-center" v-if="order !== 0">
+    <div class="border-l border-dashed border-gray-300 pr-4 ml-8"></div>
+    <div class="py-4">{{ distanceKm }} KM</div>
+    <div class="text-sm font-semibold ml-10">
+      <a :href="googleMapsUrl" target="_blank" class="flex gap-2">
+        <span>Direction</span>
+        <UiIcon :icon="MapsIcon" size="20" />
+      </a>
+    </div>
+  </div>
   <div
     v-if="type === 'hotel'"
     class="p-5 w-full border rounded-3xl border-outline flex items-center justify-between"
@@ -9,62 +20,101 @@
     </div>
     <DropdownFlowbite />
   </div>
+
+  <!-- Destination -->
   <div
     v-else
-    class="p-5 border border-outline rounded-3xl flex justify-between items-start"
+    class="p-5 border border-outline rounded-3xl flex justify-between items-start hover:bg-gray-50 transition cursor-pointer"
+    @click="$emit('click')"
   >
     <div class="flex items-center gap-5">
-      <div class="size-[103px] bg-on-surface-variant rounded-[20px]"></div>
-      <div class="">
+      <img
+        :src="resolvedThumbnail"
+        alt="thumbnail"
+        class="size-[103px] rounded-[20px] object-cover"
+      />
+
+      <div>
         <div class="flex items-center gap-1 mb-2">
           <UiIcon :icon="Beach02Icon" size="20" />
-          <h1 class="headline-s font-bold">Kuta Beach</h1>
+          <h1 class="headline-s font-bold">{{ title }}</h1>
         </div>
+
         <div class="flex items-center gap-3 mb-5">
-          <div class="flex items-center gap-1">
-            <UiIcon :icon="Clock01Icon" size="20" />
-            <span class="text-on-surface-variant text-m-regular"
-              >Arrival 12:00 PM (1 night)</span
-            >
+          <div class="flex items-center gap-1 text-on-surface-variant">
+            <UiIcon :icon="Clock01Icon" size="20" class="" />
+            <span class="text-m-regular">
+              {{ timeText }}
+            </span>
           </div>
-          <div class="h-2 w-1 bg-outline"></div>
-          <div class="flex items-center gap-1">
-            <UiIcon :icon="Delete01Icon" size="20" />
-            <span class="text-on-surface-variant text-m-regular"
-              >Rp500.000</span
-            >
+          <div class="h-4 w-1 bg-outline"></div>
+          <div class="flex items-center gap-1 text-on-surface-variant">
+            <UiIcon :icon="Money02Icon" size="20" />
+            <span class="text-m-regular">
+              {{ formatNumber(priceText) }}
+            </span>
           </div>
         </div>
+
         <div class="flex items-center gap-5">
-          <div class="flex items-center gap-1 text-primary">
+          <div class="flex items-center gap-1 text-primary cursor-pointer">
             <UiIcon :icon="Edit02Icon" size="20" />
             <h1 class="text-s-regular font-bold">Edit</h1>
           </div>
-          <div class="flex items-center gap-1 text-danger">
+          <div class="flex items-center gap-1 text-danger cursor-pointer">
             <UiIcon :icon="Delete01Icon" size="20" />
             <h1 class="text-s-regular font-bold">Delete</h1>
           </div>
         </div>
       </div>
     </div>
-    <DropdownFlowbite />
+    <!-- <DropdownFlowbite /> -->
   </div>
 </template>
+
 <script setup>
 import {
   BedDoubleIcon,
   Beach02Icon,
   Clock01Icon,
-  Money02Icon,
-  Edit02Icon,
   Delete01Icon,
+  Edit02Icon,
+  Money02Icon,
+  MapsIcon,
 } from "@hugeicons/core-free-icons";
 import DropdownFlowbite from "../../ui/DropdownFlowbite.vue";
-defineProps({
-  text: { type: String, default: "Checking outt of Mercure Kuta Bali" },
-  type: {
-    default: "hotel",
-  },
+import { ref, watchEffect } from "vue";
+import { formatNumber } from "@/utils/format";
+
+const props = defineProps({
+  order: { type: Number, default: 0 },
+  type: { type: String, default: "destination" },
+  title: { type: String, default: "" },
+  text: { type: String, default: "" },
+  timeText: { type: String, default: "" },
+  priceText: { type: String, default: "" },
+  thumbnail: { type: String, default: "" },
+  distanceKm: { type: String, default: "" },
+  googleMapsUrl: { type: String, default: "" },
+});
+
+const resolvedThumbnail = ref("/images/default.jpg");
+
+// Jika tidak ada thumbnail manual, ambil dari API Unsplash lokal
+watchEffect(async () => {
+  if (props.thumbnail) {
+    resolvedThumbnail.value = props.thumbnail;
+  } else if (props.title) {
+    try {
+      const res = await $fetch(
+        `/api/unsplash?query=${encodeURIComponent(props.title)}`
+      );
+      if (res?.image) {
+        resolvedThumbnail.value = res.image;
+      }
+    } catch (e) {
+      console.error("Gagal memuat gambar Unsplash:", e);
+    }
+  }
 });
 </script>
-<style lang="scss" scoped></style>
