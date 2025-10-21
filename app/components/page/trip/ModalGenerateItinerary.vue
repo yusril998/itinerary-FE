@@ -110,7 +110,7 @@ function startProgress() {
     if (activeStep.value < 3) {
       activeStep.value++;
     }
-  }, 2000);
+  }, 1000);
 }
 
 watch(

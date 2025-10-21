@@ -10,12 +10,12 @@ export function useGenerateItinerary() {
     try {
       const res = await $api.post(
         "https://ai.goitinerary.xyz/v2/generate-trip",
+        payload,
         {
           headers: {
             Authorization: `Bearer ${accessToken.value}`,
             "Content-Type": "application/json",
           },
-          body: payload,
         }
       );
 
