@@ -240,14 +240,20 @@ const handleSubmit = async () => {
 
   isSubmitting.value = true;
 
+  const formatDateOnly = (date) => {
+    if (!date) return null;
+    const d = new Date(date);
+    return d.toISOString().split("T")[0];
+  };
+
   const payload = {
     trip_name: tripName.value,
     who: Number(single.value),
     budget: budget.value,
     departure: departure.value,
     destination: destination.value,
-    start_date: startDate.value,
-    end_date: endDate.value,
+    start_date: formatDateOnly(startDate.value),
+    end_date: formatDateOnly(endDate.value),
   };
 
   isOpen.value = false;
