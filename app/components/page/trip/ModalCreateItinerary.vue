@@ -253,10 +253,40 @@ const handleSubmit = async () => {
   isOpen.value = false;
   emit("openGenerate");
 
+  const enrichTripWithPhotos = async (trip) => {
+    if (!trip?.days?.length) return trip;
+
+    const newTrip = JSON.parse(JSON.stringify(trip));
+
+    for (const day of newTrip.days) {
+      for (const item of day.items) {
+        try {
+          const res = await $fetch(
+            `/api/unsplash?query=${encodeURIComponent(item.name)}`
+          );
+          if (res?.image) {
+            item.photo = res.image;
+          } else {
+            item.photo = null;
+          }
+        } catch (e) {
+          console.error(`Gagal memuat gambar untuk ${item.name}:`, e);
+          item.photo = null;
+        }
+      }
+    }
+
+    return newTrip;
+  };
+
   try {
     const res = await generateTrip(payload);
     emit("doneGenerate");
-    localStorage.setItem("tripResponse", JSON.stringify(res?.data ?? res));
+    const tripData = res?.data ?? res;
+    const enrichedTrip = await enrichTripWithPhotos(tripData);
+    console.log(enrichedTrip);
+
+    localStorage.setItem("tripResponse", JSON.stringify(enrichedTrip));
 
     router.push("/trip-management/create");
   } catch (error) {

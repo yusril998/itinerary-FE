@@ -72,6 +72,7 @@ const formatDateRange = (start, end) => {
 
 onMounted(() => {
   const storedTrip = localStorage.getItem("tripResponse");
+  console.log(storedTrip);
   if (storedTrip) {
     trip.value = JSON.parse(storedTrip);
     tabs.value = trip.value.days.map((d) => ({ label: d.day }));
