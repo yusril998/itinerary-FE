@@ -100,7 +100,6 @@ const props = defineProps({
 
 const resolvedThumbnail = ref("/images/default.jpg");
 
-// Jika tidak ada thumbnail manual, ambil dari API Unsplash lokal
 watchEffect(async () => {
   if (props.thumbnail) {
     resolvedThumbnail.value = props.thumbnail;
