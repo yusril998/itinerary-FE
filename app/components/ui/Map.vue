@@ -5,7 +5,7 @@
 <script setup>
 import { onMounted, ref } from "vue";
 
-const GOOGLE_MAPS_API_KEY = "AIzaSyCQWy9E0uVIP3EMDaMYRtM6xEtEoja49Ko";
+const GOOGLE_MAPS_API_KEY = useRuntimeConfig().public.GOOGLE_MAPS_API_KEY;
 
 const mapRef = ref(null);
 let map;
