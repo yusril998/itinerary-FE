@@ -1,14 +1,13 @@
 <template>
-  <transition name="drawer-slide">
-    <div
-      v-if="show"
-      class="fixed inset-0 z-50 flex justify-end"
-      @click.self="close"
-    >
+  <div
+    v-if="show"
+    class="fixed inset-0 z-50 flex justify-end bg-black"
+    @click.self="close"
+  >
+    <transition name="drawer-slide">
       <div
-        class="bg-white w-2xl h-full sm:h-auto p-6 sm:p-8 shadow-lg relative overflow-y-auto"
+        class="bg-white w-4xl h-full sm:h-auto p-6 sm:p-8 shadow-lg relative overflow-y-auto"
       >
-        <!-- Tombol close -->
         <button
           class="absolute top-3 right-3 text-gray-400 hover:text-gray-600"
           @click="close"
@@ -16,14 +15,11 @@
           ✕
         </button>
 
-        <!-- Loading -->
         <div v-if="loading" class="text-center py-20 text-gray-500">
           Memuat data...
         </div>
 
-        <!-- Data berhasil dimuat -->
         <div v-else-if="data">
-          <!-- Galeri Gambar -->
           <div class="grid grid-cols-3 gap-3 mb-4">
             <img
               v-for="(img, i) in data.images"
@@ -47,13 +43,12 @@
           ></iframe>
         </div>
 
-        <!-- Jika gagal -->
         <div v-else class="text-center text-gray-500 py-10">
           Gagal memuat data.
         </div>
       </div>
-    </div>
-  </transition>
+    </transition>
+  </div>
 </template>
 
 <script setup>

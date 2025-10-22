@@ -28,7 +28,7 @@
 <script setup>
 import { ref } from "vue";
 import CardTimelineDestination from "./CardTimelineDestination.vue";
-import ModalDetail from "@/components/ModalDetail.vue";
+import ModalDetail from "@/components/page/trip/ModalDetail.vue";
 
 const props = defineProps({
   items: {
