@@ -1,11 +1,15 @@
 <template>
   <section class="grid grid-cols-1">
+    <div
+      class="bg-black opacity-30 inset-0 left-[280px] absolute pointer-events-none"
+      v-if="selectedPlace"
+    ></div>
     <CardTimelineDestination
       v-for="(item, index) in items"
       :key="index"
       :title="item.title"
       :name="item.name"
-      :type="item.type"
+      :type="item.category"
       :thumbnail="item.photo"
       :description="item.description"
       :time-text="item.time"
