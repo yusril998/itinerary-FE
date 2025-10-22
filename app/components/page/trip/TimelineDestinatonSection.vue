@@ -5,7 +5,7 @@
       :key="index"
       :title="item.title"
       :type="item.type"
-      :thumbnail="item.thumbnail"
+      :thumbnail="item.photo"
       :description="item.description"
       :time-text="item.time"
       :price-text="item.cost_estimate"

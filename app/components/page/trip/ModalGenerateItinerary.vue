@@ -107,7 +107,7 @@ function startProgress() {
   clearInterval(intervalId);
 
   intervalId = setInterval(() => {
-    if (activeStep.value < 3) {
+    if (activeStep.value < 4) {
       activeStep.value++;
     }
   }, 1000);
@@ -118,7 +118,7 @@ watch(
   (done) => {
     if (done) {
       clearInterval(intervalId);
-      activeStep.value = 4;
+      activeStep.value = 5;
       setTimeout(() => {
         isOpen.value = false;
       }, 2000);
