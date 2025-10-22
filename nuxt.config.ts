@@ -40,6 +40,7 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    UNSPLASH_ACCESS_KEY: process.env.UNSPLASH_ACCESS_KEY,
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE || "https://api.example.com",
       GOOGLE_MAPS_API_KEY: process.env.NUXT_PUBLIC_GOOGLE_MAPS_API_KEY,

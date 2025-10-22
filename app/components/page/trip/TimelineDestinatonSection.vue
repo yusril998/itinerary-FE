@@ -4,6 +4,7 @@
       v-for="(item, index) in items"
       :key="index"
       :title="item.title"
+      :name="item.name"
       :type="item.type"
       :thumbnail="item.photo"
       :description="item.description"
