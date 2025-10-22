@@ -1,8 +1,9 @@
 <template>
   <!-- Hotel -->
   <div class="flex items-center" v-if="order !== 0">
-    <div class="border-l border-dashed border-gray-300 pr-4 ml-8"></div>
-    <div class="py-4">{{ distanceKm }} KM</div>
+    <div class="py-4 border-l ml-8 pl-8 border-dashed border-gray-300">
+      {{ distanceKm }} KM
+    </div>
     <div class="text-sm font-semibold ml-10">
       <a :href="googleMapsUrl" target="_blank" class="flex gap-2">
         <span>Direction</span>
@@ -36,7 +37,8 @@
 
       <div>
         <div class="flex items-center gap-1 mb-2">
-          <UiIcon :icon="Beach02Icon" size="20" />
+          <UiIcon :icon="Beach02Icon" size="20" v-if="type === 'hotel'" />
+          <UiIcon :icon="BedDoubleIcon" size="20" v-if="type === 'akomodasi'" />
           <h1 class="headline-s font-bold">{{ title }}</h1>
         </div>
 

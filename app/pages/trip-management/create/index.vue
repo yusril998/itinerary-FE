@@ -35,7 +35,9 @@
       </p>
     </div>
 
-    <Map />
+    <div class="sticky top-0 h-fit">
+      <Map />
+    </div>
   </section>
 
   <div v-else class="text-center py-20">
