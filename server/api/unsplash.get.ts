@@ -1,11 +1,24 @@
 import { defineEventHandler, getQuery } from "h3";
+import { useRuntimeConfig } from "#imports";
 
-const UNSPLASH_ACCESS_KEY = process.env.UNSPLASH_ACCESS_KEY;
+interface UnsplashPhoto {
+  urls: { regular: string };
+  user: { name: string };
+  links: { html: string };
+}
+
+interface UnsplashResponse {
+  results: UnsplashPhoto[];
+}
 
 export default defineEventHandler(async (event) => {
-  const { query } = getQuery(event);
+  const config = useRuntimeConfig();
+  const UNSPLASH_ACCESS_KEY =
+    config.UNSPLASH_ACCESS_KEY || config.public.UNSPLASH_ACCESS_KEY;
 
-  if (!query) {
+  const { query } = getQuery(event) as { query?: string };
+
+  if (!query || typeof query !== "string") {
     return {
       error:
         'Parameter "query" diperlukan. Contoh: /api/unsplash?query=Gunung Bromo',
@@ -17,7 +30,7 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const res = await $fetch(
+    const res = await $fetch<UnsplashResponse>(
       `https://api.unsplash.com/search/photos?query=${encodeURIComponent(
         query
       )}&per_page=1&client_id=${UNSPLASH_ACCESS_KEY}`

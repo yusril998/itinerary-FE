@@ -90,6 +90,7 @@ const props = defineProps({
   order: { type: Number, default: 0 },
   type: { type: String, default: "destination" },
   title: { type: String, default: "" },
+  name: { type: String, default: "" },
   text: { type: String, default: "" },
   timeText: { type: String, default: "" },
   priceText: { type: String, default: "" },
@@ -100,20 +101,33 @@ const props = defineProps({
 
 const resolvedThumbnail = ref("/images/default.jpg");
 
+// watchEffect(async () => {
+//   if (props.thumbnail) {
+//     resolvedThumbnail.value = props.thumbnail;
+//   } else if (props.title) {
+//     try {
+//       const res = await $fetch(
+//         `/api/unsplash?query=${encodeURIComponent(props.title)}`
+//       );
+//       if (res?.image) {
+//         resolvedThumbnail.value = res.image;
+//       }
+//     } catch (e) {
+//       console.error("Gagal memuat gambar Unsplash:", e);
+//     }
+//   }
+// });
+
 watchEffect(async () => {
-  if (props.thumbnail) {
-    resolvedThumbnail.value = props.thumbnail;
-  } else if (props.title) {
-    try {
-      const res = await $fetch(
-        `/api/unsplash?query=${encodeURIComponent(props.title)}`
-      );
-      if (res?.image) {
-        resolvedThumbnail.value = res.image;
-      }
-    } catch (e) {
-      console.error("Gagal memuat gambar Unsplash:", e);
+  try {
+    const res = await $fetch(
+      `/api/unsplash?query=${encodeURIComponent(props.name)}`
+    );
+    if (res?.image) {
+      resolvedThumbnail.value = res.image;
     }
+  } catch (e) {
+    console.error("Gagal memuat gambar Unsplash:", e);
   }
 });
 </script>
