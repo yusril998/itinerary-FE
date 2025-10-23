@@ -1,7 +1,7 @@
 <template>
   <section class="grid grid-cols-1">
     <div
-      class="bg-black opacity-30 inset-0 left-[280px] absolute pointer-events-none"
+      class="bg-black opacity-30 inset-0 left-[240px] absolute pointer-events-none"
       v-if="selectedPlace"
     ></div>
     <CardTimelineDestination
@@ -17,7 +17,7 @@
       :order="index"
       :distance-km="item.distance_km"
       :google-maps-url="item.google_maps_url"
-      @click="openDetail(item.title, item.description)"
+      @click="openDetail(item.name, item.description, item.lon, item.lat)"
       class="cursor-pointer"
     />
 
@@ -25,6 +25,8 @@
       :show="Boolean(selectedPlace)"
       :name="selectedPlace"
       :description="selectedDescription"
+      :lon="selectedLon"
+      :lat="selectedLat"
       @close="selectedPlace = null"
     />
   </section>
@@ -44,10 +46,14 @@ const props = defineProps({
 
 const selectedPlace = ref(null);
 const selectedDescription = ref(null);
+const selectedLon = ref(null);
+const selectedLat = ref(null);
 
-const openDetail = (name, description) => {
+const openDetail = (name, description, lon, lat) => {
   selectedPlace.value = name;
   selectedDescription.value = description;
+  selectedLon.value = lon;
+  selectedLat.value = lat;
 };
 </script>
 

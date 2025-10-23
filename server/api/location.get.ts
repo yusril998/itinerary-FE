@@ -15,7 +15,6 @@ export default defineEventHandler(async (event) => {
     );
     const location = locationRes?.[0];
 
-    // 2️⃣ Ambil deskripsi dari Wikipedia (pencarian bebas)
     let description = "Deskripsi tidak tersedia.";
     try {
       const wikiSearch = await $fetch(
@@ -33,29 +32,23 @@ export default defineEventHandler(async (event) => {
       console.warn("Gagal ambil Wikipedia:", err.message);
     }
 
-    // 3️⃣ Ambil 3 gambar dari Unsplash
-    let images = [
-      "/images/default.jpg",
-      "/images/default.jpg",
-      "/images/default.jpg",
-    ];
+    let images = [];
     if (UNSPLASH_ACCESS_KEY) {
       try {
         const unsplashRes = await $fetch(
           `https://api.unsplash.com/search/photos?query=${encodeURIComponent(
             name
-          )}&per_page=3&client_id=${UNSPLASH_ACCESS_KEY}`
+          )}&per_page=6&client_id=${UNSPLASH_ACCESS_KEY}`
         );
         const results = unsplashRes.results || [];
         if (results.length > 0) {
-          images = results.map((r) => r.urls?.regular).slice(0, 3);
+          images = results.map((r) => r.urls?.regular).slice(0, 6);
         }
       } catch (e) {
         console.warn("Gagal ambil gambar Unsplash:", e.message);
       }
     }
 
-    // 4️⃣ Return hasil lengkap
     return {
       name,
       description,

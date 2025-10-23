@@ -4,7 +4,7 @@
       <div class="flex items-center justify-between mb-5">
         <div class="space-y-2">
           <h1 class="heading-s font-bold text-xl">{{ trip.trip_name }}</h1>
-          <span class="text-m-regular text-on-surface-variant">
+          <span class="text-sm text-on-surface-variant">
             {{ formatDateRange(trip.start_date, trip.end_date) }}
           </span>
         </div>
@@ -12,7 +12,7 @@
           <h1 class="heading-s font-bold text-xl">
             Rp{{ formatNumber(trip.budget) }}
           </h1>
-          <span class="text-m-regular text-on-surface-variant">
+          <span class="text-sm text-on-surface-variant">
             Cost in IDR (Rp)
           </span>
         </div>

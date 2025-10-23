@@ -1,6 +1,6 @@
 <template>
   <header
-    class="flex items-center justify-between p-6 border-b border-[#E5E6E6] bg-white relative"
+    class="flex items-center justify-between p-5 border-b border-[#E5E6E6] bg-white relative"
   >
     <!-- Judul halaman -->
     <h1
@@ -15,7 +15,7 @@
       v-click-outside="{ handler: close, esc: true }"
     >
       <button
-        class="flex items-center gap-3 px-3 py-2 rounded-lg border border-transparent hover:border-[#E5E6E6] hover:bg-gray-50 transition"
+        class="flex items-center gap-3 px-3 rounded-lg border border-transparent hover:border-[#E5E6E6] hover:bg-gray-50 transition"
         @click="toggle"
         :aria-expanded="open ? 'true' : 'false'"
         aria-haspopup="menu"

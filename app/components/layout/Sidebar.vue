@@ -2,7 +2,7 @@
   <div
     :class="[
       'bg-white flex flex-col transition-all duration-300 border border-r border-outline h-screen',
-      isOpen ? 'w-[280px]' : 'w-[80px]',
+      isOpen ? 'w-[240px]' : 'w-[80px]',
     ]"
   >
     <!-- Logo + Toggle -->
@@ -10,7 +10,7 @@
       <img
         src="/images/icons/logo.webp"
         class="transition-all duration-300"
-        :class="[isOpen ? 'w-[200px] mx-auto' : 'w-[40px] mx-auto']"
+        :class="[isOpen ? 'w-[175px] mx-auto' : 'w-[40px] mx-auto']"
         alt="Logo"
         @click="$router.push('/')"
       />
@@ -44,8 +44,8 @@
 
           <span
             v-show="isOpen"
-            class="font-mons font-bold leading-tight whitespace-nowrap transition-all duration-300 overflow-hidden"
-            :class="isActive(item.url) ? 'text-s-bold' : 'text-s-regular'"
+            class="font-mons leading-tight whitespace-nowrap transition-all duration-300 overflow-hidden text-sm"
+            :class="isActive(item.url) ? 'font-bold' : 'font-normal'"
           >
             {{ item.name }}
           </span>

@@ -103,7 +103,7 @@ watch(
           }"
         >
           <component v-if="tab.icon" :is="tab.icon" class="w-4 h-4" />
-          <span class="cursor-pointer p-2">{{ tab.label }}</span>
+          <span class="cursor-pointer p-2 text-sm">{{ tab.label }}</span>
 
           <span
             v-if="props.modelValue === index"

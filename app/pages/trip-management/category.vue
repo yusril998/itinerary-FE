@@ -5,7 +5,7 @@
       :key="index"
       @click="$emit('update:activeCategory', category)"
       :class="[
-        'py-2 px-4 rounded-full border text-s-regular cursor-pointer transition',
+        'py-2 px-4 rounded-full border text-sm cursor-pointer transition',
         category === activeCategory
           ? 'bg-primary text-white border-primary'
           : 'border-[#B4C3C0] text-on-surface hover:bg-primary hover:text-white',

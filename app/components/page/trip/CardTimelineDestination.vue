@@ -1,7 +1,9 @@
 <template>
   <!-- Hotel -->
   <div class="flex items-center" v-if="order !== 0">
-    <div class="py-4 border-l ml-8 pl-8 border-dashed border-gray-300">
+    <div
+      class="py-4 border-l ml-8 pl-8 border-dashed border-gray-300 text-inverse-surface text-sm"
+    >
       {{ distanceKm }} KM
     </div>
     <div class="text-sm font-semibold ml-10">
@@ -36,10 +38,18 @@
       />
 
       <div>
-        <div class="flex items-center gap-1 mb-2">
+        <div class="flex items-center gap-2 mb-2">
           <UiIcon :icon="Beach02Icon" size="20" v-if="type === 'hotel'" />
           <UiIcon :icon="BedDoubleIcon" size="20" v-if="type === 'akomodasi'" />
-          <h1 class="headline-s font-bold">{{ title }}</h1>
+          <UiIcon
+            :icon="Airplane01Icon"
+            size="20"
+            v-if="type === 'transportasi'"
+          />
+          <UiIcon :icon="ServingFoodIcon" size="20" v-if="type === 'makanan'" />
+          <UiIcon :icon="BeachIcon" size="20" v-if="type === 'tempat wisata'" />
+
+          <h1 class="headline-s font-bold">{{ title }} - {{ name }}</h1>
         </div>
 
         <div class="flex items-center gap-3 mb-5">
@@ -61,11 +71,11 @@
         <div class="flex items-center gap-5">
           <div class="flex items-center gap-1 text-primary cursor-pointer">
             <UiIcon :icon="Edit02Icon" size="20" />
-            <h1 class="text-s-regular font-bold">Edit</h1>
+            <h1 class="text-sm font-bold">Edit</h1>
           </div>
           <div class="flex items-center gap-1 text-danger cursor-pointer">
             <UiIcon :icon="Delete01Icon" size="20" />
-            <h1 class="text-s-regular font-bold">Delete</h1>
+            <h1 class="text-sm font-bold">Delete</h1>
           </div>
         </div>
       </div>
@@ -83,6 +93,9 @@ import {
   Edit02Icon,
   Money02Icon,
   MapsIcon,
+  Airplane01Icon,
+  ServingFoodIcon,
+  BeachIcon,
 } from "@hugeicons/core-free-icons";
 import DropdownFlowbite from "../../ui/DropdownFlowbite.vue";
 import { ref, watchEffect } from "vue";
@@ -95,13 +108,13 @@ const props = defineProps({
   name: { type: String, default: "" },
   text: { type: String, default: "" },
   timeText: { type: String, default: "" },
-  priceText: { type: String, default: "" },
+  priceText: { type: Number, default: "" },
   thumbnail: { type: String, default: "" },
-  distanceKm: { type: String, default: "" },
+  distanceKm: { type: Number, default: "" },
   googleMapsUrl: { type: String, default: "" },
 });
 
-const resolvedThumbnail = ref("/images/default.jpg");
+const resolvedThumbnail = ref("");
 
 // watchEffect(async () => {
 //   if (props.thumbnail) {
