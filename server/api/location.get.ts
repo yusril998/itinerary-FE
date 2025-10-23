@@ -1,9 +1,11 @@
 import { defineEventHandler, getQuery } from "h3";
-
-const UNSPLASH_ACCESS_KEY =
-  config.UNSPLASH_ACCESS_KEY || config.public.UNSPLASH_ACCESS_KEY;
+import { useRuntimeConfig } from "#imports";
 
 export default defineEventHandler(async (event) => {
+  const config = useRuntimeConfig();
+  const UNSPLASH_ACCESS_KEY =
+    config.UNSPLASH_ACCESS_KEY || config.public.UNSPLASH_ACCESS_KEY;
+
   const { name } = getQuery(event);
   if (!name) return { error: 'Parameter "name" diperlukan.' };
 
