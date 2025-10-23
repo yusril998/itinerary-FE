@@ -12,7 +12,7 @@
         ✕
       </button>
       <div
-        class="bg-white w-4xl h-full sm:h-auto p-6 sm:p-8 shadow-lg relative overflow-y-auto rounded-l-[20px]"
+        class="bg-white w-[43vw] h-full sm:h-auto p-6 sm:p-8 shadow-lg relative overflow-y-auto rounded-l-[20px]"
       >
         <div v-if="loading" class="text-center py-20 text-gray-500">
           Memuat data...
@@ -38,26 +38,79 @@
               <UiIcon :icon="Share01Icon" size="28" />
             </div>
           </div>
-          <div class="grid grid-cols-3 gap-3 mb-4">
-            <img
-              v-for="(img, i) in data.images"
-              :key="i"
-              :src="img"
-              alt="Foto destinasi"
-              class="w-full h-48 object-cover rounded-xl"
-            />
+
+          <GalleryLayout :images="data.images" />
+
+          <h2 class="text-2xl font-semibold mb-4 mt-8">{{ data.name }}</h2>
+
+          <div class="flex gap-4 items-center mb-6">
+            <span class="flex gap-2">
+              <UiIcon :icon="StarIcon" size="20" />
+              <span class="font-medium">4.5</span>
+            </span>
+            <span class="text-inverse-surface">45k reviews</span>
+            <span class="text-inverse-surface flex gap-2">
+              <UiIcon :icon="BedDoubleIcon" size="20" />
+              <span>Hotel</span>
+            </span>
           </div>
 
-          <h2 class="text-2xl font-semibold mb-1">{{ data.name }}</h2>
-          <p class="text-gray-500 mb-2">📍 {{ data.location.display_name }}</p>
-          <p class="text-gray-700 leading-relaxed mb-4">
-            {{ description }}
+          <UiTabs :tabs="tabs" v-model="activeTab" />
+
+          <p class="text-gray-700 leading-relaxed mt-5 mb-8">
+            Mercure Kuta Bali is a 4-star hotel situated directly across from
+            the renowned Kuta Beach in Bali, Indonesia. The hotel features 130
+            air-conditioned rooms, each equipped with modern amenities such as
+            flat-screen TVs, minibars, and private balconies or terraces. Guests
+            can enjoy a rooftop infinity pool offering panoramic ocean views, as
+            well as a spa provi...
           </p>
 
+          <div class="grid grid-cols-2 font-semibold gap-5 mb-8">
+            <div class="flex gap-2">
+              <UiIcon :icon="Globe02Icon" size="20" class="mt-[1px]" />
+              <div>
+                <div class="mb-1">Website</div>
+                <div class="font-light">www.mercurekutabali.com</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <UiIcon :icon="Clock01Icon" size="20" class="mt-[1px]" />
+              <div>
+                <div class="mb-1">Check in</div>
+                <div class="font-light">2:00 PM</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <UiIcon :icon="CallIcon" size="20" class="mt-[1px]" />
+              <div>
+                <div class="mb-1">Phone</div>
+                <div class="font-light">+0062361767411</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <UiIcon :icon="Clock01Icon" size="20" class="mt-[1px]" />
+              <div>
+                <div class="mb-1">Check out</div>
+                <div class="font-light">12:00 PM</div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-gray-200" />
+
+          <div class="font-semibold text-xl mt-8">Location</div>
+          <div class="flex gap-2 mt-5 mb-5">
+            <UiIcon :icon="Location01Icon" size="20" class="mt-[1px]" />
+            <span>Jalan Pantai Kuta 10 X Br Pande Mas, Kuta, Indonesia</span>
+          </div>
+
           <iframe
-            v-if="data.location.lat"
+            v-if="lat && lon"
             class="w-full h-64 rounded-lg border-0 mt-4"
-            :src="`https://www.openstreetmap.org/export/embed.html?bbox=${data.location.lon}%2C${data.location.lat}%2C${data.location.lon}%2C${data.location.lat}&layer=mapnik`"
+            :src="`https://www.google.com/maps?q=${lat},${lon}&hl=en&z=14&output=embed`"
+            allowfullscreen
+            loading="lazy"
           ></iframe>
         </div>
 
@@ -70,24 +123,35 @@
 </template>
 
 <script setup>
+import GalleryLayout from "./GalleryLayout.vue";
 import { ref, watch } from "vue";
 import { useFetch } from "#app";
 import {
   ArrowLeft03Icon,
   Share01Icon,
   CheckmarkCircle01Icon,
+  StarIcon,
+  BedDoubleIcon,
+  Globe02Icon,
+  Clock01Icon,
+  CallIcon,
+  Location01Icon,
 } from "@hugeicons/core-free-icons";
 
 const props = defineProps({
   show: Boolean,
   name: String,
   description: String,
+  lon: Number,
+  lat: Number,
 });
 const emit = defineEmits(["close"]);
 const close = () => emit("close");
 
 const data = ref(null);
 const loading = ref(false);
+const activeTab = ref(0);
+const tabs = ref([{ label: "Overview" }, { label: "Weather" }]);
 
 watch(
   () => props.name,
