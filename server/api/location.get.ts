@@ -1,20 +1,13 @@
 import { defineEventHandler, getQuery } from "h3";
 
-const UNSPLASH_ACCESS_KEY = process.env.UNSPLASH_ACCESS_KEY;
+const UNSPLASH_ACCESS_KEY =
+  config.UNSPLASH_ACCESS_KEY || config.public.UNSPLASH_ACCESS_KEY;
 
 export default defineEventHandler(async (event) => {
   const { name } = getQuery(event);
   if (!name) return { error: 'Parameter "name" diperlukan.' };
 
   try {
-    // 1️⃣ Ambil lokasi dari OpenStreetMap
-    const locationRes = await $fetch(
-      `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
-        name
-      )}`
-    );
-    const location = locationRes?.[0];
-
     let description = "Deskripsi tidak tersedia.";
     try {
       const wikiSearch = await $fetch(
@@ -53,11 +46,6 @@ export default defineEventHandler(async (event) => {
       name,
       description,
       images,
-      location: {
-        lat: location?.lat,
-        lon: location?.lon,
-        display_name: location?.display_name,
-      },
     };
   } catch (error) {
     console.error("Error di /api/location:", error);
