@@ -70,7 +70,7 @@ export default defineNuxtConfig({
             "    AI takes care of the details, so you can focus on the adventure.",
         },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: "https://app.goitinerary.xyz/" },
+        { property: "og:url", content: "https://goitinerary.xyz/" },
         { name: "twitter:image", content: "/images/icons/logo.webp" },
         // Twitter card
         { name: "twitter:title", content: "Your Packer" },
