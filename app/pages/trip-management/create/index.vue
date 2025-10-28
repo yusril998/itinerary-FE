@@ -82,7 +82,7 @@ const toastStore = useToastStore();
 const handleSave = async () => {
   await saveItinerary();
   if (isSuccess.value) {
-    router.push("/auth");
+    router.push("/trip-management");
   } else if (isError.value) {
     toastStore.handleShowToast({
       isShow: true,
