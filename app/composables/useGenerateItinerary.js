@@ -19,13 +19,6 @@ export function useGenerateItinerary() {
         }
       );
 
-      toastStore.handleShowToast({
-        isShow: true,
-        message: "Itinerary berhasil dibuat!",
-        type: "success",
-        timer: 3000,
-      });
-
       return res;
     } catch (err) {
       console.error("Error generating itinerary:", err);
