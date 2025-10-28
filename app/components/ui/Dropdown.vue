@@ -397,6 +397,11 @@ watch(
     if (d) closePanel();
   }
 );
+watch(query, (val) => {
+  if (props.searchable) {
+    emit("search", val);
+  }
+});
 </script>
 
 <style scoped></style>

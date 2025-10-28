@@ -45,17 +45,23 @@
       </div>
 
       <div class="grid grid-cols-1 gap-4 sm:gap-[25px] mb-5 sm:mb-[25px]">
-        <UiInput
+        <UiDropdown
           v-model="departure"
+          :options="filteredCities"
           label="Departure"
-          placeholder="Input your location"
+          placeholder="Search city..."
+          :searchable="true"
           :error="errors.departure"
+          @search="filterCities"
         />
-        <UiInput
+        <UiDropdown
           v-model="destination"
+          :options="filteredCitiesDest"
           label="Destination"
-          placeholder="Input your destination"
+          placeholder="Search city..."
+          :searchable="true"
           :error="errors.destination"
+          @search="filterCitiesDest"
         />
       </div>
 
@@ -118,6 +124,7 @@ import { useToastStore } from "~/stores/toast";
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { tripResponse } from "~/datas/tripResponse";
+import { debounce } from "~/utils/debounce";
 
 const props = defineProps({ modelValue: Boolean });
 const emit = defineEmits(["update:modelValue", "openGenerate", "doneGenerate"]);
@@ -131,7 +138,6 @@ const { generateTrip } = useGenerateItinerary();
 const toastStore = useToastStore();
 const router = useRouter();
 
-// form state
 const tripName = ref("");
 const single = ref(null);
 const budget = ref("");
@@ -145,6 +151,9 @@ const list = ref([
   { label: "2 Traveler", value: "2" },
   { label: "3 Traveler", value: "3" },
 ]);
+const cities = ref([]);
+const filteredCities = ref([]);
+const filteredCitiesDest = ref([]);
 
 const errors = ref({
   tripName: "",
@@ -290,10 +299,7 @@ const handleSubmit = async () => {
     emit("doneGenerate");
     const tripData = res?.data ?? res;
     const enrichedTrip = await enrichTripWithPhotos(tripData);
-    console.log(enrichedTrip);
-
     localStorage.setItem("tripResponse", JSON.stringify(enrichedTrip));
-
     router.push("/trip-management/create");
   } catch (error) {
     console.error(error);
@@ -307,6 +313,46 @@ const handleSubmit = async () => {
     isSubmitting.value = false;
   }
 };
+
+const fetchCities = async (query, targetRef) => {
+  if (!query || query.length < 2) {
+    return;
+  }
+
+  try {
+    const res = await $fetch(`/api/cities?search=${encodeURIComponent(query)}`);
+    const cityList = res?.data ?? [];
+    const currentValue =
+      targetRef === filteredCities ? departure.value : destination.value;
+    const currentLabel = targetRef.value.find((c) => c.value === currentValue);
+
+    const newList = cityList.map((city) => ({
+      label: `${city.name}, ${city.country}`,
+      value: city.name,
+    }));
+
+    if (
+      currentValue &&
+      !newList.some((c) => c.value === currentValue) &&
+      currentLabel
+    ) {
+      newList.unshift(currentLabel);
+    }
+
+    targetRef.value = newList;
+  } catch (err) {
+    console.error("Failed to fetch cities:", err);
+  }
+};
+
+const filterCities = debounce(
+  (query) => fetchCities(query, filteredCities),
+  400
+);
+const filterCitiesDest = debounce(
+  (query) => fetchCities(query, filteredCitiesDest),
+  400
+);
 </script>
 
 <style lang="scss" scoped></style>
