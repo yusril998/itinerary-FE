@@ -25,7 +25,7 @@
         </h3>
         <button
           v-if="showCloseButton"
-          class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary"
+          class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary cursor-pointer"
           @click="handleCloseModal"
           aria-label="Close dialog"
         >

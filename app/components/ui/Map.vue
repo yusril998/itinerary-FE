@@ -3,9 +3,16 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 
 const GOOGLE_MAPS_API_KEY = useRuntimeConfig().public.GOOGLE_MAPS_API_KEY;
+
+const props = defineProps({
+  locations: {
+    type: Array,
+    default: () => [],
+  },
+});
 
 const mapRef = ref(null);
 let map;
@@ -28,33 +35,17 @@ const loadGoogleMaps = () => {
   });
 };
 
-onMounted(async () => {
-  const storedTrip = localStorage.getItem("tripResponse");
-  if (!storedTrip) {
-    console.warn("Tidak ada tripResponse di localStorage");
+const renderMap = async () => {
+  if (!props.locations.length) {
+    console.warn("No locations provided to Map.vue");
     return;
   }
-
-  const trip = JSON.parse(storedTrip);
-  if (!trip?.days?.length) {
-    console.warn("Data trip kosong");
-    return;
-  }
-
-  const allLocations = trip.days.flatMap((day) =>
-    day.items.map((item) => ({
-      title: item.title,
-      lat: item.lat,
-      lon: item.lon,
-      address: item.address,
-    }))
-  );
 
   const googleMaps = await loadGoogleMaps();
 
   const center = {
-    lat: allLocations[0].lat,
-    lng: allLocations[0].lon,
+    lat: props.locations[0].lat,
+    lng: props.locations[0].lon,
   };
 
   map = new googleMaps.Map(mapRef.value, {
@@ -64,7 +55,7 @@ onMounted(async () => {
 
   const bounds = new googleMaps.LatLngBounds();
 
-  allLocations.forEach((loc) => {
+  props.locations.forEach((loc) => {
     const marker = new googleMaps.Marker({
       position: { lat: loc.lat, lng: loc.lon },
       map,
@@ -88,5 +79,13 @@ onMounted(async () => {
   });
 
   map.fitBounds(bounds);
-});
+};
+
+watch(
+  () => props.locations,
+  (val) => {
+    if (val.length) renderMap();
+  },
+  { immediate: true, deep: true }
+);
 </script>
