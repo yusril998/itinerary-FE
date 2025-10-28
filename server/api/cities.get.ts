@@ -2,56 +2,52 @@ export default defineEventHandler(async (event) => {
   const query = getQuery(event);
   const search = query.search || "";
 
-  console.log(" API called with search:", search);
-
   if (!search) {
-    console.log("No search query provided.");
     return { data: [] };
   }
 
-  const url = `https://wft-geo-db.p.rapidapi.com/v1/geo/cities?namePrefix=${encodeURIComponent(
+  const url = `https://nominatim.openstreetmap.org/search?city=${encodeURIComponent(
     search
-  )}&limit=10`;
+  )}&format=json&addressdetails=1&limit=10`;
 
   try {
-    console.log("Fetching from:", url);
-    console.log(
-      "RapidAPI key status:",
-      process.env.RAPIDAPI_KEY ? "Loaded" : "Missing"
-    );
-
     const res = await fetch(url, {
       headers: {
-        "x-rapidapi-host": "wft-geo-db.p.rapidapi.com",
-        "x-rapidapi-key": process.env.RAPIDAPI_KEY!,
+        "User-Agent": "GoItinerary/1.0 (your-email@example.com)",
       },
     });
 
-    console.log("Response status:", res.status);
-
     if (!res.ok) {
       const errText = await res.text();
-      console.error("GeoDB API Error:", errText);
+      console.error("OSM API Error:", errText);
       return { data: [] };
     }
 
     const data = await res.json();
-    console.log("Raw data from GeoDB:", JSON.stringify(data, null, 2));
 
-    const cities =
-      data?.data?.map((c: any) => ({
-        id: c.id,
-        name: c.name,
-        country: c.country,
-        region: c.region,
-        countryCode: c.countryCode,
-      })) || [];
+    const filtered =
+      data
+        ?.filter(
+          (item: any) =>
+            item.addresstype === "city" || item.addresstype === "town"
+        )
+        ?.map((item: any) => ({
+          id: item.place_id,
+          name: item.name,
+          country: item.address?.country || "",
+          region:
+            item.address?.state ||
+            item.address?.region ||
+            item.address?.county ||
+            "",
+          lat: item.lat,
+          lon: item.lon,
+          display_name: item.display_name,
+        })) || [];
 
-    console.log("Parsed cities:", cities.length);
-
-    return { data: cities };
+    return { data: filtered };
   } catch (err) {
-    console.error("Error fetching cities:", err);
+    console.error("Error fetching from OSM:", err);
     return { data: [] };
   }
 });
