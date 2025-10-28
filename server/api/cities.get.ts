@@ -6,9 +6,10 @@ export default defineEventHandler(async (event) => {
     return { data: [] };
   }
 
-  const url = `https://nominatim.openstreetmap.org/search?city=${encodeURIComponent(
+  // Gunakan parameter q= agar lebih universal
+  const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
     search
-  )}&format=json&addressdetails=1&limit=10`;
+  )}&format=json&addressdetails=1&limit=10&accept-language=id`;
 
   try {
     const res = await fetch(url, {
