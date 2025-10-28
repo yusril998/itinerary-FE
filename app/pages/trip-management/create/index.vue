@@ -1,6 +1,16 @@
 <template>
   <section v-if="trip" class="grid grid-cols-2 gap-7">
     <div>
+      <div class="mb-5 text-right mt-1">
+        <span
+          :class="[
+            'py-2 px-4 rounded-full border text-sm cursor-pointer transition bg-primary text-white border-primary',
+          ]"
+          @click="handleSave"
+        >
+          {{ loading ? "Saving..." : "Save Itinerary" }}
+        </span>
+      </div>
       <div class="flex items-center justify-between mb-5">
         <div class="space-y-2">
           <h1 class="heading-s font-bold text-xl">{{ trip.trip_name }}</h1>
@@ -51,6 +61,9 @@ import Category from "../category.vue";
 import TimelineDestinatonSection from "../../../components/page/trip/TimelineDestinatonSection.vue";
 import Map from "../../../components/ui/Map.vue";
 import { formatNumber } from "@/utils/format";
+import { useItinerary } from "@/composables/useItinerary";
+import { useRouter } from "vue-router";
+import { useToastStore } from "~/stores/toast";
 
 definePageMeta({
   layout: "dashboard",
@@ -61,6 +74,24 @@ const active = ref(0);
 const trip = ref(null);
 const tabs = ref([]);
 const activeCategory = ref("All categories");
+const { saveItinerary, loading, isSuccess, isError, errorMessage } =
+  useItinerary();
+const router = useRouter();
+const toastStore = useToastStore();
+
+const handleSave = async () => {
+  await saveItinerary();
+  if (isSuccess.value) {
+    router.push("/auth");
+  } else if (isError.value) {
+    toastStore.handleShowToast({
+      isShow: true,
+      message: "Failed to save itinerary",
+      type: "error",
+      timer: 3000,
+    });
+  }
+};
 
 const formatDateRange = (start, end) => {
   const startDate = new Date(start);
