@@ -59,11 +59,10 @@
 import { onMounted, ref, computed } from "vue";
 import Category from "./category.vue";
 import TimelineDestinatonSection from "../../components/page/trip/TimelineDestinatonSection.vue";
-import Map from "../../components/ui/Map.vue";
+import Map from "~/components/page/trip/Map.vue";
 import { formatNumber } from "@/utils/format";
 import { useItinerary } from "@/composables/useItinerary";
 import { useRouter, useRoute } from "vue-router";
-import { useToastStore } from "~/stores/toast";
 
 definePageMeta({
   layout: "dashboard",
