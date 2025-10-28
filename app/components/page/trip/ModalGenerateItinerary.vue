@@ -114,6 +114,16 @@ function startProgress() {
 }
 
 watch(
+  () => props.isLoadingDone,
+  (done) => {
+    if (done) {
+      clearInterval(intervalId);
+      activeStep.value = 5;
+    }
+  }
+);
+
+watch(
   () => props.modelValue,
   (val) => {
     isOpen.value = val;

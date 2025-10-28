@@ -16,7 +16,6 @@ const props = defineProps({
 const mapRef = ref(null);
 let map = null;
 let markers = [];
-
 let L;
 
 const renderMarkers = () => {
@@ -46,6 +45,20 @@ onMounted(async () => {
   if (process.client) {
     const leaflet = await import("leaflet");
     L = leaflet.default;
+
+    delete L.Icon.Default.prototype._getIconUrl;
+    L.Icon.Default.mergeOptions({
+      iconRetinaUrl: new URL(
+        "leaflet/dist/images/marker-icon-2x.png",
+        import.meta.url
+      ).href,
+      iconUrl: new URL("leaflet/dist/images/marker-icon.png", import.meta.url)
+        .href,
+      shadowUrl: new URL(
+        "leaflet/dist/images/marker-shadow.png",
+        import.meta.url
+      ).href,
+    });
   }
 
   if (!map && mapRef.value && props.locations.length) {
@@ -78,3 +91,9 @@ watch(
   { deep: true }
 );
 </script>
+
+<style scoped>
+.leaflet-container {
+  z-index: 0;
+}
+</style>
