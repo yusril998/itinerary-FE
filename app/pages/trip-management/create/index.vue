@@ -46,7 +46,7 @@
     </div>
 
     <div class="sticky top-0 h-fit">
-      <Map />
+      <Map :locations="locations" />
     </div>
   </section>
 
@@ -78,6 +78,7 @@ const { saveItinerary, loading, isSuccess, isError, errorMessage } =
   useItinerary();
 const router = useRouter();
 const toastStore = useToastStore();
+const locations = ref([]);
 
 const handleSave = async () => {
   await saveItinerary();
@@ -108,6 +109,17 @@ onMounted(() => {
   if (storedTrip) {
     trip.value = JSON.parse(storedTrip);
     tabs.value = trip.value.days.map((d) => ({ label: d.day }));
+
+    const allLocations = trip.value.days.flatMap((day) =>
+      day.items.map((item) => ({
+        title: item.title,
+        lat: item.lat,
+        lon: item.lon,
+        address: item.address,
+      }))
+    );
+
+    locations.value = allLocations;
   }
 });
 
