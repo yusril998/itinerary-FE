@@ -16,6 +16,7 @@ export function useGenerateItinerary() {
             Authorization: `Bearer ${accessToken.value}`,
             "Content-Type": "application/json",
           },
+          timeout: 60000,
         }
       );
 
