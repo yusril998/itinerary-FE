@@ -103,6 +103,29 @@ export const useItinerary = () => {
     }
   };
 
+  const deleteItinerary = async (id) => {
+    loading.value = true;
+    isError.value = false;
+    errorMessage.value = "";
+
+    try {
+      await $api.delete(`/itineraries/${id}`);
+      isSuccess.value = true;
+    } catch (e) {
+      console.error("Delete itinerary error:", e);
+      isError.value = true;
+      errorMessage.value =
+        e?.response?.data?.meta?.message ||
+        e?.response?.data?.message ||
+        e?.message ||
+        "Terjadi kesalahan saat menghapus itinerary.";
+    } finally {
+      loading.value = false;
+    }
+
+    return { isError, errorMessage };
+  };
+
   return {
     loading,
     isSuccess,
@@ -114,5 +137,6 @@ export const useItinerary = () => {
     getItineraries,
     getItineraryById,
     saveItinerary,
+    deleteItinerary,
   };
 };

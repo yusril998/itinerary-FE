@@ -30,6 +30,11 @@ const handleOpenGenerate = () => {
   openModalGenerate.value = true;
 };
 
+const refreshItineraries = async () => {
+  page.value = 1;
+  await getItineraries(page.value, limit);
+};
+
 onMounted(async () => {
   await getItineraries(page.value, limit);
 
@@ -90,6 +95,7 @@ onMounted(async () => {
         :days="trip.total_days"
         :travelers="trip.who"
         :price="trip.budget"
+        @deleted="refreshItineraries"
       />
       <div
         ref="observerTarget"
