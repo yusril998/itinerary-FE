@@ -103,6 +103,53 @@ export const useItinerary = () => {
     }
   };
 
+  const updateItinerary = async (id, payload) => {
+    loading.value = true;
+    isError.value = false;
+    isSuccess.value = false;
+    errorMessage.value = "";
+
+    try {
+      await $api.put(`/itineraries/${id}`, payload);
+      isSuccess.value = true;
+    } catch (e) {
+      console.error("Update itinerary error:", e);
+      isError.value = true;
+      errorMessage.value =
+        e?.response?.data?.meta?.message ||
+        e?.response?.data?.message ||
+        e?.message ||
+        "Terjadi kesalahan saat memperbarui itinerary.";
+    } finally {
+      loading.value = false;
+    }
+
+    return { isError, errorMessage };
+  };
+
+  const deleteItinerary = async (id) => {
+    loading.value = true;
+    isError.value = false;
+    errorMessage.value = "";
+
+    try {
+      await $api.delete(`/itineraries/${id}`);
+      isSuccess.value = true;
+    } catch (e) {
+      console.error("Delete itinerary error:", e);
+      isError.value = true;
+      errorMessage.value =
+        e?.response?.data?.meta?.message ||
+        e?.response?.data?.message ||
+        e?.message ||
+        "Terjadi kesalahan saat menghapus itinerary.";
+    } finally {
+      loading.value = false;
+    }
+
+    return { isError, errorMessage };
+  };
+
   return {
     loading,
     isSuccess,
@@ -114,5 +161,7 @@ export const useItinerary = () => {
     getItineraries,
     getItineraryById,
     saveItinerary,
+    updateItinerary,
+    deleteItinerary,
   };
 };
