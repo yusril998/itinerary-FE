@@ -11,17 +11,52 @@
           Back to Itinerary
         </span>
       </div>
+
       <div class="flex items-center justify-between mb-5">
         <div class="space-y-2">
-          <h1 class="heading-s font-bold text-xl">{{ trip.trip_name }}</h1>
+          <!-- Inline edit untuk trip_name -->
+          <div @dblclick="startEdit('trip_name')">
+            <template v-if="editingField === 'trip_name'">
+              <input
+                v-model="trip.trip_name"
+                @blur="saveField('trip_name')"
+                @keyup.enter="saveField('trip_name')"
+                class="border border-gray-300 rounded px-2 py-1 text-black w-full"
+                autofocus
+              />
+            </template>
+            <template v-else>
+              <h1 class="heading-s font-bold text-xl cursor-pointer">
+                {{ trip.trip_name }}
+              </h1>
+            </template>
+          </div>
+
           <span class="text-sm text-on-surface-variant">
             {{ formatDateRange(trip.start_date, trip.end_date) }}
           </span>
         </div>
+
         <div class="space-y-2 text-right">
-          <h1 class="heading-s font-bold text-xl">
-            Rp{{ formatNumber(trip.budget) }}
-          </h1>
+          <!-- Inline edit untuk budget -->
+          <div @dblclick="startEdit('budget')">
+            <template v-if="editingField === 'budget'">
+              <input
+                v-model.number="trip.budget"
+                @blur="saveField('budget')"
+                @keyup.enter="saveField('budget')"
+                type="number"
+                class="border border-gray-300 rounded px-2 py-1 text-right text-black w-full"
+                autofocus
+              />
+            </template>
+            <template v-else>
+              <h1 class="heading-s font-bold text-xl cursor-pointer">
+                Rp{{ formatNumber(trip.budget) }}
+              </h1>
+            </template>
+          </div>
+
           <span class="text-sm text-on-surface-variant">
             Cost in IDR (Rp)
           </span>
@@ -63,6 +98,7 @@ import Map from "~/components/page/trip/Map.vue";
 import { formatNumber } from "@/utils/format";
 import { useItinerary } from "@/composables/useItinerary";
 import { useRouter, useRoute } from "vue-router";
+import { useToastStore } from "~/stores/toast";
 
 definePageMeta({
   layout: "dashboard",
@@ -73,12 +109,46 @@ const active = ref(0);
 const trip = ref(null);
 const tabs = ref([]);
 const activeCategory = ref("All categories");
-const { getItineraryById, itinerary } = useItinerary();
+const editingField = ref(null);
+const { getItineraryById, updateItinerary, itinerary } = useItinerary();
+const toastStore = useToastStore();
 const router = useRouter();
 const route = useRoute();
 
 const handleBack = async () => {
   router.push("/trip-management");
+};
+
+const startEdit = (field) => {
+  editingField.value = field;
+};
+
+const saveField = async (field) => {
+  editingField.value = null;
+  try {
+    const payload = {
+      trip_name: trip.value.trip_name,
+      budget: String(trip.value.budget),
+    };
+
+    await updateItinerary(trip.value.id, payload);
+
+    toastStore.handleShowToast({
+      isShow: true,
+      message: `${
+        field === "trip_name" ? "Nama trip" : "Budget"
+      } berhasil diperbarui`,
+      timer: 3000,
+      type: "success",
+    });
+  } catch (e) {
+    toastStore.handleShowToast({
+      isShow: true,
+      message: "Gagal memperbarui data.",
+      timer: 3000,
+      type: "error",
+    });
+  }
 };
 
 const formatDateRange = (start, end) => {
@@ -94,7 +164,6 @@ const formatDateRange = (start, end) => {
 onMounted(async () => {
   const id = route.params.id;
   await getItineraryById(id);
-
   if (itinerary.value) {
     trip.value = itinerary.value;
     tabs.value = trip.value.days?.map((d) => ({ label: d.day })) || [];
