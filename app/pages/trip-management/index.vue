@@ -89,8 +89,8 @@ onMounted(async () => {
     >
       <CardItinerary
         v-for="trip in itineraries"
-        :key="trip.id"
-        :id="trip.id"
+        :key="trip.uuid"
+        :id="trip.uuid"
         :title="trip.trip_name"
         :days="trip.total_days"
         :travelers="trip.who"
