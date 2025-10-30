@@ -1,14 +1,19 @@
 <template>
   <section v-if="trip" class="grid grid-cols-2 gap-7">
     <div>
-      <div class="mb-5 text-right mt-1">
+      <div class="mb-5 flex items-center justify-between mt-1">
         <span
-          :class="[
-            'py-2 px-4 rounded-full border text-sm cursor-pointer transition bg-primary text-white border-primary',
-          ]"
+          class="py-2 px-4 rounded-full border text-sm cursor-pointer transition bg-primary text-white border-primary"
           @click="handleBack"
         >
           Back to Itinerary
+        </span>
+
+        <span
+          class="py-2 px-4 rounded-full border text-sm cursor-pointer transition bg-green-600 text-white border-green-600"
+          @click="handleUpdate"
+        >
+          {{ loading ? "Updating..." : "Update Itinerary" }}
         </span>
       </div>
 
@@ -89,7 +94,7 @@
 </template>
 
 <script setup>
-import { onMounted, ref, computed } from "vue";
+import { onMounted, ref, computed, watch } from "vue";
 import Category from "./category.vue";
 import TimelineDestinatonSection from "../../components/page/trip/TimelineDestinatonSection.vue";
 import Map from "~/components/page/trip/Map.vue";
@@ -108,6 +113,8 @@ const trip = ref(null);
 const tabs = ref([]);
 const activeCategory = ref("All categories");
 const editingField = ref(null);
+const loading = ref(false);
+
 const { getItineraryById, updateItinerary, itinerary } = useItinerary();
 const toastStore = useToastStore();
 const router = useRouter();
@@ -117,36 +124,22 @@ const handleBack = async () => {
   router.push("/trip-management");
 };
 
+watch(
+  trip,
+  (val) => {
+    if (val) {
+      localStorage.setItem("tripResponse", JSON.stringify(val));
+    }
+  },
+  { deep: true }
+);
+
 const startEdit = (field) => {
   editingField.value = field;
 };
 
-const saveField = async (field) => {
+const saveField = (field) => {
   editingField.value = null;
-  try {
-    const payload = {
-      trip_name: trip.value.trip_name,
-      budget: String(trip.value.budget),
-    };
-
-    await updateItinerary(trip.value.id, payload);
-
-    toastStore.handleShowToast({
-      isShow: true,
-      message: `${
-        field === "trip_name" ? "Nama trip" : "Budget"
-      } berhasil diperbarui`,
-      timer: 3000,
-      type: "success",
-    });
-  } catch (e) {
-    toastStore.handleShowToast({
-      isShow: true,
-      message: "Gagal memperbarui data.",
-      timer: 3000,
-      type: "error",
-    });
-  }
 };
 
 const formatDateRange = (start, end) => {
@@ -159,14 +152,94 @@ const formatDateRange = (start, end) => {
   )} - ${endDate.toLocaleDateString("en-GB", options)}`;
 };
 
+function replaceIdWithUuid(itinerary) {
+  const newItinerary = {
+    ...itinerary,
+    uuid: itinerary.id,
+  };
+  delete newItinerary.id;
+
+  if (Array.isArray(itinerary.days)) {
+    newItinerary.days = itinerary.days.map((day) => {
+      const newDay = {
+        ...day,
+        uuid: day.id,
+      };
+      delete newDay.id;
+
+      if (Array.isArray(day.items)) {
+        newDay.items = day.items.map((item) => {
+          const newItem = {
+            ...item,
+            uuid: item.id,
+          };
+          delete newItem.id;
+          return newItem;
+        });
+      }
+
+      return newDay;
+    });
+  }
+
+  return newItinerary;
+}
+
 onMounted(async () => {
   const id = route.params.id;
-  await getItineraryById(id);
-  if (itinerary.value) {
-    trip.value = itinerary.value;
-    tabs.value = trip.value.days?.map((d) => ({ label: d.day })) || [];
+
+  try {
+    await getItineraryById(id);
+
+    if (itinerary.value) {
+      const formatted = replaceIdWithUuid(itinerary.value);
+
+      formatted.start_date = formatted.start_date?.split("T")[0];
+      formatted.end_date = formatted.end_date?.split("T")[0];
+
+      trip.value = formatted;
+      localStorage.setItem("tripResponse", JSON.stringify(formatted));
+    }
+  } catch (err) {
+    console.error("Gagal mengambil itinerary dari API:", err);
+
+    const storedTrip = localStorage.getItem("tripResponse");
+    if (storedTrip) {
+      trip.value = JSON.parse(storedTrip);
+    }
+  }
+
+  if (trip.value?.days?.length) {
+    tabs.value = trip.value.days.map((d) => ({ label: d.day }));
   }
 });
+
+const handleUpdate = async () => {
+  const id = route.params.id;
+  if (!trip.value) return;
+  loading.value = true;
+  try {
+    await updateItinerary(id, trip.value);
+    toastStore.handleShowToast({
+      isShow: true,
+      message: "Itinerary berhasil diperbarui!",
+      timer: 3000,
+      type: "success",
+    });
+
+    localStorage.removeItem("tripResponse");
+    router.push("/trip-management");
+  } catch (e) {
+    toastStore.handleShowToast({
+      isShow: true,
+      message: "Gagal memperbarui itinerary.",
+      timer: 3000,
+      type: "error",
+    });
+  } finally {
+    loading.value = false;
+  }
+};
 
 const getCategories = () => {
   if (!trip.value?.days?.length) return [];
