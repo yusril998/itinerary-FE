@@ -49,7 +49,7 @@
           <UiIcon :icon="ServingFoodIcon" size="20" v-if="type === 'makanan'" />
           <UiIcon :icon="BeachIcon" size="20" v-if="type === 'tempat wisata'" />
 
-          <h1 class="headline-s font-bold">{{ title }} - {{ name }}</h1>
+          <h1 class="headline-s font-bold">{{ name }}</h1>
         </div>
 
         <div class="flex items-center gap-3 mb-5">
@@ -69,11 +69,17 @@
         </div>
 
         <div class="flex items-center gap-5">
-          <div class="flex items-center gap-1 text-primary cursor-pointer">
+          <div
+            class="flex items-center gap-1 text-primary cursor-pointer"
+            @click.stop="$emit('edit')"
+          >
             <UiIcon :icon="Edit02Icon" size="20" />
             <h1 class="text-sm font-bold">Edit</h1>
           </div>
-          <div class="flex items-center gap-1 text-danger cursor-pointer">
+          <div
+            class="flex items-center gap-1 text-danger cursor-pointer"
+            @click.stop="$emit('delete')"
+          >
             <UiIcon :icon="Delete01Icon" size="20" />
             <h1 class="text-sm font-bold">Delete</h1>
           </div>
@@ -115,23 +121,7 @@ const props = defineProps({
 });
 
 const resolvedThumbnail = ref("");
-
-// watchEffect(async () => {
-//   if (props.thumbnail) {
-//     resolvedThumbnail.value = props.thumbnail;
-//   } else if (props.title) {
-//     try {
-//       const res = await $fetch(
-//         `/api/unsplash?query=${encodeURIComponent(props.title)}`
-//       );
-//       if (res?.image) {
-//         resolvedThumbnail.value = res.image;
-//       }
-//     } catch (e) {
-//       console.error("Gagal memuat gambar Unsplash:", e);
-//     }
-//   }
-// });
+const emit = defineEmits(["click", "edit", "delete"]);
 
 watchEffect(async () => {
   try {

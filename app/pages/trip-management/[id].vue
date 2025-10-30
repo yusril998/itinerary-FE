@@ -14,7 +14,6 @@
 
       <div class="flex items-center justify-between mb-5">
         <div class="space-y-2">
-          <!-- Inline edit untuk trip_name -->
           <div @dblclick="startEdit('trip_name')">
             <template v-if="editingField === 'trip_name'">
               <input
@@ -38,7 +37,6 @@
         </div>
 
         <div class="space-y-2 text-right">
-          <!-- Inline edit untuk budget -->
           <div @dblclick="startEdit('budget')">
             <template v-if="editingField === 'budget'">
               <input
