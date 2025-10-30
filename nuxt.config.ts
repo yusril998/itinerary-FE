@@ -39,6 +39,10 @@ export default defineNuxtConfig({
     },
   },
 
+  devServer: {
+    port: 3007,
+  },
+
   runtimeConfig: {
     UNSPLASH_ACCESS_KEY: process.env.UNSPLASH_ACCESS_KEY,
     public: {
