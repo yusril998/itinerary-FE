@@ -1,12 +1,130 @@
 <template>
-  <section class="grid grid-cols-1 gap-[18px]">
-    <CardTImelineDestination />
-    <CardTImelineDestination type="beach" />
+  <section class="grid grid-cols-1">
+    <div
+      class="bg-black opacity-30 inset-0 left-[240px] absolute pointer-events-none"
+      v-if="selectedPlace"
+    ></div>
+    <CardTimelineDestination
+      v-for="(item, index) in items"
+      :key="item.uuid"
+      :title="item.title"
+      :name="item.name"
+      :type="item.category"
+      :thumbnail="item.photo"
+      :description="item.description"
+      :time-text="item.time"
+      :price-text="item.cost_estimate"
+      :order="index"
+      :distance-km="item.distance_km"
+      :google-maps-url="item.google_maps_url"
+      @click="openDetail(item.name, item.description, item.lon, item.lat)"
+      @edit="openEdit(item)"
+      @delete="handleDelete(item.uuid)"
+      class="cursor-pointer"
+    />
+
+    <ModalDetail
+      :show="Boolean(selectedPlace)"
+      :name="selectedPlace"
+      :description="selectedDescription"
+      :lon="selectedLon"
+      :lat="selectedLat"
+      @close="selectedPlace = null"
+    />
+
+    <ModalEditItem
+      :show="showEditModal"
+      :item="selectedItem"
+      @close="showEditModal = false"
+      @save="handleSaveEdit"
+    />
   </section>
 </template>
 
 <script setup>
-import CardTImelineDestination from "./CardTImelineDestination.vue";
-</script>
+import { ref } from "vue";
+import CardTimelineDestination from "./CardTimelineDestination.vue";
+import ModalDetail from "@/components/page/trip/ModalDetail.vue";
+import ModalEditItem from "@/components/page/trip/ModalEditItem.vue";
 
-<style lang="scss" scoped></style>
+const props = defineProps({
+  items: {
+    type: Array,
+    required: true,
+  },
+});
+
+const selectedPlace = ref(null);
+const selectedDescription = ref(null);
+const selectedLon = ref(null);
+const selectedLat = ref(null);
+const showEditModal = ref(false);
+const selectedItem = ref(null);
+
+const openDetail = (name, description, lon, lat) => {
+  selectedPlace.value = name;
+  selectedDescription.value = description;
+  selectedLon.value = lon;
+  selectedLat.value = lat;
+};
+
+const handleDelete = (uuid) => {
+  const storedTrip = localStorage.getItem("tripResponse");
+  if (!storedTrip) return;
+
+  const trip = JSON.parse(storedTrip);
+
+  for (const day of trip.days) {
+    const idx = day.items.findIndex((i) => i.uuid === uuid);
+    if (idx !== -1) {
+      day.items.splice(idx, 1);
+      break;
+    }
+  }
+
+  localStorage.setItem("tripResponse", JSON.stringify(trip));
+
+  const index = props.items.findIndex((i) => i.uuid === uuid);
+  if (index !== -1) {
+    props.items.splice(index, 1);
+  }
+};
+
+const openEdit = (item) => {
+  selectedItem.value = { ...item };
+  showEditModal.value = true;
+};
+
+const handleSaveEdit = (updated) => {
+  const storedTrip = localStorage.getItem("tripResponse");
+  if (!storedTrip) return;
+
+  const trip = JSON.parse(storedTrip);
+
+  for (const day of trip.days) {
+    const target = day.items.find((i) => i.uuid === selectedItem.value.uuid);
+    if (target) {
+      target.name = updated.name;
+      target.time = updated.timeText;
+      target.cost_estimate = updated.priceText;
+      break;
+    }
+  }
+
+  localStorage.setItem("tripResponse", JSON.stringify(trip));
+
+  const index = props.items.findIndex(
+    (i) => i.uuid === selectedItem.value.uuid
+  );
+  if (index !== -1) {
+    props.items[index] = {
+      ...props.items[index],
+      name: updated.name,
+      time: updated.timeText,
+      cost_estimate: updated.priceText,
+    };
+  }
+
+  showEditModal.value = false;
+};
+</script>

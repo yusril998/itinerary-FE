@@ -142,7 +142,10 @@ onMounted(() => {
 
 <template>
   <label class="block w-full">
-    <span v-if="label" class="mb-[6px] block text-s-bold text-on-surface">
+    <span
+      v-if="label"
+      class="mb-[6px] block text-s-bold text-on-surface font-semibold"
+    >
       {{ label }}
     </span>
 

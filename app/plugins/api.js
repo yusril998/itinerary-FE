@@ -1,4 +1,3 @@
-// plugins/api.js
 export default defineNuxtPlugin(() => {
   const api = $fetch.create({
     baseURL: import.meta.env.VITE_API_URL,

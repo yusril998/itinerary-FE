@@ -1,12 +1,114 @@
+<script setup>
+import { onMounted, ref, watch, onBeforeUnmount } from "vue";
+import { PlusSignIcon } from "@hugeicons/core-free-icons";
+import EmptyState from "~/components/global/EmptyState.vue";
+import CardItinerary from "../../components/page/trip/CardItinerary.vue";
+import { useItinerary } from "~/composables/useItinerary";
+
+definePageMeta({
+  layout: "dashboard",
+  requiresAuth: true,
+});
+
+useHead({
+  title: "YourPacker | Trip Management",
+});
+
+const { itineraries, loading, pagination, getItineraries } = useItinerary();
+
+const openModalCreate = ref(false);
+const openModalGenerate = ref(false);
+const isGenerateDone = ref(false);
+const active = ref(0);
+
+const page = ref(1);
+const limit = 8;
+const observerTarget = ref(null);
+
+const handleOpenGenerate = () => {
+  isGenerateDone.value = false;
+  openModalGenerate.value = true;
+};
+
+const refreshItineraries = async () => {
+  page.value = 1;
+  await getItineraries(page.value, limit);
+};
+
+onMounted(async () => {
+  await getItineraries(page.value, limit);
+
+  const observer = new IntersectionObserver(
+    async (entries) => {
+      const entry = entries[0];
+      if (entry.isIntersecting && !loading.value) {
+        if (pagination.value.page < pagination.value.total_pages) {
+          page.value++;
+          await getItineraries(page.value, limit, true);
+        }
+      }
+    },
+    { threshold: 1.0 }
+  );
+
+  if (observerTarget.value) observer.observe(observerTarget.value);
+
+  onBeforeUnmount(() => {
+    if (observerTarget.value) observer.unobserve(observerTarget.value);
+  });
+});
+</script>
+
 <template>
   <section class="flex flex-col flex-1">
-    <UiTabs :tabs="tabs" v-model="active" />
-    <div
-      class="grid 2xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mt-5"
-    >
-      <CardItinerary />
+    <div class="flex">
+      <div class="flex-grow">
+        <UiTabs :tabs="[{ label: 'All Trips' }]" v-model="active" />
+      </div>
+      <div class="flex-none">
+        <UiButton
+          @click="openModalCreate = true"
+          button-type="primary"
+          :icon="PlusSignIcon"
+          :icon-position="'left'"
+          text="New Trip"
+        />
+      </div>
     </div>
-    <!-- <div class="flex-1 flex flex-col items-center justify-center">
+
+    <div
+      v-if="loading && !itineraries.length"
+      class="flex justify-center items-center py-20"
+    >
+      <p>Loading trips...</p>
+    </div>
+
+    <div
+      v-else-if="itineraries.length"
+      class="grid 2xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mt-5 gap-4"
+    >
+      <CardItinerary
+        v-for="trip in itineraries"
+        :key="trip.uuid"
+        :id="trip.uuid"
+        :title="trip.trip_name"
+        :days="trip.total_days"
+        :travelers="trip.who"
+        :price="trip.budget"
+        @deleted="refreshItineraries"
+      />
+      <div
+        ref="observerTarget"
+        class="h-10 col-span-full flex justify-center items-center"
+      >
+        <p v-if="loading">Loading more...</p>
+        <p v-else-if="pagination.page >= pagination.total_pages">
+          No more data
+        </p>
+      </div>
+    </div>
+
+    <div v-else class="flex-1 flex flex-col items-center justify-center">
       <EmptyState>
         <UiButton
           @click="openModalCreate = true"
@@ -16,60 +118,19 @@
           text="New Trip"
         />
       </EmptyState>
-    </div> -->
+    </div>
+
     <PageTripModalCreateItinerary
-      v-if="openModalCreate"
-      @closeModal="openModalCreate = false"
+      v-show="openModalCreate"
+      v-model="openModalCreate"
+      @openGenerate="handleOpenGenerate"
+      @doneGenerate="isGenerateDone = true"
+    />
+
+    <PageTripModalGenerateItinerary
+      v-show="openModalGenerate"
+      v-model="openModalGenerate"
+      :isLoadingDone="isGenerateDone"
     />
   </section>
 </template>
-
-<script setup>
-import { PlusSignIcon } from "@hugeicons/core-free-icons";
-import EmptyState from "~/components/global/EmptyState.vue";
-import CardItinerary from "../../components/page/trip/CardItinerary.vue";
-
-definePageMeta({
-  layout: "dashboard",
-
-  requiresAuth: true,
-});
-
-useHead({
-  title: "YourPacker | Trip Management",
-});
-
-const width = ref(0);
-
-function updateWidth() {
-  width.value = window.innerWidth;
-}
-
-onMounted(() => {
-  window.addEventListener("resize", updateWidth);
-});
-
-onBeforeUnmount(() => {
-  window.removeEventListener("resize", updateWidth);
-});
-const openModalCreate = ref(false);
-
-const tabs = [
-  { label: "All Trips" },
-  { label: "Upcoming" },
-  { label: "Ongoing" },
-  { label: "Completed" },
-  { label: "Inactived" },
-];
-
-const list = [
-  { value: 1, label: "Title", caption: "Caption" },
-  { value: 2, label: "Title", caption: "Caption" },
-  { value: 3, label: "Title", caption: "Caption" },
-  { value: 4, label: "Title", caption: "Caption", disabled: true },
-];
-
-const single = ref(null);
-const multi = ref([]);
-const active = ref(0);
-</script>

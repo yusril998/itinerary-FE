@@ -11,7 +11,7 @@
       <LayoutHeader />
 
       <!-- Page slot -->
-      <main class="p-7 overflow-y-auto flex-1 flex flex-col">
+      <main class="p-7 overflow-y-auto flex-1 flex flex-col bg-white">
         <slot />
       </main>
 

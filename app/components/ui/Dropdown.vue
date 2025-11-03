@@ -5,7 +5,9 @@
     :class="{ 'opacity-60 pointer-events-none': disabled }"
   >
     <!-- Label (opsional via slot) -->
-    <label for="" class="text-s-bold text-on-surface">{{ label }}</label>
+    <label for="" class="text-s-bold text-on-surface font-semibold">{{
+      label
+    }}</label>
 
     <!-- Trigger -->
     <button
@@ -395,6 +397,11 @@ watch(
     if (d) closePanel();
   }
 );
+watch(query, (val) => {
+  if (props.searchable) {
+    emit("search", val);
+  }
+});
 </script>
 
 <style scoped></style>

@@ -134,8 +134,8 @@ export function useAuth() {
         email: String(email.value),
         password: String(password.value),
       });
-
-      await verifyFirebaseIdLogin(res.firebase_uid);
+      localStorage.setItem("verify_email", email.value);
+      router.push("/auth/verify-your-account");
     } catch (e) {
       errorMsg.value = "User with this email already exists";
     } finally {

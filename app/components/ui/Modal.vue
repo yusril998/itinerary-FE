@@ -1,5 +1,8 @@
 <template>
-  <div class="fixed inset-0 z-50 flex items-center justify-center">
+  <div
+    v-if="isVisible"
+    class="fixed inset-0 z-50 flex items-center justify-center"
+  >
     <!-- Overlay blur -->
     <div
       class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
@@ -17,12 +20,12 @@
     >
       <!-- Header -->
       <div v-if="isHeader" class="flex justify-between items-center p-8">
-        <h3 class="heading-m font-semibold text-on-surface">
+        <h3 class="text-2xl font-semibold text-on-surface">
           {{ title }}
         </h3>
         <button
           v-if="showCloseButton"
-          class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary"
+          class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary cursor-pointer"
           @click="handleCloseModal"
           aria-label="Close dialog"
         >
@@ -61,6 +64,7 @@ const props = defineProps({
     type: Boolean,
     required: false,
   },
+  modelValue: { type: Boolean, required: false },
   title: {
     type: String,
     default: "",
@@ -91,10 +95,15 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(["closeModal", "confirm"]);
+const emit = defineEmits(["closeModal", "confirm", "update:modelValue"]);
+
+const isVisible = computed(() => {
+  return props.modelValue ?? props.showModal;
+});
 
 const handleCloseModal = () => {
   emit("closeModal");
+  emit("update:modelValue", false);
 };
 
 const handleOutsideClick = () => {
@@ -103,6 +112,16 @@ const handleOutsideClick = () => {
 
 watch(
   () => props.showModal,
+  (val) => {
+    if (typeof document !== "undefined") {
+      document.body.style.overflow = val ? "hidden" : "";
+    }
+  },
+  { immediate: true }
+);
+
+watch(
+  () => isVisible.value,
   (val) => {
     if (typeof document !== "undefined") {
       document.body.style.overflow = val ? "hidden" : "";

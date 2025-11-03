@@ -44,7 +44,7 @@
         </button>
 
         <button
-          v-if="user.email.value && user.email.value.trim() !== ''"
+          v-if="isLoggedIn"
           @click="$router.push('/profile')"
           class="inline-flex items-center gap-2 px-5 h-[48px] rounded-full text-s-bold font-semibold bg-white text-gray-900 hover:opacity-90 cursor-pointer"
         >
@@ -106,10 +106,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, computed } from "vue";
 import { SparklesIcon, SmartPhone02Icon } from "@hugeicons/core-free-icons";
-import { useUser } from "../../../composables/useUser";
-
-const user = useUser();
-console.log(user);
+import { useUserStore } from "@/stores/user";
 
 const props = defineProps({
   image: { type: String, required: true },
@@ -119,6 +116,8 @@ const props = defineProps({
 const root = ref(null);
 const bg = ref(null);
 const innerWidth = ref(1024);
+const userStore = useUserStore();
+const isLoggedIn = computed(() => !!userStore.user?.email);
 
 const brands = [
   "/images/icons/trip.webp",

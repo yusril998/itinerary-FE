@@ -1,0 +1,138 @@
+<template>
+  <!-- Hotel -->
+  <div class="flex items-center" v-if="order !== 0">
+    <div
+      class="py-4 border-l ml-8 pl-8 border-dashed border-gray-300 text-inverse-surface text-sm"
+    >
+      {{ distanceKm }} KM
+    </div>
+    <div class="text-sm font-semibold ml-10">
+      <a :href="googleMapsUrl" target="_blank" class="flex gap-2">
+        <span>Direction</span>
+        <UiIcon :icon="MapsIcon" size="20" />
+      </a>
+    </div>
+  </div>
+  <div
+    v-if="type === 'hotel'"
+    class="p-5 w-full border rounded-3xl border-outline flex items-center justify-between"
+  >
+    <div class="flex items-center gap-2">
+      <UiIcon :icon="BedDoubleIcon" size="20" />
+      <div class="heading-xs font-bold">{{ text }}</div>
+    </div>
+    <DropdownFlowbite />
+  </div>
+
+  <!-- Destination -->
+  <div
+    v-else
+    class="p-5 border border-outline rounded-3xl flex justify-between items-start hover:bg-gray-50 transition cursor-pointer"
+    @click="$emit('click')"
+  >
+    <div class="flex items-center gap-5">
+      <img
+        :src="resolvedThumbnail"
+        alt="thumbnail"
+        class="size-[103px] rounded-[20px] object-cover"
+      />
+
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <UiIcon :icon="Beach02Icon" size="20" v-if="type === 'hotel'" />
+          <UiIcon :icon="BedDoubleIcon" size="20" v-if="type === 'akomodasi'" />
+          <UiIcon
+            :icon="Airplane01Icon"
+            size="20"
+            v-if="type === 'transportasi'"
+          />
+          <UiIcon :icon="ServingFoodIcon" size="20" v-if="type === 'makanan'" />
+          <UiIcon :icon="BeachIcon" size="20" v-if="type === 'tempat wisata'" />
+
+          <h1 class="headline-s font-bold">{{ name }}</h1>
+        </div>
+
+        <div class="flex items-center gap-3 mb-5">
+          <div class="flex items-center gap-1 text-on-surface-variant">
+            <UiIcon :icon="Clock01Icon" size="20" class="" />
+            <span class="text-m-regular">
+              {{ timeText }}
+            </span>
+          </div>
+          <div class="h-4 w-1 bg-outline"></div>
+          <div class="flex items-center gap-1 text-on-surface-variant">
+            <UiIcon :icon="Money02Icon" size="20" />
+            <span class="text-m-regular">
+              {{ formatNumber(priceText) }}
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-5">
+          <div
+            class="flex items-center gap-1 text-primary cursor-pointer"
+            @click.stop="$emit('edit')"
+          >
+            <UiIcon :icon="Edit02Icon" size="20" />
+            <h1 class="text-sm font-bold">Edit</h1>
+          </div>
+          <div
+            class="flex items-center gap-1 text-danger cursor-pointer"
+            @click.stop="$emit('delete')"
+          >
+            <UiIcon :icon="Delete01Icon" size="20" />
+            <h1 class="text-sm font-bold">Delete</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <DropdownFlowbite /> -->
+  </div>
+</template>
+
+<script setup>
+import {
+  BedDoubleIcon,
+  Beach02Icon,
+  Clock01Icon,
+  Delete01Icon,
+  Edit02Icon,
+  Money02Icon,
+  MapsIcon,
+  Airplane01Icon,
+  ServingFoodIcon,
+  BeachIcon,
+} from "@hugeicons/core-free-icons";
+import DropdownFlowbite from "../../ui/DropdownFlowbite.vue";
+import { ref, watchEffect } from "vue";
+import { formatNumber } from "@/utils/format";
+
+const props = defineProps({
+  order: { type: Number, default: 0 },
+  type: { type: String, default: "destination" },
+  title: { type: String, default: "" },
+  name: { type: String, default: "" },
+  text: { type: String, default: "" },
+  timeText: { type: String, default: "" },
+  priceText: { type: Number, default: "" },
+  thumbnail: { type: String, default: "" },
+  distanceKm: { type: Number, default: "" },
+  googleMapsUrl: { type: String, default: "" },
+});
+
+const resolvedThumbnail = ref("");
+const emit = defineEmits(["click", "edit", "delete"]);
+
+watchEffect(async () => {
+  try {
+    const res = await $fetch(
+      `/api/unsplash?query=${encodeURIComponent(props.name)}`
+    );
+    if (res?.image) {
+      resolvedThumbnail.value = res.image;
+    }
+  } catch (e) {
+    console.error("Gagal memuat gambar Unsplash:", e);
+  }
+});
+</script>

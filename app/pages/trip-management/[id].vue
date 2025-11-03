@@ -1,93 +1,269 @@
 <template>
-  <section class="grid grid-cols-2 gap-7">
-    <div class="">
+  <section v-if="trip" class="grid grid-cols-2 gap-7">
+    <div>
+      <div class="mb-5 flex items-center justify-between mt-1">
+        <span
+          class="py-2 px-4 rounded-full border text-sm cursor-pointer transition bg-primary text-white border-primary"
+          @click="handleBack"
+        >
+          Back to Itinerary
+        </span>
+
+        <span
+          class="py-2 px-4 rounded-full border text-sm cursor-pointer transition bg-green-600 text-white border-green-600"
+          @click="handleUpdate"
+        >
+          {{ loading ? "Updating..." : "Update Itinerary" }}
+        </span>
+      </div>
+
       <div class="flex items-center justify-between mb-5">
         <div class="space-y-2">
-          <h1 class="heading-s font-bold">Holiday to Bali</h1>
-          <span class="text-m-regular text-on-surface-variant"
-            >04 October - 05 October</span
-          >
+          <div @dblclick="startEdit('trip_name')">
+            <template v-if="editingField === 'trip_name'">
+              <input
+                v-model="trip.trip_name"
+                @blur="saveField('trip_name')"
+                @keyup.enter="saveField('trip_name')"
+                class="border border-gray-300 rounded px-2 py-1 text-black w-full"
+                autofocus
+              />
+            </template>
+            <template v-else>
+              <h1 class="heading-s font-bold text-xl cursor-pointer">
+                {{ trip.trip_name }}
+              </h1>
+            </template>
+          </div>
+
+          <span class="text-sm text-on-surface-variant">
+            {{ formatDateRange(trip.start_date, trip.end_date) }}
+          </span>
         </div>
-        <div class="space-y-2">
-          <h1 class="heading-s font-bold">Rp10.000.000</h1>
-          <span class="text-m-regular text-on-surface-variant"
-            >Cost in IDR (Rp)</span
-          >
+
+        <div class="space-y-2 text-right">
+          <div @dblclick="startEdit('budget')">
+            <template v-if="editingField === 'budget'">
+              <input
+                v-model.number="trip.budget"
+                @blur="saveField('budget')"
+                @keyup.enter="saveField('budget')"
+                type="number"
+                class="border border-gray-300 rounded px-2 py-1 text-right text-black w-full"
+                autofocus
+              />
+            </template>
+            <template v-else>
+              <h1 class="heading-s font-bold text-xl cursor-pointer">
+                Rp{{ formatNumber(trip.budget) }}
+              </h1>
+            </template>
+          </div>
+
+          <span class="text-sm text-on-surface-variant">
+            Cost in IDR (Rp)
+          </span>
         </div>
       </div>
+
       <div class="space-y-5 mb-7">
         <UiTabs :tabs="tabs" v-model="active" />
-        <TabsButton />
-
-        <!-- drawer init and toggle -->
-        <div class="text-center">
-          <button
-            class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800"
-            type="button"
-            data-drawer-target="drawer-right-example"
-            data-drawer-show="drawer-right-example"
-            data-drawer-placement="right"
-            aria-controls="drawer-right-example"
-          >
-            Show right drawer
-          </button>
-        </div>
-
-        <!-- drawer component -->
-        <div
-          id="drawer-right-example"
-          class="fixed top-0 right-0 z-40 h-screen max-w-[680px] p-8 w-full overflow-y-auto transition-transform translate-x-full bg-white dark:bg-gray-800"
-          tabindex="-1"
-          aria-labelledby="drawer-right-label"
-        >
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3"></div>
-          </div>
-        </div>
+        <Category
+          :categories="getCategories()"
+          v-model:activeCategory="activeCategory"
+        />
       </div>
-      <TimelineDestinatonSection />
+
+      <TimelineDestinatonSection
+        v-if="filteredItems.length"
+        :items="filteredItems"
+      />
+      <p v-else class="text-on-surface-variant text-center mt-5">
+        No items found for this category.
+      </p>
     </div>
-    <Map />
+
+    <div class="sticky top-0 h-fit">
+      <Map :locations="mapLocations" />
+    </div>
   </section>
+
+  <div v-else class="text-center py-20">
+    <p class="text-on-surface-variant">No trip data found.</p>
+  </div>
 </template>
 
 <script setup>
-import TabsButton from "../../components/ui/TabsButton.vue";
+import { onMounted, ref, computed, watch } from "vue";
+import Category from "./category.vue";
 import TimelineDestinatonSection from "../../components/page/trip/TimelineDestinatonSection.vue";
-import Map from "../../components/ui/Map.vue";
+import Map from "~/components/page/trip/Map.vue";
+import { formatNumber } from "@/utils/format";
+import { useItinerary } from "@/composables/useItinerary";
+import { useRouter, useRoute } from "vue-router";
+import { useToastStore } from "~/stores/toast";
+
 definePageMeta({
   layout: "dashboard",
-  headerTitle: "Trip Management",
+  headerTitle: "Itinerary",
 });
 
 const active = ref(0);
+const trip = ref(null);
+const tabs = ref([]);
+const activeCategory = ref("All categories");
+const editingField = ref(null);
+const loading = ref(false);
 
-const tabs = [{ label: "Day 1" }, { label: "Day 2" }];
-const list = [
-  { type: "hotel", text: "Checking out of Mercure Kuta Bali" },
-  {
-    type: "destination",
-    title: "Kuta Beach",
-    timeText: "9:00 PM - 10:00 PM",
-    priceText: "Rp500.000",
-    distanceKm: 0.3,
-    thumbnail: "/images/thumbs/kuta-beach.jpg",
+const { getItineraryById, updateItinerary, itinerary } = useItinerary();
+const toastStore = useToastStore();
+const router = useRouter();
+const route = useRoute();
+
+const handleBack = async () => {
+  router.push("/trip-management");
+};
+
+watch(
+  trip,
+  (val) => {
+    if (val) {
+      localStorage.setItem("tripResponse", JSON.stringify(val));
+    }
   },
-  {
-    type: "destination",
-    title: "Pudak Sari Unizu Hostel",
-    timeText: "Arrival 12:00 PM (1 night)",
-    priceText: "Rp500.000",
-    distanceKm: 0.46,
-  },
-  {
-    type: "destination",
-    title: "Beachwalk Shopping Center",
-    timeText: "6:30 PM - 8:00 PM",
-    priceText: "Rp500.000",
-    distanceKm: 0.46,
-  },
-];
+  { deep: true }
+);
+
+const startEdit = (field) => {
+  editingField.value = field;
+};
+
+const saveField = (field) => {
+  editingField.value = null;
+};
+
+const formatDateRange = (start, end) => {
+  const startDate = new Date(start);
+  const endDate = new Date(end);
+  const options = { day: "2-digit", month: "long" };
+  return `${startDate.toLocaleDateString(
+    "en-GB",
+    options
+  )} - ${endDate.toLocaleDateString("en-GB", options)}`;
+};
+
+function replaceIdWithUuid(itinerary) {
+  const newItinerary = {
+    ...itinerary,
+    uuid: itinerary.id,
+  };
+  delete newItinerary.id;
+
+  if (Array.isArray(itinerary.days)) {
+    newItinerary.days = itinerary.days.map((day) => {
+      const newDay = {
+        ...day,
+        uuid: day.id,
+      };
+      delete newDay.id;
+
+      if (Array.isArray(day.items)) {
+        newDay.items = day.items.map((item) => {
+          const newItem = {
+            ...item,
+            uuid: item.id,
+          };
+          delete newItem.id;
+          return newItem;
+        });
+      }
+
+      return newDay;
+    });
+  }
+
+  return newItinerary;
+}
+
+onMounted(async () => {
+  const id = route.params.id;
+
+  try {
+    await getItineraryById(id);
+
+    if (itinerary.value) {
+      const formatted = replaceIdWithUuid(itinerary.value);
+
+      formatted.start_date = formatted.start_date?.split("T")[0];
+      formatted.end_date = formatted.end_date?.split("T")[0];
+
+      trip.value = formatted;
+      localStorage.setItem("tripResponse", JSON.stringify(formatted));
+    }
+  } catch (err) {
+    console.error("Gagal mengambil itinerary dari API:", err);
+
+    const storedTrip = localStorage.getItem("tripResponse");
+    if (storedTrip) {
+      trip.value = JSON.parse(storedTrip);
+    }
+  }
+
+  if (trip.value?.days?.length) {
+    tabs.value = trip.value.days.map((d) => ({ label: d.day }));
+  }
+});
+
+const handleUpdate = async () => {
+  const id = route.params.id;
+  if (!trip.value) return;
+  loading.value = true;
+  try {
+    await updateItinerary(id, trip.value);
+    toastStore.handleShowToast({
+      isShow: true,
+      message: "Itinerary berhasil diperbarui!",
+      timer: 3000,
+      type: "success",
+    });
+
+    localStorage.removeItem("tripResponse");
+    router.push("/trip-management");
+  } catch (e) {
+    toastStore.handleShowToast({
+      isShow: true,
+      message: "Gagal memperbarui itinerary.",
+      timer: 3000,
+      type: "error",
+    });
+  } finally {
+    loading.value = false;
+  }
+};
+
+const getCategories = () => {
+  if (!trip.value?.days?.length) return [];
+  const items = trip.value.days[active.value]?.items || [];
+  const unique = [...new Set(items.map((item) => item.category))];
+  return ["All categories", ...unique];
+};
+
+const filteredItems = computed(() => {
+  if (!trip.value?.days?.length) return [];
+  const items = trip.value.days[active.value]?.items || [];
+  if (activeCategory.value === "All categories") return items;
+  return items.filter((item) => item.category === activeCategory.value);
+});
+
+const mapLocations = computed(() => {
+  if (!trip.value?.days?.length) return [];
+  return trip.value.days.flatMap((day) =>
+    (day.items || []).map((item) => ({
+      title: item.title,
+      lat: item.lat,
+      lon: item.lon,
+      address: item.address,
+    }))
+  );
+});
 </script>
-
-<style lang="scss" scoped></style>
