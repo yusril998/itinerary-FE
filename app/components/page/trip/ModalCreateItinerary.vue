@@ -14,46 +14,67 @@
       rounded-2xl
     `"
   >
-    <div class="px-5 md:px-8 pb-6 sm:pb-8">
-      <UiInput
-        v-model="tripName"
-        label="Trip name"
-        placeholder="Give your trip a name..."
-        :error="errors.tripName"
-      />
-
+    <div class="px-5 md:px-8 pb-6 sm:pb-8 h-1 w-full flex gap-1">
       <div
-        class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 my-5 sm:my-[25px]"
-      >
-        <UiDropdown
-          v-model="single"
-          :options="list"
-          :searchable="false"
-          label="Who"
-          placeholder="Pilih"
-          :error="errors.who"
-        />
+        class="h-[4px] w-1/3 rounded-full"
+        :class="stepTab >= 1 ? 'bg-on-surface' : ''"
+      ></div>
+      <div
+        class="h-[4px] w-1/3 rounded-full"
+        :class="stepTab >= 2 ? 'bg-on-surface' : 'bg-outline'"
+      ></div>
+      <div
+        class="h-[4px] w-1/3 rounded-full"
+        :class="stepTab >= 3 ? 'bg-on-surface' : 'bg-outline'"
+      ></div>
+    </div>
+    <div class="px-5 md:px-8 pb-6 sm:pb-8">
+      <div v-if="stepTab === 1">
         <UiInput
-          v-model="budget"
-          label="Budget"
-          :prefix="'Rp'"
-          type="number"
-          inputmode="numeric"
-          placeholder="0"
-          :error="errors.budget"
+          v-model="tripName"
+          label="Trip name"
+          placeholder="Give your trip a name..."
+          :error="errors.tripName"
         />
+
+        <div class="grid grid-cols-1 mb-5 sm:mb-[25px] pt-5">
+          <UiDropdown
+            v-model="departure"
+            :options="filteredCities"
+            label="Departure"
+            placeholder="You depart from?"
+            :searchable="true"
+            :error="errors.departure"
+            @search="filterCities"
+            class="mb-5"
+          />
+
+          <!-- <UiDropdown
+            v-model="startingPoint"
+            label="Starting Point"
+            placeholder="Where do you want to start your trip?"
+            :searchable="true"
+            :error="errors.startingPoint"
+          /> -->
+          <UiInput
+            v-model="startingPoint"
+            label="Starting Point"
+            placeholder="Where do you want to start your trip?"
+            :error="errors.tripName"
+          />
+          <div class="text-xs text-on-surface-variant mt-1 flex gap-1">
+            <UiIcon
+              :icon="InformationCircleIcon"
+              size="16"
+              class="text-on-surface-variant"
+            />
+            Your house, the hotel where you’re staying, the station, the
+            airport, etc.
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 sm:gap-[25px] mb-5 sm:mb-[25px]">
-        <UiDropdown
-          v-model="departure"
-          :options="filteredCities"
-          label="Departure"
-          placeholder="Search city..."
-          :searchable="true"
-          :error="errors.departure"
-          @search="filterCities"
-        />
+      <div v-if="stepTab === 2" class="space-y-5">
         <UiDropdown
           v-model="destination"
           :options="filteredCitiesDest"
@@ -63,34 +84,102 @@
           :error="errors.destination"
           @search="filterCitiesDest"
         />
-      </div>
 
-      <div
-        class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-end gap-3 md:gap-4"
-      >
-        <UiInputDate
-          v-model="startDate"
-          label="Start date"
-          class="w-full"
-          :error="errors.startDate"
-        />
+        <div class="grid grid-cols-2 gap-5">
+          <UiDropdown
+            v-model="single"
+            :options="travelerlist"
+            :searchable="false"
+            label="How many traveler"
+            placeholder="Pilih"
+            :error="errors.who"
+          />
 
-        <div
-          class="hidden md:flex items-center justify-center self-center mt-4"
-        >
-          <UiIcon
-            :icon="ArrowRight02Icon"
-            size="24"
-            class="text-on-surface-variant"
+          <UiDropdown
+            v-model="destinationInADay"
+            :options="destinationDaylist"
+            :searchable="false"
+            label="Destinations in one day"
+            placeholder="Pilih"
+            :error="errors.who"
+          />
+
+          <UiDropdown
+            v-model="eatInADay"
+            :options="eatDaylist"
+            :searchable="false"
+            label="Eat in one day"
+            placeholder="Pilih"
+            :error="errors.who"
+          />
+
+          <UiInput
+            v-model="budget"
+            label="Budget"
+            :prefix="'Rp'"
+            type="number"
+            inputmode="numeric"
+            placeholder="0"
+            :error="errors.budget"
           />
         </div>
+        <div
+          class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-end gap-3 md:gap-4"
+        >
+          <UiInputDate
+            v-model="startDate"
+            label="Start date"
+            class="w-full"
+            :error="errors.startDate"
+          />
 
-        <UiInputDate
-          v-model="endDate"
-          label="End date"
-          class="w-full"
-          :error="errors.endDate"
-        />
+          <div
+            class="hidden md:flex items-center justify-center self-center mt-8"
+          >
+            <UiIcon
+              :icon="ArrowRight02Icon"
+              size="24"
+              class="text-on-surface-variant"
+            />
+          </div>
+
+          <UiInputDate
+            v-model="endDate"
+            label="End date"
+            class="w-full"
+            :error="errors.endDate"
+          />
+        </div>
+      </div>
+
+      <div v-if="stepTab === 3">
+        <div class="text-xl font-semibold mb-1">Whats your travel vibe?</div>
+        <div class="text-on-surface-variant mb-5">Select one or more</div>
+        <div class="flex gap-3 flex-wrap">
+          <span
+            v-for="(vibe, i) in vibeOptions"
+            :key="i"
+            @click="toggleVibe(vibe)"
+            class="p-[6px] rounded-full border flex gap-2 items-center pr-4 cursor-pointer transition-colors duration-200"
+            :class="[
+              selectedVibes.includes(vibe)
+                ? 'border-orange-500 bg-orange-50 text-orange-700'
+                : 'border-gray-300 text-on-surface',
+            ]"
+          >
+            <div
+              class="w-8 h-8 rounded-full flex items-center justify-center"
+              :class="[
+                selectedVibes.includes(vibe)
+                  ? 'bg-orange-500 text-white'
+                  : 'bg-outline text-on-surface-variant',
+              ]"
+            >
+              <UiIcon :icon="MusicNote03Icon" size="20" />
+            </div>
+            {{ vibe }}
+          </span>
+        </div>
       </div>
 
       <div class="mt-2 flex md:hidden items-center justify-center">
@@ -101,16 +190,38 @@
         />
       </div>
 
-      <div class="flex justify-end mt-8">
-        <UiButton
-          :loading="isSubmitting"
-          button-type="black"
-          :icon="SparklesIcon"
-          :icon-position="'left'"
-          text="Generate Itinerary"
-          customClass="w-52"
-          @click="handleSubmit"
-        />
+      <div class="flex justify-between mt-8">
+        <div v-if="stepTab >= 2">
+          <UiButton
+            button-type="white"
+            text="Previous Step"
+            customClass="w-40"
+            @click="handlePrevious"
+          />
+        </div>
+        <div v-else></div>
+
+        <div v-if="stepTab === 3">
+          <UiButton
+            :loading="isSubmitting"
+            button-type="black"
+            :icon="SparklesIcon"
+            :icon-position="'left'"
+            text="Generate Itinerary"
+            customClass="w-52"
+            @click="handleSubmit"
+          />
+        </div>
+        <div v-else="">
+          <UiButton
+            button-type="black"
+            :icon="ArrowRight02Icon"
+            :icon-position="'right'"
+            text="Next Step"
+            customClass="w-40"
+            @click="handleNext"
+          />
+        </div>
       </div>
     </div>
   </UiModal>
@@ -118,7 +229,12 @@
 
 <script setup>
 import { ref, watch } from "vue";
-import { ArrowRight02Icon, SparklesIcon } from "@hugeicons/core-free-icons";
+import {
+  ArrowRight02Icon,
+  SparklesIcon,
+  InformationCircleIcon,
+  MusicNote03Icon,
+} from "@hugeicons/core-free-icons";
 import { useGenerateItinerary } from "~/composables/useGenerateItinerary";
 import { useToastStore } from "~/stores/toast";
 import { computed } from "vue";
@@ -145,15 +261,54 @@ const departure = ref("");
 const destination = ref("");
 const startDate = ref("");
 const endDate = ref("");
+const startingPoint = ref("");
+const eatInADay = ref("");
+const destinationInADay = ref("");
 const isSubmitting = ref(false);
-const list = ref([
-  { label: "1 Traveler", value: "1" },
-  { label: "2 Traveler", value: "2" },
-  { label: "3 Traveler", value: "3" },
+const travelerlist = ref([
+  { label: "1 traveler", value: "1" },
+  { label: "2 travelers", value: "2" },
+  { label: "3 travelers", value: "3" },
+]);
+const destinationDaylist = ref([
+  { label: "1 destination", value: "1" },
+  { label: "2 destinations", value: "2" },
+  { label: "3 destinations", value: "3" },
+  { label: "4 destinations", value: "4" },
+  { label: "5 destinations", value: "5" },
+]);
+const eatDaylist = ref([
+  { label: "1 times", value: "1" },
+  { label: "2 times", value: "2" },
+  { label: "3 times", value: "3" },
 ]);
 const cities = ref([]);
 const filteredCities = ref([]);
 const filteredCitiesDest = ref([]);
+const stepTab = ref(1);
+const vibeOptions = ref([
+  "Artistic inspiration",
+  "Cultural exploration",
+  "Culinary delights",
+  "Historical journey",
+  "Local markets",
+  "Music & dance",
+  "Scenic views",
+  "Nature adventure",
+  "Spiritual retreat",
+  "Traditional crafts",
+]);
+
+const selectedVibes = ref([]);
+
+const toggleVibe = (vibe) => {
+  const index = selectedVibes.value.indexOf(vibe);
+  if (index === -1) {
+    selectedVibes.value.push(vibe);
+  } else {
+    selectedVibes.value.splice(index, 1);
+  }
+};
 
 const errors = ref({
   tripName: "",
@@ -236,6 +391,29 @@ const validateForm = () => {
   return isValid;
 };
 
+const handleNext = () => {
+  if (stepTab.value === 1) {
+    if (
+      !tripName.value.trim() ||
+      !departure.value.trim() ||
+      !startingPoint.value.trim()
+    ) {
+      toastStore.handleShowToast({
+        isShow: true,
+        message: "Please fill in Trip Name, Departure, and Starting Point",
+        type: "error",
+        timer: 3000,
+      });
+      return;
+    }
+  }
+  stepTab.value = stepTab.value + 1;
+};
+
+const handlePrevious = () => {
+  stepTab.value = stepTab.value - 1;
+};
+
 const handleSubmit = async () => {
   if (!validateForm()) {
     toastStore.handleShowToast({
@@ -263,7 +441,12 @@ const handleSubmit = async () => {
     destination: destination.value,
     start_date: formatDateOnly(startDate.value),
     end_date: formatDateOnly(endDate.value),
+    starting_point: startingPoint.value || "",
+    eat_in_a_day: eatInADay.value || "",
+    destination_in_a_day: destinationInADay.value || "",
+    travel_vibe: selectedVibes.value.join(", ") || "",
   };
+  localStorage.setItem("tripPayload", JSON.stringify(payload));
 
   isOpen.value = false;
   emit("openGenerate");

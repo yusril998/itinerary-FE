@@ -1,30 +1,61 @@
 <template>
   <section v-if="trip" class="grid grid-cols-2 gap-7">
     <div>
-      <div class="mb-5 text-right mt-1">
+      <div class="mb-5 flex mt-1 gap-3">
+        <UiButton
+          :loading="isSubmitting"
+          button-type="black"
+          :icon="SparklesIcon"
+          :icon-position="'left'"
+          text="Regenerate"
+          customClass="w-40"
+          @click="handleRegenerate"
+        />
         <span
           :class="[
-            'py-2 px-4 rounded-full border text-sm cursor-pointer transition bg-primary text-white border-primary',
+            'py-3 px-4 rounded-full border text-sm cursor-pointer transition bg-primary text-white border-primary flex gap-2 items-center',
           ]"
           @click="handleSave"
         >
+          <UiIcon :icon="Bookmark01Icon" size="20" class="text-white" />
           {{ loading ? "Saving..." : "Save Itinerary" }}
         </span>
       </div>
       <div class="flex items-center justify-between mb-5">
         <div class="space-y-2">
-          <h1 class="heading-s font-bold text-xl">{{ trip.trip_name }}</h1>
-          <span class="text-sm text-on-surface-variant">
-            {{ formatDateRange(trip.start_date, trip.end_date) }}
-          </span>
-        </div>
-        <div class="space-y-2 text-right">
-          <h1 class="heading-s font-bold text-xl">
-            Rp{{ formatNumber(trip.budget) }}
-          </h1>
-          <span class="text-sm text-on-surface-variant">
-            Cost in IDR (Rp)
-          </span>
+          <h1 class="font-bold text-[28px] mb-4">{{ trip.trip_name }}</h1>
+          <div class="flex gap-6">
+            <span
+              class="text-base text-on-surface-variant flex gap-2 items-center"
+            >
+              <UiIcon
+                :icon="Calendar01Icon"
+                size="24"
+                class="text-on-surface-variant"
+              />
+              {{ formatDateRange(trip.start_date, trip.end_date) }}
+            </span>
+            <span
+              class="text-base text-on-surface-variant flex gap-2 items-center"
+            >
+              <UiIcon
+                :icon="LocationUser02Icon"
+                size="24"
+                class="text-on-surface-variant"
+              />
+              {{ trip.who }} Traveler
+            </span>
+            <span
+              class="text-base text-on-surface-variant flex gap-2 items-center"
+            >
+              <UiIcon
+                :icon="Money02Icon"
+                size="24"
+                class="text-on-surface-variant"
+              />
+              Rp{{ formatNumber(trip.budget) }}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -48,6 +79,13 @@
     <div class="sticky top-0 h-fit">
       <Map :locations="locations" />
     </div>
+
+    <!-- ✅ Tambahkan modal generate itinerary -->
+    <PageTripModalGenerateItinerary
+      v-show="openModalGenerate"
+      v-model="openModalGenerate"
+      :isLoadingDone="isGenerateDone"
+    />
   </section>
 
   <div v-else class="text-center py-20">
@@ -56,7 +94,7 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from "vue";
+import { onMounted, ref, computed } from "vue";
 import Category from "../category.vue";
 import TimelineDestinatonSection from "../../../components/page/trip/TimelineDestinatonSection.vue";
 import Map from "~/components/page/trip/Map.vue";
@@ -64,6 +102,15 @@ import { formatNumber } from "@/utils/format";
 import { useItinerary } from "@/composables/useItinerary";
 import { useRouter } from "vue-router";
 import { useToastStore } from "~/stores/toast";
+import { useGenerateItinerary } from "~/composables/useGenerateItinerary";
+
+import {
+  Bookmark01Icon,
+  SparklesIcon,
+  Calendar01Icon,
+  Money02Icon,
+  LocationUser02Icon,
+} from "@hugeicons/core-free-icons";
 
 definePageMeta({
   layout: "dashboard",
@@ -73,12 +120,18 @@ definePageMeta({
 const active = ref(0);
 const trip = ref(null);
 const tabs = ref([]);
-const activeCategory = ref("All categories");
-const { saveItinerary, loading, isSuccess, isError, errorMessage } =
-  useItinerary();
+const activeCategory = ref("Itinerary");
+const { saveItinerary, loading, isSuccess, isError } = useItinerary();
 const router = useRouter();
 const toastStore = useToastStore();
 const locations = ref([]);
+const isSubmitting = ref(false);
+
+// modal generate itinerary
+const openModalGenerate = ref(false);
+const isGenerateDone = ref(false);
+
+const { generateTrip } = useGenerateItinerary();
 
 const handleSave = async () => {
   await saveItinerary();
@@ -91,6 +144,51 @@ const handleSave = async () => {
       type: "error",
       timer: 3000,
     });
+  }
+};
+
+const handleRegenerate = async () => {
+  const storedPayload = localStorage.getItem("tripPayload");
+  if (!storedPayload) {
+    toastStore.handleShowToast({
+      isShow: true,
+      message: "No trip payload found to regenerate",
+      type: "error",
+      timer: 3000,
+    });
+    return;
+  }
+
+  const payload = JSON.parse(storedPayload);
+
+  try {
+    isSubmitting.value = true;
+    openModalGenerate.value = true;
+    isGenerateDone.value = false;
+
+    const res = await generateTrip(payload);
+    const tripData = res?.data ?? res;
+
+    // Simpan hasil baru
+    localStorage.setItem("tripResponse", JSON.stringify(tripData));
+
+    isGenerateDone.value = true;
+
+    // reload page setelah generate selesai
+    setTimeout(() => {
+      openModalGenerate.value = false;
+      router.go(0); // refresh halaman untuk memuat trip baru
+    }, 1500);
+  } catch (error) {
+    console.error(error);
+    toastStore.handleShowToast({
+      isShow: true,
+      message: "Failed to regenerate itinerary",
+      type: "error",
+      timer: 3000,
+    });
+  } finally {
+    isSubmitting.value = false;
   }
 };
 
@@ -127,14 +225,14 @@ const getCategories = () => {
   if (!trip.value?.days?.length) return [];
   const items = trip.value.days[active.value].items || [];
   const unique = [...new Set(items.map((item) => item.category))];
-  return ["All categories", ...unique];
+  return ["Itinerary", ...unique];
 };
 
 const filteredItems = computed(() => {
   if (!trip.value?.days?.length) return [];
   const items = trip.value.days[active.value].items || [];
 
-  if (activeCategory.value === "All categories") return items;
+  if (activeCategory.value === "Itinerary") return items;
 
   return items.filter((item) => item.category === activeCategory.value);
 });

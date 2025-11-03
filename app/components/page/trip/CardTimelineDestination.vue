@@ -2,7 +2,7 @@
   <!-- Hotel -->
   <div class="flex items-center" v-if="order !== 0">
     <div
-      class="py-4 border-l ml-8 pl-8 border-dashed border-gray-300 text-inverse-surface text-sm"
+      class="py-4 border-l ml-8 pl-4 border-dashed border-gray-300 text-inverse-surface text-sm"
     >
       {{ distanceKm }} KM
     </div>
@@ -49,7 +49,7 @@
           <UiIcon :icon="ServingFoodIcon" size="20" v-if="type === 'makanan'" />
           <UiIcon :icon="BeachIcon" size="20" v-if="type === 'tempat wisata'" />
 
-          <h1 class="headline-s font-bold">{{ name }}</h1>
+          <h1 class="headline-s font-bold text-xl">{{ name }}</h1>
         </div>
 
         <div class="flex items-center gap-3 mb-5">

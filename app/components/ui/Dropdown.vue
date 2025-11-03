@@ -1,16 +1,15 @@
 <template>
   <div
     ref="root"
-    class="w-full"
+    class="w-full relative"
     :class="{ 'opacity-60 pointer-events-none': disabled }"
   >
-    <!-- Label (opsional via slot) -->
-    <label for="" class="text-s-bold text-on-surface font-semibold">{{
-      label
-    }}</label>
+    <label v-if="label" class="text-s-bold text-on-surface font-semibold">
+      {{ label }}
+    </label>
 
-    <!-- Trigger -->
     <button
+      ref="triggerRef"
       type="button"
       class="flex h-12 w-full mt-[3px] items-center gap-2 rounded-lg border border-outline bg-white px-5 py-2 text-left transition hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
       :aria-expanded="open ? 'true' : 'false'"
@@ -19,7 +18,6 @@
       @keydown="onTriggerKeydown"
     >
       <div class="flex flex-1 flex-wrap items-center gap-1">
-        <!-- Multiple: tags -->
         <template v-if="multiple">
           <template v-if="selectedItems.length">
             <span
@@ -46,14 +44,12 @@
           <span v-else class="text-neutral-400">{{ placeholder }}</span>
         </template>
 
-        <!-- Single -->
         <template v-else>
           <span v-if="selectedItems.length">{{ selectedItems[0].label }}</span>
           <span v-else class="text-neutral-400">{{ placeholder }}</span>
         </template>
       </div>
 
-      <!-- Right controls -->
       <div class="flex items-center gap-1">
         <button
           v-if="clearable && selectedValuesLength > 0"
@@ -78,79 +74,88 @@
       </div>
     </button>
 
-    <!-- Panel -->
-    <div v-if="open" :id="dropdownId" class="relative z-50">
+    <Teleport to="body">
       <div
-        class="mt-2 w-full rounded-lg border border-surface-tint bg-white"
-        style="box-shadow: 0px 4px 8px 0px #0000001a"
-        role="listbox"
-        :aria-multiselectable="multiple ? 'true' : 'false'"
-        @keydown="onListKeydown"
-        tabindex="-1"
-        ref="listEl"
+        v-if="open"
+        :id="dropdownId"
+        class="absolute z-[9999]"
+        :style="{
+          top: `${triggerRect.bottom + windowScrollY + 4}px`,
+          left: `${triggerRect.left + windowScrollX}px`,
+          width: `${triggerRect.width}px`,
+        }"
       >
-        <!-- Search (opsional) -->
-        <div v-if="searchable" class="flex items-center gap-2 px-3 pt-3">
-          <svg
-            class="h-4 w-4 opacity-60"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-          >
-            <circle cx="11" cy="11" r="7" stroke-width="2" />
-            <path d="M20 20L17 17" stroke-width="2" />
-          </svg>
-          <input
-            ref="searchEl"
-            v-model="query"
-            type="text"
-            :placeholder="searchPlaceholder"
-            class="w-full rounded-md border border-transparent px-1.5 py-1 outline-none focus:border-transparent"
-            @keydown.stop="onSearchKeydown"
-          />
-        </div>
-
-        <!-- Options -->
-        <ul
-          class="max-h-64 overflow-auto py-1"
-          :class="!searchable ? 'pt-2' : ''"
+        <div
+          class="rounded-lg border border-surface-tint bg-white"
+          style="box-shadow: 0px 4px 8px 0px #0000001a"
+          role="listbox"
+          :aria-multiselectable="multiple ? 'true' : 'false'"
+          @keydown="onListKeydown"
+          tabindex="-1"
+          ref="listEl"
         >
-          <li
-            v-for="(opt, idx) in filteredOptions"
-            :key="opt.value"
-            class="cursor-pointer px-3 py-2"
-            :class="[
-              idx === activeIndex ? 'bg-primary/5' : '',
-              opt.disabled ? 'opacity-40 pointer-events-none' : '',
-            ]"
-            role="option"
-            :aria-selected="isSelected(opt.value) ? 'true' : 'false'"
-            @mouseenter="activeIndex = idx"
-            @click="selectOption(opt)"
-          >
-            <div class="flex items-center justify-between">
-              <div>
-                <div class="text-[15px] leading-5">{{ opt.label }}</div>
-                <div
-                  v-if="opt.caption"
-                  class="text-xs text-neutral-500 leading-4"
-                >
-                  {{ opt.caption }}
-                </div>
-              </div>
-              <span v-if="isSelected(opt.value)">✔</span>
-            </div>
-          </li>
+          <div v-if="searchable" class="flex items-center gap-2 px-3 pt-3">
+            <svg
+              class="h-4 w-4 opacity-60"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+            >
+              <circle cx="11" cy="11" r="7" stroke-width="2" />
+              <path d="M20 20L17 17" stroke-width="2" />
+            </svg>
+            <input
+              ref="searchEl"
+              v-model="query"
+              type="text"
+              :placeholder="searchPlaceholder"
+              class="w-full rounded-md border border-transparent px-1.5 py-1 outline-none focus:border-transparent"
+              @keydown.stop="onSearchKeydown"
+            />
+          </div>
 
-          <li
-            v-if="filteredOptions.length === 0"
-            class="px-3 py-3 text-sm text-neutral-500"
+          <ul
+            class="max-h-64 overflow-auto py-1"
+            :class="!searchable ? 'pt-2' : ''"
           >
-            {{ emptyText }}
-          </li>
-        </ul>
+            <li
+              v-for="(opt, idx) in filteredOptions"
+              :key="opt.value"
+              class="cursor-pointer px-3 py-2"
+              :class="[
+                idx === activeIndex ? 'bg-primary/5' : '',
+                opt.disabled ? 'opacity-40 pointer-events-none' : '',
+              ]"
+              role="option"
+              :aria-selected="isSelected(opt.value) ? 'true' : 'false'"
+              @mouseenter="activeIndex = idx"
+              @click="selectOption(opt)"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-[15px] leading-5">{{ opt.label }}</div>
+                  <div
+                    v-if="opt.caption"
+                    class="text-xs text-neutral-500 leading-4"
+                  >
+                    {{ opt.caption }}
+                  </div>
+                </div>
+                <span v-if="isSelected(opt.value)">✔</span>
+              </div>
+            </li>
+
+            <li
+              v-if="filteredOptions.length === 0"
+              class="px-3 py-3 text-sm text-neutral-500"
+            >
+              {{ emptyText }}
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </Teleport>
+
     <p
       v-if="typeof error === 'string' && error"
       class="mt-1 text-sm text-danger"
@@ -179,7 +184,7 @@ const props = defineProps({
   searchable: { type: Boolean, default: true },
   searchPlaceholder: { type: String, default: "Cari" },
   error: {
-    default: false, // boolean | string
+    default: false,
     validator: (v) => typeof v === "boolean" || typeof v === "string",
   },
   clearable: { type: Boolean, default: true },
@@ -194,11 +199,33 @@ const emit = defineEmits(["update:modelValue", "change", "open", "close"]);
 
 const open = ref(false);
 const root = ref(null);
+const triggerRef = ref(null);
 const searchEl = ref(null);
 const listEl = ref(null);
 const query = ref("");
 const activeIndex = ref(0);
 const dropdownId = `dd-${Math.random().toString(36).slice(2)}`;
+
+const triggerRect = ref({ top: 0, left: 0, width: 0, bottom: 0 });
+const windowScrollY = ref(0);
+const windowScrollX = ref(0);
+
+function updateTriggerRect() {
+  if (triggerRef.value) {
+    const rect = triggerRef.value.getBoundingClientRect();
+    triggerRect.value = rect;
+    windowScrollY.value = window.scrollY;
+    windowScrollX.value = window.scrollX;
+  }
+}
+
+function isSelected(v) {
+  if (props.multiple) {
+    const arr = Array.isArray(props.modelValue) ? props.modelValue : [];
+    return arr.some((x) => equalBy(x, v));
+  }
+  return equalBy(props.modelValue, v);
+}
 
 const equalBy = (a, b) => {
   if (props.by && typeof a === "object" && typeof b === "object") {
@@ -247,23 +274,12 @@ const filteredOptions = computed(() => {
   );
 });
 
-function isSelected(v) {
-  if (props.multiple) {
-    const arr = Array.isArray(props.modelValue) ? props.modelValue : [];
-    return arr.some((x) => equalBy(x, v));
-  }
-  return equalBy(props.modelValue, v);
-}
-
 function selectOption(opt) {
   if (props.multiple) {
     const arr = Array.isArray(props.modelValue) ? [...props.modelValue] : [];
     const idx = arr.findIndex((x) => equalBy(x, opt.value));
-    if (idx >= 0) {
-      arr.splice(idx, 1);
-    } else {
-      arr.push(opt.value);
-    }
+    if (idx >= 0) arr.splice(idx, 1);
+    else arr.push(opt.value);
     emit("update:modelValue", arr);
     emit("change", arr);
   } else {
@@ -293,6 +309,7 @@ function clearSelection() {
 function openPanel() {
   if (props.disabled) return;
   if (!open.value) {
+    updateTriggerRect();
     open.value = true;
     emit("open");
     nextTick(() => {
@@ -300,14 +317,11 @@ function openPanel() {
         searchEl.value?.focus();
       } else {
         listEl.value?.focus();
-        activeIndex.value = Math.min(
-          activeIndex.value,
-          filteredOptions.value.length - 1
-        );
       }
     });
   }
 }
+
 function closePanel() {
   if (open.value) {
     open.value = false;
@@ -316,22 +330,22 @@ function closePanel() {
     emit("close");
   }
 }
+
 function toggle() {
   open.value ? closePanel() : openPanel();
+}
+
+function handleClickOutside(e) {
+  if (!root.value) return;
+  if (!root.value.contains(e.target) && !listEl.value?.contains(e.target)) {
+    closePanel();
+  }
 }
 
 function onTriggerKeydown(e) {
   if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
     e.preventDefault();
     openPanel();
-  }
-  if (
-    props.multiple &&
-    e.key === "Backspace" &&
-    selectedItems.value.length &&
-    !open.value
-  ) {
-    removeValue(selectedItems.value[selectedItems.value.length - 1].value);
   }
 }
 
@@ -355,52 +369,21 @@ function onSearchKeydown(e) {
   }
 }
 
-function onListKeydown(e) {
-  if (!props.searchable && /^[a-z0-9 ]$/i.test(e.key)) {
-    query.value += e.key.toLowerCase();
-  }
-  if (e.key === "Backspace" && !props.searchable) {
-    query.value = query.value.slice(0, -1);
-  }
-  if (e.key === "ArrowDown") {
-    e.preventDefault();
-    activeIndex.value = Math.min(
-      activeIndex.value + 1,
-      filteredOptions.value.length - 1
-    );
-  } else if (e.key === "ArrowUp") {
-    e.preventDefault();
-    activeIndex.value = Math.max(activeIndex.value - 1, 0);
-  } else if (e.key === "Enter") {
-    e.preventDefault();
-    const opt = filteredOptions.value[activeIndex.value];
-    if (opt && !opt.disabled) selectOption(opt);
-  } else if (e.key === "Escape") {
-    e.preventDefault();
-    closePanel();
-  }
-}
-
-function handleClickOutside(e) {
-  if (!root.value) return;
-  if (!root.value.contains(e.target)) closePanel();
-}
-
-onMounted(() => document.addEventListener("click", handleClickOutside));
-onBeforeUnmount(() =>
-  document.removeEventListener("click", handleClickOutside)
-);
-
-watch(
-  () => props.disabled,
-  (d) => {
-    if (d) closePanel();
-  }
-);
 watch(query, (val) => {
   if (props.searchable) {
     emit("search", val);
   }
+});
+
+onMounted(() => {
+  document.addEventListener("click", handleClickOutside);
+  window.addEventListener("scroll", updateTriggerRect, true);
+  window.addEventListener("resize", updateTriggerRect);
+});
+onBeforeUnmount(() => {
+  document.removeEventListener("click", handleClickOutside);
+  window.removeEventListener("scroll", updateTriggerRect, true);
+  window.removeEventListener("resize", updateTriggerRect);
 });
 </script>
 
