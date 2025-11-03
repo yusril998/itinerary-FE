@@ -16,12 +16,7 @@
   </div>
 
   <!-- Input Email -->
-  <UiInput
-    v-model="email"
-    label="Email"
-    placeholder="Enter your email"
-    :error="errors.email"
-  />
+  <UiInput v-model="email" label="Email" placeholder="Enter your email" />
 
   <div class="my-7 grid grid-cols-1 w-full px-5 mb-7">
     <UiButton
