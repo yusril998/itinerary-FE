@@ -3,14 +3,14 @@
     <div>
       <div class="mb-5 flex items-center justify-between mt-1">
         <span
-          class="py-2 px-4 rounded-full border text-sm cursor-pointer transition bg-primary text-white border-primary"
+          class="py-3 px-4 rounded-full border text-sm cursor-pointer transition bg-black text-white"
           @click="handleBack"
         >
           Back to Itinerary
         </span>
 
         <span
-          class="py-2 px-4 rounded-full border text-sm cursor-pointer transition bg-green-600 text-white border-green-600"
+          class="py-3 px-4 rounded-full border text-sm cursor-pointer transition bg-primary text-white"
           @click="handleUpdate"
         >
           {{ loading ? "Updating..." : "Update Itinerary" }}
@@ -19,50 +19,39 @@
 
       <div class="flex items-center justify-between mb-5">
         <div class="space-y-2">
-          <div @dblclick="startEdit('trip_name')">
-            <template v-if="editingField === 'trip_name'">
-              <input
-                v-model="trip.trip_name"
-                @blur="saveField('trip_name')"
-                @keyup.enter="saveField('trip_name')"
-                class="border border-gray-300 rounded px-2 py-1 text-black w-full"
-                autofocus
+          <h1 class="font-bold text-[28px] mb-4">{{ trip.trip_name }}</h1>
+          <div class="flex gap-6">
+            <span
+              class="text-base text-on-surface-variant flex gap-2 items-center"
+            >
+              <UiIcon
+                :icon="Calendar01Icon"
+                size="24"
+                class="text-on-surface-variant"
               />
-            </template>
-            <template v-else>
-              <h1 class="heading-s font-bold text-xl cursor-pointer">
-                {{ trip.trip_name }}
-              </h1>
-            </template>
-          </div>
-
-          <span class="text-sm text-on-surface-variant">
-            {{ formatDateRange(trip.start_date, trip.end_date) }}
-          </span>
-        </div>
-
-        <div class="space-y-2 text-right">
-          <div @dblclick="startEdit('budget')">
-            <template v-if="editingField === 'budget'">
-              <input
-                v-model.number="trip.budget"
-                @blur="saveField('budget')"
-                @keyup.enter="saveField('budget')"
-                type="number"
-                class="border border-gray-300 rounded px-2 py-1 text-right text-black w-full"
-                autofocus
+              {{ formatDateRange(trip.start_date, trip.end_date) }}
+            </span>
+            <span
+              class="text-base text-on-surface-variant flex gap-2 items-center"
+            >
+              <UiIcon
+                :icon="LocationUser02Icon"
+                size="24"
+                class="text-on-surface-variant"
               />
-            </template>
-            <template v-else>
-              <h1 class="heading-s font-bold text-xl cursor-pointer">
-                Rp{{ formatNumber(trip.budget) }}
-              </h1>
-            </template>
+              {{ trip.who }} Traveler
+            </span>
+            <span
+              class="text-base text-on-surface-variant flex gap-2 items-center"
+            >
+              <UiIcon
+                :icon="Money02Icon"
+                size="24"
+                class="text-on-surface-variant"
+              />
+              Rp{{ formatNumber(trip.budget) }}
+            </span>
           </div>
-
-          <span class="text-sm text-on-surface-variant">
-            Cost in IDR (Rp)
-          </span>
         </div>
       </div>
 
@@ -103,6 +92,14 @@ import { useItinerary } from "@/composables/useItinerary";
 import { useRouter, useRoute } from "vue-router";
 import { useToastStore } from "~/stores/toast";
 
+import {
+  Bookmark01Icon,
+  SparklesIcon,
+  Calendar01Icon,
+  Money02Icon,
+  LocationUser02Icon,
+} from "@hugeicons/core-free-icons";
+
 definePageMeta({
   layout: "dashboard",
   headerTitle: "Itinerary",
@@ -111,7 +108,7 @@ definePageMeta({
 const active = ref(0);
 const trip = ref(null);
 const tabs = ref([]);
-const activeCategory = ref("All categories");
+const activeCategory = ref("Itinerary");
 const editingField = ref(null);
 const loading = ref(false);
 
@@ -245,13 +242,13 @@ const getCategories = () => {
   if (!trip.value?.days?.length) return [];
   const items = trip.value.days[active.value]?.items || [];
   const unique = [...new Set(items.map((item) => item.category))];
-  return ["All categories", ...unique];
+  return ["Itinerary", ...unique];
 };
 
 const filteredItems = computed(() => {
   if (!trip.value?.days?.length) return [];
   const items = trip.value.days[active.value]?.items || [];
-  if (activeCategory.value === "All categories") return items;
+  if (activeCategory.value === "Itinerary") return items;
   return items.filter((item) => item.category === activeCategory.value);
 });
 

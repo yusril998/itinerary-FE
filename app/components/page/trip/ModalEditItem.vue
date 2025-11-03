@@ -3,10 +3,58 @@
     v-if="show"
     class="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
   >
-    <div class="bg-white w-[420px] rounded-2xl shadow-xl p-6">
-      <h2 class="text-lg font-bold mb-4">Edit Item</h2>
+    <div class="bg-white w-[600px] rounded-[24px] shadow-xl p-8 relative">
+      <button
+        class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary cursor-pointer absolute right-8 top-8"
+        @click="$emit('close')"
+        aria-label="Close dialog"
+      >
+        ✕
+      </button>
+      <h2 class="text-lg font-bold mb-4">Edit Itinerary</h2>
 
       <form @submit.prevent="handleSubmit">
+        <div
+          class="p-5 border border-outline rounded-3xl flex justify-between items-start hover:bg-gray-50 transition cursor-pointer mb-4"
+          @click="$emit('click')"
+        >
+          <div class="flex items-center gap-5">
+            <img
+              :src="resolvedThumbnail"
+              alt="thumbnail"
+              class="size-[62px] rounded-[12px] object-cover"
+            />
+
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <UiIcon :icon="Beach02Icon" size="20" v-if="type === 'hotel'" />
+                <UiIcon
+                  :icon="BedDoubleIcon"
+                  size="20"
+                  v-if="type === 'akomodasi'"
+                />
+                <UiIcon
+                  :icon="Airplane01Icon"
+                  size="20"
+                  v-if="type === 'transportasi'"
+                />
+                <UiIcon
+                  :icon="ServingFoodIcon"
+                  size="20"
+                  v-if="type === 'makanan'"
+                />
+                <UiIcon
+                  :icon="BeachIcon"
+                  size="20"
+                  v-if="type === 'tempat wisata'"
+                />
+
+                <h1 class="headline-s font-bold text-xl">{{ form.name }}</h1>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="space-y-4">
           <div>
             <label class="text-sm font-semibold mb-1 block">Name</label>
@@ -34,7 +82,7 @@
           </div>
 
           <div>
-            <label class="text-sm font-semibold mb-1 block">Price (Rp)</label>
+            <label class="text-sm font-semibold mb-1 block">Budget</label>
             <input
               v-model.number="form.priceText"
               type="number"
@@ -46,19 +94,12 @@
           </div>
         </div>
 
-        <div class="flex justify-end gap-3 mt-6">
-          <button
-            type="button"
-            @click="$emit('close')"
-            class="px-4 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-100 cursor-pointer"
-          >
-            Cancel
-          </button>
+        <div class="flex justify-center gap-3 mt-6">
           <button
             type="submit"
-            class="px-4 py-2 bg-primary text-white rounded-lg text-sm cursor-pointer"
+            class="px-8 py-4 text-white rounded-full text-sm cursor-pointer bg-on-surface"
           >
-            Save
+            Save changes
           </button>
         </div>
       </form>
@@ -75,17 +116,20 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["close", "save"]);
+const resolvedThumbnail = ref("");
 
 const form = reactive({
   name: "",
   timeText: "",
   priceText: 0,
+  type: "",
 });
 
 const errors = reactive({
   name: "",
   timeText: "",
   priceText: "",
+  type: "",
 });
 
 watch(
@@ -95,10 +139,24 @@ watch(
       form.name = val.name || "";
       form.timeText = val.time || "";
       form.priceText = val.cost_estimate || 0;
+      form.type = val.type || "";
     }
   },
   { immediate: true }
 );
+
+watchEffect(async () => {
+  try {
+    const res = await $fetch(
+      `/api/unsplash?query=${encodeURIComponent(props.item.name)}`
+    );
+    if (res?.image) {
+      resolvedThumbnail.value = res.image;
+    }
+  } catch (e) {
+    console.error("Gagal memuat gambar Unsplash:", e);
+  }
+});
 
 const validate = () => {
   let isValid = true;
