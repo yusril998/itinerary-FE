@@ -120,22 +120,22 @@ const switchForm = () => {
           <span class="relative bg-white px-3 text-xs text-gray-500">Or</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4">
           <button
             @click="log"
-            class="w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center cursor-pointer"
+            class="h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center cursor-pointer"
           >
             <img src="/images/icons/google.webp" alt="" class="size-5" />
             Google
           </button>
-          <button
+          <!-- <button
             @click="onFacebook"
             :disabled="auth.loading"
             class="w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center cursor-pointer"
           >
             <img src="/images/icons/facebook.webp" alt="" class="size-5" />
             Facebook
-          </button>
+          </button> -->
         </div>
 
         <div class="flex items-center gap-2 justify-center">

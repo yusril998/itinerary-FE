@@ -56,20 +56,20 @@
           ></span>
           <span class="relative bg-white px-3 text-xs text-gray-500">Or</span>
         </div>
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4">
           <div
             @click="firebaseAuth.loginWithGoogle()"
-            class="max-w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center cursor-pointer"
+            class="w-full h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center cursor-pointer"
           >
             <img src="/images/icons/google.webp" alt="" class="size-5" />
             Google
           </div>
-          <div
+          <!-- <div
             class="max-w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center cursor-pointer"
           >
             <img src="/images/icons/facebook.webp" alt="" class="size-5" />
             Facebook
-          </div>
+          </div> -->
         </div>
         <div class="flex items-center gap-2 justify-center">
           <span class="text-s-regular text-on-surface-variant"

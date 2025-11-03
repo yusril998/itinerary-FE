@@ -17,16 +17,34 @@
     text="Open Email App"
     custom-class="mt-[36px] mb-7 w-full"
   />
+
   <p class="text-s font-montserrat text-on-surface-variant mb-7">
     Don’t receive the email?
-    <span class="font-semibold text-primary">Click to resend</span>
+    <span
+      class="font-semibold text-primary cursor-pointer"
+      @click="handleResend"
+    >
+      Click to resend
+    </span>
   </p>
+
+  <div v-if="loading" class="mt-2 text-primary text-center text-sm">
+    Sending again...
+  </div>
 </template>
 
 <script setup>
 import { Mail01Icon } from "@hugeicons/core-free-icons";
-const { openInbox, openComposer } = useOpenMailbox();
-const { email } = useForgotPassword();
+import { useForgotPassword } from "#imports";
+import { useOpenMailbox } from "#imports";
+
+const { openInbox } = useOpenMailbox();
+
+const { email, handleSubmit, loading } = useForgotPassword();
+
+const handleResend = async () => {
+  await handleSubmit();
+};
 </script>
 
 <style lang="scss" scoped></style>
