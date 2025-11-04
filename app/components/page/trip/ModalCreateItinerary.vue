@@ -435,7 +435,7 @@ const handleSubmit = async () => {
 
   const payload = {
     trip_name: tripName.value,
-    who: Number(single.value),
+    who: single.value,
     budget: budget.value,
     departure: departure.value,
     destination: destination.value,

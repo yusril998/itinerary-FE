@@ -37,7 +37,95 @@ export function useGenerateItinerary() {
     }
   };
 
+  const searchRecommendation = async (title) => {
+    try {
+      const res = await $api.post(
+        "https://ai.goitinerary.xyz/v2/recommendation",
+        { title },
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken.value}`,
+            "Content-Type": "application/json",
+          },
+          timeout: 60000,
+        }
+      );
+
+      return res?.data ?? res;
+    } catch (err) {
+      console.error("Error fetching recommendation:", err);
+
+      toastStore.handleShowToast({
+        isShow: true,
+        message:
+          err?.response?._data?.message ||
+          "Gagal mencari rekomendasi itinerary.",
+        type: "error",
+        timer: 3000,
+      });
+
+      throw err;
+    }
+  };
+
+  const addRecommendationToTrip = (selectedPlace) => {
+    try {
+      const storedTrip = localStorage.getItem("tripResponse");
+      if (!storedTrip) {
+        toastStore.handleShowToast({
+          isShow: true,
+          message: "No trip data found.",
+          type: "error",
+          timer: 3000,
+        });
+        return false;
+      }
+
+      const tripData = JSON.parse(storedTrip);
+
+      if (!tripData.days?.length) {
+        toastStore.handleShowToast({
+          isShow: true,
+          message: "Trip data format invalid.",
+          type: "error",
+          timer: 3000,
+        });
+        return false;
+      }
+
+      tripData.days[0].items.push({
+        title: selectedPlace.title,
+        address: selectedPlace.address || "",
+        lat: selectedPlace.lat || null,
+        lon: selectedPlace.lon || null,
+        category: selectedPlace.category || "Added",
+      });
+
+      localStorage.setItem("tripResponse", JSON.stringify(tripData));
+
+      toastStore.handleShowToast({
+        isShow: true,
+        message: "Itinerary berhasil ditambahkan!",
+        type: "success",
+        timer: 2500,
+      });
+
+      return true;
+    } catch (err) {
+      console.error("Error adding itinerary:", err);
+      toastStore.handleShowToast({
+        isShow: true,
+        message: "Gagal menambahkan itinerary.",
+        type: "error",
+        timer: 3000,
+      });
+      return false;
+    }
+  };
+
   return {
     generateTrip,
+    searchRecommendation,
+    addRecommendationToTrip,
   };
 }
