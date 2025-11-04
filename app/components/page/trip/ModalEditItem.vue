@@ -173,6 +173,6 @@ const validate = () => {
 
 const handleSubmit = () => {
   if (!validate()) return;
-  emit("save", { ...form });
+  emit("save", { ...form, uuid: props.item?.uuid });
 };
 </script>
