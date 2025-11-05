@@ -123,9 +123,41 @@ export function useGenerateItinerary() {
     }
   };
 
+  const getStartingPoints = async (departure) => {
+    try {
+      const res = await $api.post(
+        "https://ai.goitinerary.xyz/v2/starting-point",
+        { departure },
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken.value}`,
+            "Content-Type": "application/json",
+          },
+          timeout: 60000,
+        }
+      );
+
+      return res?.data ?? res;
+    } catch (err) {
+      console.error("Error fetching starting points:", err);
+
+      toastStore.handleShowToast({
+        isShow: true,
+        message:
+          err?.response?._data?.message ||
+          "Gagal memuat daftar starting point.",
+        type: "error",
+        timer: 3000,
+      });
+
+      return [];
+    }
+  };
+
   return {
     generateTrip,
     searchRecommendation,
     addRecommendationToTrip,
+    getStartingPoints,
   };
 }
