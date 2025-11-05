@@ -195,7 +195,13 @@ const props = defineProps({
   by: { type: String, default: "value" },
 });
 
-const emit = defineEmits(["update:modelValue", "change", "open", "close"]);
+const emit = defineEmits([
+  "update:modelValue",
+  "change",
+  "open",
+  "close",
+  "search",
+]);
 
 const open = ref(false);
 const root = ref(null);
@@ -369,11 +375,25 @@ function onSearchKeydown(e) {
   }
 }
 
-watch(query, (val) => {
+watch(query, async (val) => {
   if (props.searchable) {
     emit("search", val);
+    if (!open.value && val.trim().length > 0) {
+      openPanel();
+    }
   }
 });
+
+watch(
+  () => props.options,
+  async (newVal) => {
+    if (open.value && newVal.length > 0) {
+      await nextTick();
+      updateTriggerRect();
+    }
+  },
+  { deep: true }
+);
 
 onMounted(() => {
   document.addEventListener("click", handleClickOutside);

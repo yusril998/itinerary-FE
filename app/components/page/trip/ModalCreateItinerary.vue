@@ -49,18 +49,15 @@
             class="mb-5"
           />
 
-          <!-- <UiDropdown
+          <UiDropdown
             v-model="startingPoint"
+            :options="filteredStartingPoints"
             label="Starting Point"
-            placeholder="Where do you want to start your trip?"
+            placeholder="Select a starting point..."
             :searchable="true"
+            :loading="isLoadingStartingPoints"
             :error="errors.startingPoint"
-          /> -->
-          <UiInput
-            v-model="startingPoint"
-            label="Starting Point"
-            placeholder="Where do you want to start your trip?"
-            :error="errors.tripName"
+            @search="filterStartingPoints"
           />
           <div class="text-xs text-on-surface-variant mt-1 flex gap-1">
             <UiIcon
@@ -251,6 +248,7 @@ const isOpen = computed({
 });
 
 const { generateTrip } = useGenerateItinerary();
+const { getStartingPoints } = useGenerateItinerary();
 const toastStore = useToastStore();
 const router = useRouter();
 
@@ -261,7 +259,7 @@ const departure = ref("");
 const destination = ref("");
 const startDate = ref("");
 const endDate = ref("");
-const startingPoint = ref("");
+
 const eatInADay = ref("");
 const destinationInADay = ref("");
 const isSubmitting = ref(false);
@@ -318,6 +316,7 @@ const errors = ref({
   destination: "",
   startDate: "",
   endDate: "",
+  startingPoint: "",
 });
 
 watch(isOpen, (val) => {
@@ -340,6 +339,73 @@ watch(isOpen, (val) => {
     };
   }
 });
+
+watch(
+  () => props.options,
+  (val) => {
+    if (val.length > 0 && !open.value) {
+      openPanel();
+    }
+  }
+);
+
+const startingPoint = ref("");
+const filteredStartingPoints = ref([]);
+const isLoadingStartingPoints = ref(false);
+
+const fetchStartingPoints = async (query, targetRef) => {
+  if (!query || query.length < 2) {
+    return;
+  }
+
+  const trimmedQuery = query?.trim();
+  if (!trimmedQuery || trimmedQuery.length < 2) {
+    targetRef.value = [];
+    return;
+  }
+
+  isLoadingStartingPoints.value = true;
+  try {
+    const points = await getStartingPoints(trimmedQuery);
+    const data = points?.data ?? points ?? [];
+
+    if (!Array.isArray(data)) {
+      targetRef.value = [];
+      return;
+    }
+
+    targetRef.value = data.map((p) => {
+      const [lat, lon] = (p.coordinates || "")
+        .split(",")
+        .map((x) => parseFloat(x.trim()));
+
+      const addressText = Array.isArray(p.address) ? p.address.join(", ") : "";
+
+      return {
+        label: p.name || "Unnamed Place",
+        value: p.name || "",
+        caption: addressText,
+        meta: {
+          address: addressText,
+          lat: lat || null,
+          lon: lon || null,
+          link: p.link || "",
+          category: p.category || "",
+        },
+      };
+    });
+  } catch (err) {
+    console.error("Error fetching starting points:", err);
+    targetRef.value = [];
+  } finally {
+    isLoadingStartingPoints.value = false;
+  }
+};
+
+const filterStartingPoints = debounce(
+  (query) => fetchStartingPoints(query, filteredStartingPoints),
+  400
+);
 
 const validateForm = () => {
   let isValid = true;
@@ -385,6 +451,11 @@ const validateForm = () => {
 
   if (!endDate.value) {
     errors.value.endDate = "End date is required";
+    isValid = false;
+  }
+
+  if (!startingPoint.value.trim()) {
+    errors.value.startingPoint = "Starting point is required";
     isValid = false;
   }
 
