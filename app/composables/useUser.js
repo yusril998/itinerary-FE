@@ -51,7 +51,17 @@ export function useUser() {
       firstname.value = res.name.split(" ")[0] || "";
       lastname.value = res.name.split(" ")[1] || "";
       email.value = res.email;
-      phone.value = res.phone_number;
+      let cleanPhone = res.phone_number
+        ? res.phone_number.toString().replace(/\D/g, "")
+        : "";
+
+      if (cleanPhone.startsWith("62")) {
+        cleanPhone = cleanPhone.slice(2);
+      } else if (cleanPhone.startsWith("0")) {
+        cleanPhone = cleanPhone.slice(1);
+      }
+
+      phone.value = cleanPhone;
       previewUrl.value = res.profile.photo;
       dob.value = moment(res.profile.birthday).format("YYYY-MM-DD");
       address.value = res.profile.address;
@@ -102,6 +112,24 @@ export function useUser() {
     if (!phone.value.trim()) {
       errors.value.phone = "Phone number is required";
       isValid = false;
+    } else {
+      // --- ✨ Normalisasi nomor telepon ---
+      let cleanPhone = phone.value.replace(/\D/g, ""); // hapus karakter non-digit
+
+      if (cleanPhone.startsWith("62")) {
+        cleanPhone = cleanPhone.slice(2);
+      } else if (cleanPhone.startsWith("0")) {
+        cleanPhone = cleanPhone.slice(1);
+      }
+
+      // Simpan hasil yang sudah dibersihkan
+      phone.value = cleanPhone;
+
+      // Cek panjang nomor
+      if (cleanPhone.length < 8 || cleanPhone.length > 15) {
+        errors.value.phone = "Invalid phone number length";
+        isValid = false;
+      }
     }
     if (!gender.value) {
       errors.value.gender = "Gender is required";
@@ -135,7 +163,7 @@ export function useUser() {
     try {
       const formData = new FormData();
       formData.append("name", `${firstname.value} ${lastname.value}`);
-      formData.append("phone_number", phone.value);
+      formData.append("phone_number", "62" + phone.value);
       formData.append("birthday", dob.value);
       formData.append("gender", gender.value);
       formData.append("address", address.value || "");

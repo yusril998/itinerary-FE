@@ -15,13 +15,6 @@
             <div class="text-heading-s font-mons font-semibold">
               Profile Information
             </div>
-            <UiButton
-              @click="user.editUser"
-              buttonType="primary-none"
-              text="Edit"
-              iconPosition="left"
-              :icon="Edit02Icon"
-            />
           </div>
           <PageProfilePersonalSection />
         </div>
@@ -29,6 +22,15 @@
         <PageProfileSocialMediaSection />
       </div>
     </section>
+    <div
+      class="w-full min-h-[88px] bg-white my-5 flex items-center justify-end px-7 rounded-lg"
+    >
+      <UiButton
+        @click="user.editUser"
+        :button-type="'primary'"
+        text="Save changes"
+      />
+    </div>
 
     <GlobalModalLoading v-if="user.loading.value" />
   </ClientOnly>
