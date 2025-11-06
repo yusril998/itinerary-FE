@@ -189,7 +189,7 @@ onMounted(async () => {
     await getItineraryById(id);
 
     if (itinerary.value) {
-      const formatted = replaceIdWithUuid(itinerary.value);
+      const formatted = itinerary.value;
 
       formatted.start_date = formatted.start_date?.split("T")[0];
       formatted.end_date = formatted.end_date?.split("T")[0];
@@ -219,7 +219,7 @@ const handleUpdate = async () => {
     await updateItinerary(id, trip.value);
     toastStore.handleShowToast({
       isShow: true,
-      message: "Itinerary berhasil diperbarui!",
+      message: "Itinerary has succesfully updated",
       timer: 3000,
       type: "success",
     });
@@ -229,7 +229,7 @@ const handleUpdate = async () => {
   } catch (e) {
     toastStore.handleShowToast({
       isShow: true,
-      message: "Gagal memperbarui itinerary.",
+      message: "Fail to update itinerary",
       timer: 3000,
       type: "error",
     });
