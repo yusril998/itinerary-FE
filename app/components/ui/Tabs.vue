@@ -88,7 +88,7 @@ watch(
     <!-- SCROLLER -->
     <div
       ref="scroller"
-      class="overflow-x-auto scrollbar-none -mx-2 px-2 border-gray-200"
+      class="overflow-x-auto scrollbar-none -mx-2 px-2 border-b border-gray-200 flex-inline inline-block"
     >
       <div class="inline-flex gap-8 whitespace-nowrap">
         <button

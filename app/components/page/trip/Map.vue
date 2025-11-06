@@ -1,5 +1,5 @@
 <template>
-  <div ref="mapRef" class="w-full h-[80vh] rounded-xl shadow"></div>
+  <div ref="mapRef" class="w-[42vw] h-[90vh] rounded-xl shadow"></div>
 </template>
 
 <script setup>

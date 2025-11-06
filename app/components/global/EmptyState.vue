@@ -3,12 +3,10 @@
     class="flex flex-col items-center justify-center w-[500px] h-[500px]"
   >
     <ClientOnly>
-      <LottieAnimation
-        v-if="data"
-        :animationData="data"
-        :loop="true"
-        :autoplay="true"
-        style="width: 188px; height: 202px"
+      <img
+        src="/images/trip/empty-state.webp"
+        class="w-[188px] md:w-[202px] object-cover"
+        alt="Empty State"
       />
     </ClientOnly>
     <h1 class="text-m-regular text-center text-on-surface mt-3">{{ text }}</h1>
