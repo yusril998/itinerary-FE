@@ -4,8 +4,27 @@
       <div class="col-span-1 relative" data-aos="fade-up">
         <PageProfilePhotoSection />
       </div>
-      <div class="col-span-2 flex flex-col gap-5 bg-white" data-aos="fade-up">
-        <PageProfilePersonalSection />
+      <div
+        class="col-span-2 flex flex-col gap-5 rounded-3xl bg-white"
+        data-aos="fade-up"
+      >
+        <div class="">
+          <div
+            class="flex p-6 border-b border-b-outline items-center justify-between"
+          >
+            <div class="text-heading-s font-mons font-semibold">
+              Profile Information
+            </div>
+            <UiButton
+              @click="user.editUser"
+              buttonType="primary-none"
+              text="Edit"
+              iconPosition="left"
+              :icon="Edit02Icon"
+            />
+          </div>
+          <PageProfilePersonalSection />
+        </div>
         <hr class="text-outline mx-6" />
         <PageProfileSocialMediaSection />
       </div>
@@ -18,10 +37,9 @@
 <script setup>
 import { onMounted } from "vue";
 import { useUser } from "../composables/useUser";
+import { Edit02Icon } from "@hugeicons/core-free-icons";
 
 const user = useUser();
-console.log(user);
-
 onMounted(() => {
   user.getMe();
 });

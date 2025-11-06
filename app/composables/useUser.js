@@ -30,7 +30,15 @@ const errors = ref({
   dob: null,
   phone: null,
   gender: null,
+  socialMedia: {
+    facebook: null,
+    instagram: null,
+    tiktok: null,
+    youtube: null,
+  },
 });
+
+const urlPattern = /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/.*)?$/i;
 
 export function useUser() {
   const { $api } = useNuxtApp();
@@ -65,6 +73,12 @@ export function useUser() {
       dob: null,
       phone: null,
       gender: null,
+      socialMedia: {
+        facebook: null,
+        instagram: null,
+        tiktok: null,
+        youtube: null,
+      },
     };
 
     let isValid = true;
@@ -93,6 +107,23 @@ export function useUser() {
       errors.value.gender = "Gender is required";
       isValid = false;
     }
+    // url Pattern
+    const patterns = {
+      facebook: /^https?:\/\/(www\.)?facebook\.com\/.+$/i,
+      instagram: /^https?:\/\/(www\.)?instagram\.com\/.+$/i,
+      tiktok: /^https?:\/\/(www\.)?tiktok\.com\/.+$/i,
+      youtube: /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\/.+$/i,
+      x: /^https?:\/\/(www\.)?(x\.com|twitter\.com)\/.+$/i,
+    };
+
+    Object.entries(socialMedia.value).forEach(([key, value]) => {
+      if (value && patterns[key]) {
+        if (!patterns[key].test(value)) {
+          errors.value.socialMedia[key] = `Invalid ${key} URL`;
+          isValid = false;
+        }
+      }
+    });
 
     return isValid;
   };

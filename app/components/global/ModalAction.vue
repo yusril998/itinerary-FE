@@ -7,6 +7,7 @@ import {
   DownloadCircle02Icon,
 } from "@hugeicons/core-free-icons";
 import { reactive, computed } from "vue";
+import Modal from "../ui/Modal.vue";
 
 const props = defineProps({
   contentType: {
@@ -21,7 +22,13 @@ const props = defineProps({
     type: String,
     default: "Default description text goes here.",
   },
+  showModal: {
+    type: Boolean,
+    default: true,
+  },
 });
+
+const isOpen = ref(props.showModal);
 
 const emit = defineEmits(["closeModal", "submit"]);
 
@@ -64,10 +71,12 @@ const icon = computed(() => {
       return AlertCircleIcon;
   }
 });
+watch(isOpen, (val) => emit("update:modelValue", val));
 </script>
 
 <template>
   <UiModal
+    v-model="isOpen"
     :is-header="true"
     :is-footer="true"
     @confirm="handleSubmit"
