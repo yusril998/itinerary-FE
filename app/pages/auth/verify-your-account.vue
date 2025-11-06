@@ -3,7 +3,9 @@
     <div
       class="max-w-[511px] md:mx-0 mx-6 flex items-center justify-center flex-col"
     >
-      <PageAuthVerifyForm />
+      <ClientOnly>
+        <PageAuthVerifyForm />
+      </ClientOnly>
 
       <div class="cursor-pointer flex items-center justify-center gap-2">
         <span class="text-s font-semibold">
@@ -30,7 +32,7 @@ import { ref, computed, onMounted, onUnmounted } from "vue";
 definePageMeta({ layout: "blank" });
 useHead({ title: "YourPacker | Verify Your Account" });
 
-const timeLeft = ref(59);
+const timeLeft = ref(90);
 let timerInterval = null;
 
 const formattedTime = computed(() => {
