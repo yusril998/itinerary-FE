@@ -93,6 +93,10 @@ const props = defineProps({
     type: String,
     default: "zoom-in",
   },
+  autoClose: {
+    type: Boolean,
+    default: true,
+  },
 });
 
 const emit = defineEmits(["closeModal", "confirm", "update:modelValue"]);
@@ -103,7 +107,9 @@ const isVisible = computed(() => {
 
 const handleCloseModal = () => {
   emit("closeModal");
-  emit("update:modelValue", false);
+  if (props.autoClose) {
+    emit("update:modelValue", false);
+  }
 };
 
 const handleOutsideClick = () => {

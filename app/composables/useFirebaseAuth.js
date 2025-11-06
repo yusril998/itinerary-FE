@@ -15,7 +15,7 @@ export const useFirebaseAuth = () => {
   const saveSession = useSession();
   const userStore = useUserStore();
   const router = useRouter();
-  const error = ref(null);
+  const error = ref("");
 
   const isMobile = () => {
     const ua = navigator.userAgent || "";
@@ -50,11 +50,17 @@ export const useFirebaseAuth = () => {
 
       userStore.setUser(res.user);
       router.push("/profile");
-
+      error.value = "";
       return res;
     } catch (err) {
-      console.error("❌ Login Google failed:", err);
-      error.value = err.message;
+      console.error("Login Google failed:", err);
+      if (err.code === "auth/popup-closed-by-user") {
+        error.value = "Maaf, proses login dibatalkan. Silakan coba lagi.";
+      } else if (err.code === "auth/cancelled-popup-request") {
+        error.value = "Terjadi konflik dengan popup lain. Silakan coba lagi.";
+      } else {
+        error.value = err.message || "Terjadi kesalahan. Silakan coba lagi.";
+      }
     } finally {
       loadingFirebaseAuth.value = false;
     }
