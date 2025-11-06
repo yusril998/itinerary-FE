@@ -41,12 +41,12 @@
               +{{ hiddenTagCount }}
             </span>
           </template>
-          <span v-else class="text-neutral-400">{{ placeholder }}</span>
+          <span v-else class="text-neutral-400 text-sm">{{ placeholder }}</span>
         </template>
 
         <template v-else>
           <span v-if="selectedItems.length">{{ selectedItems[0].label }}</span>
-          <span v-else class="text-neutral-400">{{ placeholder }}</span>
+          <span v-else class="text-neutral-400 text-sm">{{ placeholder }}</span>
         </template>
       </div>
 
@@ -109,7 +109,7 @@
               v-model="query"
               type="text"
               :placeholder="searchPlaceholder"
-              class="w-full rounded-md border border-transparent px-1.5 py-1 outline-none focus:border-transparent"
+              class="w-full rounded-md border border-transparent px-1.5 py-1 outline-none focus:border-transparent text-sm placeholder:text-[14px]"
               @keydown.stop="onSearchKeydown"
             />
           </div>
@@ -158,7 +158,7 @@
 
     <p
       v-if="typeof error === 'string' && error"
-      class="mt-1 text-sm text-danger"
+      class="mt-1 text-xs text-danger"
     >
       {{ error }}
     </p>

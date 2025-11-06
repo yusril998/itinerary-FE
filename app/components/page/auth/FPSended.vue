@@ -18,19 +18,15 @@
     custom-class="mt-[36px] mb-7 w-full"
   />
 
-  <p class="text-s font-montserrat text-on-surface-variant mb-7">
+  <p class="text-s font-montserrat text-on-surface-variant mb-7 text-center">
     Don’t receive the email?
     <span
-      class="font-semibold text-primary cursor-pointer"
-      @click="handleResend"
+      class="font-semibold text-primary cursor-pointer select-none"
+      @click="!loading && handleResend()"
     >
-      Click to resend
+      {{ loading ? "Sending..." : "Click to resend" }}
     </span>
   </p>
-
-  <div v-if="loading" class="mt-2 text-primary text-center text-sm">
-    Sending again...
-  </div>
 </template>
 
 <script setup>
@@ -43,7 +39,7 @@ const { openInbox } = useOpenMailbox();
 const { email, handleSubmit, loading } = useForgotPassword();
 
 const handleResend = async () => {
-  await handleSubmit();
+  await handleSubmit(true);
 };
 </script>
 

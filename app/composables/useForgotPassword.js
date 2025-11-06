@@ -47,10 +47,12 @@ export const useForgotPassword = () => {
     return "Terjadi kesalahan. Coba lagi.";
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (isResend = false) => {
     errors.email = "";
     isError.value = false;
-    isSended.value = false;
+    if (!isResend) {
+      isSended.value = false;
+    }
 
     if (!email.value) {
       errors.email = "Email is required";
