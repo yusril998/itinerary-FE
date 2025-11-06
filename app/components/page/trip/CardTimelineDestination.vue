@@ -125,14 +125,21 @@ const emit = defineEmits(["click", "edit", "delete"]);
 
 watchEffect(async () => {
   try {
-    const res = await $fetch(
-      `/api/unsplash?query=${encodeURIComponent(props.name)}`
-    );
+    let query = props.name || "wisata";
+    let res = await $fetch(`/api/unsplash?query=${encodeURIComponent(query)}`);
+
+    if (!res?.image) {
+      res = await $fetch(`/api/unsplash?query=wisata`);
+    }
+
     if (res?.image) {
       resolvedThumbnail.value = res.image;
+    } else {
+      resolvedThumbnail.value = "";
     }
   } catch (e) {
     console.error("Gagal memuat gambar Unsplash:", e);
+    resolvedThumbnail.value = "";
   }
 });
 </script>
