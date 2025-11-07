@@ -1,16 +1,9 @@
 <template>
   <section v-if="trip" class="grid grid-cols-2 gap-7">
     <div>
-      <div class="mb-5 flex items-center justify-between mt-1">
+      <div class="mb-5 flex items-center justify-start mt-1">
         <span
           class="py-3 px-4 rounded-full border text-sm cursor-pointer transition bg-black text-white"
-          @click="handleBack"
-        >
-          Back to Itinerary
-        </span>
-
-        <span
-          class="py-3 px-4 rounded-full border text-sm cursor-pointer transition bg-primary text-white"
           @click="handleUpdate"
         >
           {{ loading ? "Updating..." : "Update Itinerary" }}
