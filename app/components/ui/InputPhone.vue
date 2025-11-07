@@ -92,7 +92,7 @@ function onInput(e) {
 }
 
 const paddings = computed(() =>
-  props.size === "sm" ? "h-10 px-3 text-sm" : "h-12 px-4 text-base"
+  props.size === "sm" ? "h-10 px-3 text-sm" : "h-12 px-4 text-s"
 );
 
 const border = computed(() => {

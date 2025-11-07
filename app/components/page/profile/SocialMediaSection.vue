@@ -7,30 +7,30 @@
       <UiInput
         label="Instagram"
         v-model="socialMedia.instagram"
-        placeholder="https://www.instagram.com/folkative?igsh=dzRueHB0ZmI5YXht"
-        :error="errors.socialMedia.instagram"
+        placeholder="https://www.instagram.com/yourpacker"
+        :error="errors?.socialMedia?.instagram"
         leftIcon="skill-icons:instagram"
       />
       <UiInput
         label="Facebook"
         v-model="socialMedia.facebook"
         leftIcon="logos:facebook"
-        placeholder=""
-        :error="errors.socialMedia.facebook"
+        placeholder="https://www.facebook.com/yourpacker"
+        :error="errors?.socialMedia?.facebook"
       />
       <UiInput
         label="TikTok"
         v-model="socialMedia.tiktok"
-        placeholder="https://www.tiktok.com/@insidefolkative?_r=1&_t=ZS-91ATRalyGCG"
+        placeholder="https://www.tiktok.com/@yourpacker"
         leftIcon="streamline-flex:tiktok-solid"
-        :error="errors.socialMedia.tiktok"
+        :error="errors?.socialMedia?.tiktok"
       />
       <UiInput
         label="YouTube"
         v-model="socialMedia.youtube"
         placeholder="https://youtube.com/@folkativemedia?si=QPwEZZ2YHwe79D10"
         leftIcon="logos:youtube-icon"
-        :error="errors.socialMedia.youtube"
+        :error="errors?.socialMedia?.youtube"
       />
     </div>
   </section>
