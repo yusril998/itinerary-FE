@@ -90,7 +90,7 @@
             :options="travelerlist"
             :searchable="false"
             label="How many traveler"
-            placeholder="Pilih"
+            placeholder="Choose how many traveler"
             :error="errors.who"
           />
 
@@ -99,7 +99,7 @@
             :options="destinationDaylist"
             :searchable="false"
             label="Destinations in one day"
-            placeholder="Pilih"
+            placeholder="Choose destinations in one day"
             :error="errors.who"
           />
 
@@ -108,7 +108,7 @@
             :options="eatDaylist"
             :searchable="false"
             label="Eat in one day"
-            placeholder="Pilih"
+            placeholder="Choose eat in one day"
             :error="errors.who"
           />
 
@@ -174,7 +174,56 @@
                   : 'bg-outline text-on-surface-variant',
               ]"
             >
-              <UiIcon :icon="MusicNote03Icon" size="20" />
+              <UiIcon
+                :icon="BrushIcon"
+                size="20"
+                v-if="vibe === 'Artistic inspiration'"
+              />
+              <UiIcon
+                :icon="TorriGateIcon"
+                size="20"
+                v-if="vibe === 'Cultural exploration'"
+              />
+              <UiIcon
+                :icon="Dish02Icon"
+                size="20"
+                v-if="vibe === 'Culinary delights'"
+              />
+              <UiIcon
+                :icon="BorobudurIcon"
+                size="20"
+                v-if="vibe === 'Historical journey'"
+              />
+              <UiIcon
+                :icon="Store03Icon"
+                size="20"
+                v-if="vibe === 'Local markets'"
+              />
+              <UiIcon
+                :icon="MusicNote03Icon"
+                size="20"
+                v-if="vibe === 'Music & dance'"
+              />
+              <UiIcon
+                :icon="BeachIcon"
+                size="20"
+                v-if="vibe === 'Scenic views'"
+              />
+              <UiIcon
+                :icon="NaturalFoodIcon"
+                size="20"
+                v-if="vibe === 'Nature adventure'"
+              />
+              <UiIcon
+                :icon="UserLove01Icon"
+                size="20"
+                v-if="vibe === 'Spiritual retreat'"
+              />
+              <UiIcon
+                :icon="MagicWand01Icon"
+                size="20"
+                v-if="vibe === 'Traditional crafts'"
+              />
             </div>
             {{ vibe }}
           </span>
@@ -275,7 +324,16 @@ import {
   ArrowRight02Icon,
   SparklesIcon,
   InformationCircleIcon,
+  BrushIcon,
   MusicNote03Icon,
+  TorriGateIcon,
+  Dish02Icon,
+  BorobudurIcon,
+  Store03Icon,
+  BeachIcon,
+  NaturalFoodIcon,
+  UserLove01Icon,
+  MagicWand01Icon,
 } from "@hugeicons/core-free-icons";
 import { useGenerateItinerary } from "~/composables/useGenerateItinerary";
 import { useToastStore } from "~/stores/toast";

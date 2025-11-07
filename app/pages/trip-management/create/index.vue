@@ -383,8 +383,8 @@ const getCategories = () => {
 const getCategoriesModal = [
   "akomodasi",
   "transportasi",
-  "tempat wisata",
   "makanan",
+  "tempat wisata",
 ];
 
 const filteredItems = computed(() => {

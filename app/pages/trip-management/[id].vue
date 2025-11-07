@@ -102,7 +102,7 @@ import {
 
 definePageMeta({
   layout: "dashboard",
-  headerTitle: "Itinerary",
+  headerTitle: "Detail Itinerary",
 });
 
 const active = ref(0);
