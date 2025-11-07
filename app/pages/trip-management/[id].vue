@@ -2,12 +2,18 @@
   <section v-if="trip" class="grid grid-cols-2 gap-7">
     <div>
       <div class="mb-5 flex items-center justify-start mt-1">
-        <span
-          class="py-3 px-4 rounded-full border text-sm cursor-pointer transition bg-black text-white"
+        <button
+          class="py-3 px-4 rounded-full border text-sm transition bg-black text-white"
           @click="handleUpdate"
+          :class="
+            !isChanged || loading
+              ? 'opacity-50 cursor-not-allowed'
+              : 'cursor-pointer'
+          "
+          :disabled="!isChanged || loading"
         >
           {{ loading ? "Updating..." : "Update Itinerary" }}
-        </span>
+        </button>
       </div>
 
       <div class="flex items-center justify-between mb-5">
@@ -100,6 +106,7 @@ definePageMeta({
 
 const active = ref(0);
 const trip = ref(null);
+const originalTrip = ref(null);
 const tabs = ref([]);
 const activeCategory = ref("Itinerary");
 const editingField = ref(null);
@@ -142,39 +149,6 @@ const formatDateRange = (start, end) => {
   )} - ${endDate.toLocaleDateString("en-GB", options)}`;
 };
 
-function replaceIdWithUuid(itinerary) {
-  const newItinerary = {
-    ...itinerary,
-    uuid: itinerary.id,
-  };
-  delete newItinerary.id;
-
-  if (Array.isArray(itinerary.days)) {
-    newItinerary.days = itinerary.days.map((day) => {
-      const newDay = {
-        ...day,
-        uuid: day.id,
-      };
-      delete newDay.id;
-
-      if (Array.isArray(day.items)) {
-        newDay.items = day.items.map((item) => {
-          const newItem = {
-            ...item,
-            uuid: item.id,
-          };
-          delete newItem.id;
-          return newItem;
-        });
-      }
-
-      return newDay;
-    });
-  }
-
-  return newItinerary;
-}
-
 onMounted(async () => {
   const id = route.params.id;
 
@@ -188,6 +162,7 @@ onMounted(async () => {
       formatted.end_date = formatted.end_date?.split("T")[0];
 
       trip.value = formatted;
+      originalTrip.value = JSON.parse(JSON.stringify(formatted));
       localStorage.setItem("tripResponse", JSON.stringify(formatted));
     }
   } catch (err) {
@@ -196,6 +171,7 @@ onMounted(async () => {
     const storedTrip = localStorage.getItem("tripResponse");
     if (storedTrip) {
       trip.value = JSON.parse(storedTrip);
+      originalTrip.value = JSON.parse(storedTrip);
     }
   }
 
@@ -217,6 +193,8 @@ const handleUpdate = async () => {
       type: "success",
     });
 
+    originalTrip.value = JSON.parse(JSON.stringify(trip.value));
+
     localStorage.removeItem("tripResponse");
     router.push("/trip-management");
   } catch (e) {
@@ -230,6 +208,11 @@ const handleUpdate = async () => {
     loading.value = false;
   }
 };
+
+const isChanged = computed(() => {
+  if (!trip.value || !originalTrip.value) return false;
+  return JSON.stringify(trip.value) !== JSON.stringify(originalTrip.value);
+});
 
 const getCategories = () => {
   if (!trip.value?.days?.length) return [];
