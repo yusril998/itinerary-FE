@@ -35,6 +35,12 @@ const refreshItineraries = async () => {
   await getItineraries(page.value, limit);
 };
 
+const tabList = [
+  { label: "All Trips" },
+  { label: "Upcoming" },
+  { label: "History" },
+];
+
 onMounted(async () => {
   await getItineraries(page.value, limit);
 
@@ -63,9 +69,9 @@ onMounted(async () => {
   <section class="flex flex-col flex-1">
     <div class="flex">
       <div class="flex-grow">
-        <UiTabs :tabs="[{ label: 'All Trips' }]" v-model="active" />
+        <UiTabs :tabs="tabList" v-model="active" />
       </div>
-      <div class="flex-none">
+      <div class="flex-none" v-if="itineraries.length > 0">
         <UiButton
           @click="openModalCreate = true"
           button-type="primary"
@@ -102,9 +108,9 @@ onMounted(async () => {
         class="h-10 col-span-full flex justify-center items-center"
       >
         <p v-if="loading">Loading more...</p>
-        <p v-else-if="pagination.page >= pagination.total_pages">
+        <!-- <p v-else-if="pagination.page >= pagination.total_pages">
           No more data
-        </p>
+        </p> -->
       </div>
     </div>
 

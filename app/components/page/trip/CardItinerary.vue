@@ -55,14 +55,14 @@ const handleDelete = async () => {
   if (isError.value) {
     toastStore.handleShowToast({
       isShow: true,
-      message: errorMessage.value || "Gagal menghapus itinerary",
+      message: errorMessage.value || "Failed to delete itinerary",
       timer: 3000,
       type: "error",
     });
   } else {
     toastStore.handleShowToast({
       isShow: true,
-      message: "Itinerary berhasil dihapus",
+      message: "Itinerary successfully deleted",
       timer: 3000,
       type: "success",
     });
@@ -82,7 +82,7 @@ watchEffect(async () => {
     resolvedThumbnail.value =
       "image" in res && res.image ? res.image : props.image;
   } catch (e) {
-    console.error("Gagal memuat gambar Unsplash:", e);
+    console.error("Failed to load Unsplash images:", e);
     resolvedThumbnail.value = props.image;
   }
 });

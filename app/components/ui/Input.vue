@@ -121,7 +121,7 @@ const border = computed(() => {
   return "border-neutral-200 focus-within:border-neutral-900";
 });
 const textInputPadding =
-  "flex-1 bg-transparent outline-none placeholder:text-[15px] placeholder:text-neutral-400";
+  "flex-1 bg-transparent outline-none placeholder:text-[14px] placeholder:text-neutral-400";
 
 const inputmode = computed(() => (props.currency ? "numeric" : undefined));
 const actualType = computed(() =>
@@ -183,7 +183,7 @@ onMounted(() => {
         :class="[
           textInputPadding,
           inputClass,
-          'min-w-0 w-full border-none focus:border-none focus:outline-none',
+          'min-w-0 w-full border-none focus:border-none focus:outline-none text-sm placeholder:text-[14px]',
         ]"
         v-model="internal"
         @input="onInput"

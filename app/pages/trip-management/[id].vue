@@ -1,16 +1,9 @@
 <template>
   <section v-if="trip" class="grid grid-cols-2 gap-7">
     <div>
-      <div class="mb-5 flex items-center justify-between mt-1">
+      <div class="mb-5 flex items-center justify-start mt-1">
         <span
           class="py-3 px-4 rounded-full border text-sm cursor-pointer transition bg-black text-white"
-          @click="handleBack"
-        >
-          Back to Itinerary
-        </span>
-
-        <span
-          class="py-3 px-4 rounded-full border text-sm cursor-pointer transition bg-primary text-white"
           @click="handleUpdate"
         >
           {{ loading ? "Updating..." : "Update Itinerary" }}
@@ -102,7 +95,7 @@ import {
 
 definePageMeta({
   layout: "dashboard",
-  headerTitle: "Itinerary",
+  headerTitle: "Detail Itinerary",
 });
 
 const active = ref(0);
@@ -189,7 +182,7 @@ onMounted(async () => {
     await getItineraryById(id);
 
     if (itinerary.value) {
-      const formatted = replaceIdWithUuid(itinerary.value);
+      const formatted = itinerary.value;
 
       formatted.start_date = formatted.start_date?.split("T")[0];
       formatted.end_date = formatted.end_date?.split("T")[0];
@@ -219,7 +212,7 @@ const handleUpdate = async () => {
     await updateItinerary(id, trip.value);
     toastStore.handleShowToast({
       isShow: true,
-      message: "Itinerary berhasil diperbarui!",
+      message: "Itinerary has succesfully updated",
       timer: 3000,
       type: "success",
     });
@@ -229,7 +222,7 @@ const handleUpdate = async () => {
   } catch (e) {
     toastStore.handleShowToast({
       isShow: true,
-      message: "Gagal memperbarui itinerary.",
+      message: "Fail to update itinerary",
       timer: 3000,
       type: "error",
     });

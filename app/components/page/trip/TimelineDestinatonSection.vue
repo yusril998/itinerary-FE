@@ -46,6 +46,7 @@ import { ref } from "vue";
 import CardTimelineDestination from "./CardTimelineDestination.vue";
 import ModalDetail from "@/components/page/trip/ModalDetail.vue";
 import ModalEditItem from "@/components/page/trip/ModalEditItem.vue";
+import { useToastStore } from "~/stores/toast";
 
 const props = defineProps({
   items: {
@@ -54,6 +55,7 @@ const props = defineProps({
   },
 });
 
+const toastStore = useToastStore();
 const selectedPlace = ref(null);
 const selectedDescription = ref(null);
 const selectedLon = ref(null);
@@ -88,6 +90,13 @@ const handleDelete = (uuid) => {
   if (index !== -1) {
     props.items.splice(index, 1);
   }
+
+  toastStore.handleShowToast({
+    isShow: true,
+    message: "Itinerary has succesfully deleted",
+    timer: 3000,
+    type: "success",
+  });
 };
 
 const openEdit = (item) => {

@@ -41,7 +41,7 @@
               +{{ hiddenTagCount }}
             </span>
           </template>
-          <span v-else class="text-neutral-400">{{ placeholder }}</span>
+          <span v-else class="text-neutral-400 text-sm">{{ placeholder }}</span>
         </template>
 
         <template v-else>
@@ -49,6 +49,7 @@
             selectedItems[0].label
           }}</span>
           <span v-else class="text-neutral-400">{{ placeholder }}</span>
+
         </template>
       </div>
 
@@ -111,7 +112,7 @@
               v-model="query"
               type="text"
               :placeholder="searchPlaceholder"
-              class="w-full rounded-md border border-transparent px-1.5 py-1 outline-none focus:border-transparent"
+              class="w-full rounded-md border border-transparent px-1.5 py-1 outline-none focus:border-transparent text-sm placeholder:text-[14px]"
               @keydown.stop="onSearchKeydown"
             />
           </div>
@@ -160,7 +161,7 @@
 
     <p
       v-if="typeof error === 'string' && error"
-      class="mt-1 text-sm text-danger"
+      class="mt-1 text-xs text-danger"
     >
       {{ error }}
     </p>
@@ -184,7 +185,7 @@ const props = defineProps({
   multiple: { type: Boolean, default: false },
   placeholder: { type: String, default: "Pilih" },
   searchable: { type: Boolean, default: true },
-  searchPlaceholder: { type: String, default: "Cari" },
+  searchPlaceholder: { type: String, default: "Search" },
   error: {
     default: false,
     validator: (v) => typeof v === "boolean" || typeof v === "string",
@@ -192,7 +193,7 @@ const props = defineProps({
   clearable: { type: Boolean, default: true },
   disabled: { type: Boolean, default: false },
   maxTagCount: { type: Number, default: 3 },
-  emptyText: { type: String, default: "Tidak ada hasil" },
+  emptyText: { type: String, default: "No result found" },
   filter: { type: Function, default: null },
   by: { type: String, default: "value" },
 });

@@ -4,7 +4,8 @@
     :is-header="true"
     :is-footer="false"
     title="Create New Trip"
-    :close-on-outside-click="true"
+    :close-on-outside-click="false"
+    :auto-close="false"
     :width-class="`
       w-[min(100vw-32px,700px)]
       md:w-[720px]
@@ -13,6 +14,7 @@
       overflow-y-visible
       rounded-2xl
     `"
+    @closeModal="handleCloseAttempt"
   >
     <div class="px-5 md:px-8 pb-6 sm:pb-8 h-1 w-full flex gap-1">
       <div
@@ -88,7 +90,7 @@
             :options="travelerlist"
             :searchable="false"
             label="How many traveler"
-            placeholder="Pilih"
+            placeholder="Choose how many traveler"
             :error="errors.who"
           />
 
@@ -97,7 +99,7 @@
             :options="destinationDaylist"
             :searchable="false"
             label="Destinations in one day"
-            placeholder="Pilih"
+            placeholder="Choose destinations in one day"
             :error="errors.who"
           />
 
@@ -106,7 +108,7 @@
             :options="eatDaylist"
             :searchable="false"
             label="Eat in one day"
-            placeholder="Pilih"
+            placeholder="Choose eat in one day"
             :error="errors.who"
           />
 
@@ -172,7 +174,56 @@
                   : 'bg-outline text-on-surface-variant',
               ]"
             >
-              <UiIcon :icon="MusicNote03Icon" size="20" />
+              <UiIcon
+                :icon="BrushIcon"
+                size="20"
+                v-if="vibe === 'Artistic inspiration'"
+              />
+              <UiIcon
+                :icon="TorriGateIcon"
+                size="20"
+                v-if="vibe === 'Cultural exploration'"
+              />
+              <UiIcon
+                :icon="Dish02Icon"
+                size="20"
+                v-if="vibe === 'Culinary delights'"
+              />
+              <UiIcon
+                :icon="BorobudurIcon"
+                size="20"
+                v-if="vibe === 'Historical journey'"
+              />
+              <UiIcon
+                :icon="Store03Icon"
+                size="20"
+                v-if="vibe === 'Local markets'"
+              />
+              <UiIcon
+                :icon="MusicNote03Icon"
+                size="20"
+                v-if="vibe === 'Music & dance'"
+              />
+              <UiIcon
+                :icon="BeachIcon"
+                size="20"
+                v-if="vibe === 'Scenic views'"
+              />
+              <UiIcon
+                :icon="NaturalFoodIcon"
+                size="20"
+                v-if="vibe === 'Nature adventure'"
+              />
+              <UiIcon
+                :icon="UserLove01Icon"
+                size="20"
+                v-if="vibe === 'Spiritual retreat'"
+              />
+              <UiIcon
+                :icon="MagicWand01Icon"
+                size="20"
+                v-if="vibe === 'Traditional crafts'"
+              />
             </div>
             {{ vibe }}
           </span>
@@ -222,6 +273,49 @@
       </div>
     </div>
   </UiModal>
+  <UiModal
+    v-if="showConfirmClose"
+    v-model="showConfirmClose"
+    :is-header="false"
+    :is-footer="false"
+    :close-on-outside-click="false"
+    :width-class="'w-[min(90vw,400px)] rounded-[24px]'"
+  >
+    <div class="p-6 text-center space-y-4 relative">
+      <button
+        class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary cursor-pointer absolute right-5 top-5"
+        @click="cancelClose"
+        aria-label="Close dialog"
+      >
+        ✕
+      </button>
+      <div
+        class="w-[100px] h-[100px] rounded-full bg-surface-tint mx-auto flex items-center justify-center"
+      >
+        <img :src="'/icons/warning.svg'" alt="Warning" />
+      </div>
+      <p class="text-2xl font-semibold mb-3">Are You Sure?</p>
+      <p class="text-on-surface-variant text-base">
+        If you cancel the itinerary creation process, the data you entered will
+        not be saved.
+      </p>
+
+      <div class="flex justify-center gap-3 mt-6">
+        <UiButton
+          button-type="white"
+          text="No, thanks"
+          customClass="w-1/2 border border-primary text-primary"
+          @click="cancelClose"
+        />
+        <UiButton
+          button-type="primary"
+          text="Yes"
+          customClass="w-1/2"
+          @click="confirmClose"
+        />
+      </div>
+    </div>
+  </UiModal>
 </template>
 
 <script setup>
@@ -230,7 +324,16 @@ import {
   ArrowRight02Icon,
   SparklesIcon,
   InformationCircleIcon,
+  BrushIcon,
   MusicNote03Icon,
+  TorriGateIcon,
+  Dish02Icon,
+  BorobudurIcon,
+  Store03Icon,
+  BeachIcon,
+  NaturalFoodIcon,
+  UserLove01Icon,
+  MagicWand01Icon,
 } from "@hugeicons/core-free-icons";
 import { useGenerateItinerary } from "~/composables/useGenerateItinerary";
 import { useToastStore } from "~/stores/toast";
@@ -239,6 +342,7 @@ import { useRouter } from "vue-router";
 import { tripResponse } from "~/datas/tripResponse";
 import { debounce } from "~/utils/debounce";
 
+const showConfirmClose = ref(false);
 const props = defineProps({ modelValue: Boolean });
 const emit = defineEmits(["update:modelValue", "openGenerate", "doneGenerate"]);
 
@@ -348,6 +452,19 @@ watch(
     }
   }
 );
+
+const handleCloseAttempt = () => {
+  showConfirmClose.value = true;
+};
+
+const confirmClose = () => {
+  showConfirmClose.value = false;
+  isOpen.value = false;
+};
+
+const cancelClose = () => {
+  showConfirmClose.value = false;
+};
 
 const startingPoint = ref("");
 const filteredStartingPoints = ref([]);

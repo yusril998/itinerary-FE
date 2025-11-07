@@ -1,5 +1,5 @@
 <template>
-  <section v-if="trip" class="grid grid-cols-2 gap-7">
+  <section v-if="trip" class="grid grid-cols-2 gap-7 relative">
     <div>
       <div class="mb-5 flex mt-1 gap-3">
         <UiButton
@@ -148,7 +148,7 @@
       </div>
     </UiModal>
 
-    <div class="sticky top-0 h-fit">
+    <div class="fixed top-[86px] h-fit right-0">
       <Map :locations="locations" />
     </div>
 
@@ -186,7 +186,7 @@ import {
 
 definePageMeta({
   layout: "dashboard",
-  headerTitle: "Itinerary",
+  headerTitle: "Detail Itinerary",
 });
 
 const active = ref(0);
@@ -383,8 +383,8 @@ const getCategories = () => {
 const getCategoriesModal = [
   "akomodasi",
   "transportasi",
-  "tempat wisata",
   "makanan",
+  "tempat wisata",
 ];
 
 const filteredItems = computed(() => {

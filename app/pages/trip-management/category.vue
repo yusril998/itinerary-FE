@@ -3,7 +3,7 @@
     class="inline-flex items-center gap-1 flex-wrap p-1 bg-surface-tint rounded-full w-auto"
   >
     <div
-      v-for="(category, index) in categories"
+      v-for="(category, index) in sortedCategories"
       :key="index"
       @click="$emit('update:activeCategory', category)"
       :class="[
@@ -18,15 +18,15 @@
         size="16"
         v-if="category === 'Itinerary'"
       />
+      <UiIcon :icon="Hotel02Icon" size="16" v-if="category === 'akomodasi'" />
       <UiIcon :icon="Car01Icon" size="16" v-if="category === 'transportasi'" />
       <UiIcon :icon="Dish02Icon" size="16" v-if="category === 'makanan'" />
-      <UiIcon :icon="Hotel02Icon" size="16" v-if="category === 'akomodasi'" />
       <UiIcon
         :icon="FerrisWheelIcon"
         size="16"
         v-if="category === 'tempat wisata'"
       />
-      {{ category }}
+      {{ displayCategoryName(category) }}
     </div>
   </div>
 </template>
@@ -39,8 +39,9 @@ import {
   Dish02Icon,
   FerrisWheelIcon,
 } from "@hugeicons/core-free-icons";
+import { computed } from "vue";
 
-defineProps({
+const props = defineProps({
   categories: {
     type: Array,
     required: true,
@@ -52,4 +53,32 @@ defineProps({
 });
 
 defineEmits(["update:activeCategory"]);
+
+const displayCategoryName = (category) => {
+  const map = {
+    akomodasi: "Hotel",
+    "tempat wisata": "Attraction",
+    makanan: "Food & Drink",
+    transportasi: "Transport",
+    Itinerary: "Itinerary",
+  };
+  return map[category?.toLowerCase?.()] || category;
+};
+
+const preferredOrder = [
+  "Itinerary",
+  "akomodasi",
+  "transportasi",
+  "makanan",
+  "tempat wisata",
+];
+
+const sortedCategories = computed(() => {
+  const lowerCategories = props.categories.map((c) => c.toLowerCase());
+  const ordered = preferredOrder.filter((c) =>
+    lowerCategories.includes(c.toLowerCase())
+  );
+
+  return [...ordered];
+});
 </script>
