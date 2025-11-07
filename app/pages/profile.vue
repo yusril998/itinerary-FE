@@ -12,7 +12,7 @@
           <div
             class="flex p-6 border-b border-b-outline items-center justify-between"
           >
-            <div class="text-heading-s font-mons font-semibold">
+            <div class="text-heading-s font-montserrat font-semibold">
               Profile Information
             </div>
           </div>
