@@ -18,13 +18,17 @@
         size="16"
         v-if="category === 'Itinerary'"
       />
-      <UiIcon :icon="Hotel02Icon" size="16" v-if="category === 'akomodasi'" />
-      <UiIcon :icon="Car01Icon" size="16" v-if="category === 'transportasi'" />
-      <UiIcon :icon="Dish02Icon" size="16" v-if="category === 'makanan'" />
+      <UiIcon
+        :icon="Hotel02Icon"
+        size="16"
+        v-if="category === 'Accommodation'"
+      />
+      <UiIcon :icon="Car01Icon" size="16" v-if="category === 'Transport'" />
+      <UiIcon :icon="Dish02Icon" size="16" v-if="category === 'Food & Drink'" />
       <UiIcon
         :icon="FerrisWheelIcon"
         size="16"
-        v-if="category === 'tempat wisata'"
+        v-if="category === 'Attraction'"
       />
       {{ displayCategoryName(category) }}
     </div>
@@ -56,21 +60,17 @@ defineEmits(["update:activeCategory"]);
 
 const displayCategoryName = (category) => {
   const map = {
-    akomodasi: "Hotel",
-    "tempat wisata": "Attraction",
-    makanan: "Food & Drink",
-    transportasi: "Transport",
-    Itinerary: "Itinerary",
+    Accommodation: "Hotel",
   };
-  return map[category?.toLowerCase?.()] || category;
+  return map[category] || category;
 };
 
 const preferredOrder = [
   "Itinerary",
-  "akomodasi",
-  "transportasi",
-  "makanan",
-  "tempat wisata",
+  "Accommodation",
+  "Transport",
+  "Food & Drink",
+  "Attraction",
 ];
 
 const sortedCategories = computed(() => {

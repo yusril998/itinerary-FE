@@ -634,6 +634,7 @@ const handleSubmit = async () => {
     destination_in_a_day: destinationInADay.value || "",
     travel_vibe: selectedVibes.value.join(", ") || "",
   };
+
   localStorage.setItem("tripPayload", JSON.stringify(payload));
 
   isOpen.value = false;
@@ -650,39 +651,53 @@ const handleSubmit = async () => {
           const res = await $fetch(
             `/api/unsplash?query=${encodeURIComponent(item.name)}`
           );
-          if (res?.image) {
-            item.photo = res.image;
-          } else {
-            item.photo = null;
-          }
-        } catch (e) {
-          console.error(`Gagal memuat gambar untuk ${item.name}:`, e);
+          item.photo = res?.image ?? null;
+        } catch {
           item.photo = null;
         }
       }
     }
-
     return newTrip;
   };
 
-  try {
-    const res = await generateTrip(payload);
-    emit("doneGenerate");
-    const tripData = res?.data ?? res;
-    const enrichedTrip = await enrichTripWithPhotos(tripData);
-    localStorage.setItem("tripResponse", JSON.stringify(enrichedTrip));
-    router.push("/trip-management/create");
-  } catch (error) {
-    console.error(error);
-    toastStore.handleShowToast({
-      isShow: true,
-      message: "Failed to generate itinerary",
-      type: "error",
-      timer: 3000,
-    });
-  } finally {
-    isSubmitting.value = false;
-  }
+  const tryGenerate = async (attempt = 1) => {
+    try {
+      const res = await generateTrip(payload);
+      emit("doneGenerate");
+      const tripData = res?.data ?? res;
+      const enrichedTrip = await enrichTripWithPhotos(tripData);
+      localStorage.setItem("tripResponse", JSON.stringify(enrichedTrip));
+      router.push("/trip-management/create");
+    } catch (error) {
+      console.error(`Generate trip failed (attempt ${attempt}):`, error);
+
+      toastStore.handleShowToast({
+        isShow: true,
+        message: `Failed to generate itinerary (attempt ${attempt})`,
+        type: "error",
+        timer: 3000,
+      });
+
+      emit("doneGenerate");
+
+      if (attempt < 3) {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        emit("openGenerate");
+        await tryGenerate(attempt + 1);
+      } else {
+        toastStore.handleShowToast({
+          isShow: true,
+          message: "All retry attempts failed. Please try again later.",
+          type: "error",
+          timer: 4000,
+        });
+      }
+    } finally {
+      isSubmitting.value = false;
+    }
+  };
+
+  await tryGenerate(1);
 };
 
 const fetchCities = async (query, targetRef) => {

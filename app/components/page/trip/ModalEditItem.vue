@@ -27,35 +27,57 @@
 
             <div>
               <div class="flex items-center gap-2 mb-2">
-                <UiIcon :icon="Beach02Icon" size="20" v-if="type === 'hotel'" />
                 <UiIcon
                   :icon="BedDoubleIcon"
                   size="20"
-                  v-if="type === 'akomodasi'"
+                  v-if="form.type === 'Accommodation'"
                 />
                 <UiIcon
                   :icon="Airplane01Icon"
                   size="20"
-                  v-if="type === 'transportasi'"
+                  v-if="form.type === 'Transport'"
                 />
                 <UiIcon
                   :icon="ServingFoodIcon"
                   size="20"
-                  v-if="type === 'makanan'"
+                  v-if="form.type === 'Food & Drink'"
                 />
                 <UiIcon
                   :icon="BeachIcon"
                   size="20"
-                  v-if="type === 'tempat wisata'"
+                  v-if="form.type === 'Attraction'"
                 />
 
-                <h1 class="headline-s font-bold text-xl">{{ form.name }}</h1>
+                <h1 class="headline-s font-bold text-lg">{{ form.name }}</h1>
+              </div>
+              <div class="text-inverse-surface font-medium flex gap-2">
+                <UiIcon :icon="Location01Icon" size="20" />
+                {{ form.address }}
               </div>
             </div>
           </div>
         </div>
-
+        <div class="grid grid-cols-2 gap-3">
+          <UiInputDate
+            v-model="form.date"
+            label="Date"
+            class="w-full"
+            :error="errors.date"
+            :disabled="true"
+          />
+          <UiInput
+            v-model="form.priceText"
+            label="Budget"
+            :prefix="'Rp'"
+            type="number"
+            inputmode="numeric"
+            placeholder="0"
+            :error="errors.priceText"
+          />
+        </div>
         <div class="space-y-4">
+          <div></div>
+
           <div>
             <label class="text-sm font-semibold mb-1 block">Name</label>
             <input
@@ -68,29 +90,39 @@
             </p>
           </div>
 
-          <div>
-            <label class="text-sm font-semibold mb-1 block">Time</label>
-            <input
-              v-model="form.timeText"
-              type="text"
-              placeholder="e.g. 09:00-11:00"
-              class="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
-            />
-            <p v-if="errors.timeText" class="text-red-500 text-xs mt-1">
-              {{ errors.timeText }}
-            </p>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-sm font-semibold mb-1 block">Start Time</label>
+              <input
+                v-model="form.startTime"
+                type="time"
+                class="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+              <p v-if="errors.startTime" class="text-red-500 text-xs mt-1">
+                {{ errors.startTime }}
+              </p>
+            </div>
+            <div>
+              <label class="text-sm font-semibold mb-1 block">End Time</label>
+              <input
+                v-model="form.endTime"
+                type="time"
+                class="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+              <p v-if="errors.endTime" class="text-red-500 text-xs mt-1">
+                {{ errors.endTime }}
+              </p>
+            </div>
           </div>
 
           <div>
-            <label class="text-sm font-semibold mb-1 block">Budget</label>
-            <input
-              v-model.number="form.priceText"
-              type="number"
-              class="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
-            />
-            <p v-if="errors.priceText" class="text-red-500 text-xs mt-1">
-              {{ errors.priceText }}
-            </p>
+            <label class="text-sm font-semibold mb-1 block">Notes</label>
+            <textarea
+              v-model="form.notes"
+              rows="3"
+              placeholder="Add more details..."
+              class="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+            ></textarea>
           </div>
         </div>
 
@@ -108,7 +140,14 @@
 </template>
 
 <script setup>
-import { reactive, watch } from "vue";
+import { reactive, watch, ref, watchEffect } from "vue";
+import {
+  Location01Icon,
+  BedDoubleIcon,
+  BeachIcon,
+  ServingFoodIcon,
+  Airplane01Icon,
+} from "@hugeicons/core-free-icons";
 
 const props = defineProps({
   show: Boolean,
@@ -117,19 +156,24 @@ const props = defineProps({
 
 const emit = defineEmits(["close", "save"]);
 const resolvedThumbnail = ref("");
+const itineraryActiveTab = useState("itineraryActiveTab");
 
 const form = reactive({
   name: "",
-  timeText: "",
+  startTime: "",
+  endTime: "",
   priceText: 0,
   type: "",
+  address: "",
+  notes: "",
+  date: "",
 });
 
 const errors = reactive({
   name: "",
-  timeText: "",
+  startTime: "",
+  endTime: "",
   priceText: "",
-  type: "",
 });
 
 watch(
@@ -137,15 +181,29 @@ watch(
   (val) => {
     if (val) {
       form.name = val.name || "";
-      form.timeText = val.time || "";
       form.priceText = val.cost_estimate || 0;
-      form.type = val.type || "";
+      form.type = val.category || "";
+      form.address = val.address || "";
+      form.notes = val.notes || "";
+      form.date = itineraryActiveTab.value
+        ? new Date(itineraryActiveTab.value)
+        : "";
+
+      if (val.time) {
+        const [start, end] = val.time.split("-").map((t) => t.trim());
+        form.startTime = start || "";
+        form.endTime = end || "";
+      } else {
+        form.startTime = "";
+        form.endTime = "";
+      }
     }
   },
   { immediate: true }
 );
 
 watchEffect(async () => {
+  if (!props.item?.name) return;
   try {
     const res = await $fetch(
       `/api/unsplash?query=${encodeURIComponent(props.item.name)}`
@@ -161,10 +219,11 @@ watchEffect(async () => {
 const validate = () => {
   let isValid = true;
   errors.name = form.name ? "" : "Name tidak boleh kosong";
-  errors.timeText = form.timeText ? "" : "Time tidak boleh kosong";
+  errors.startTime = form.startTime ? "" : "Start time wajib diisi";
+  errors.endTime = form.endTime ? "" : "End time wajib diisi";
   errors.priceText = form.priceText > 0 ? "" : "Price harus lebih dari 0";
 
-  if (errors.name || errors.timeText || errors.priceText) {
+  if (errors.name || errors.startTime || errors.endTime || errors.priceText) {
     isValid = false;
   }
 
@@ -173,6 +232,13 @@ const validate = () => {
 
 const handleSubmit = () => {
   if (!validate()) return;
-  emit("save", { ...form, uuid: props.item?.uuid });
+
+  const timeText = `${form.startTime} - ${form.endTime}`;
+
+  emit("save", {
+    ...form,
+    timeText,
+    uuid: props.item?.uuid,
+  });
 };
 </script>

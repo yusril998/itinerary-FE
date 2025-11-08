@@ -1,7 +1,7 @@
 <template>
   <section class="grid grid-cols-1">
     <div
-      class="bg-black opacity-30 inset-0 left-[240px] absolute pointer-events-none"
+      class="bg-black opacity-30 inset-0 -left-[30px] top-0 fixed pointer-events-none"
       v-if="selectedPlace"
     ></div>
     <CardTimelineDestination
@@ -116,6 +116,7 @@ const handleSaveEdit = (updated) => {
       target.name = updated.name;
       target.time = updated.timeText;
       target.cost_estimate = updated.priceText;
+      target.notes = updated.notes;
       break;
     }
   }
@@ -131,6 +132,7 @@ const handleSaveEdit = (updated) => {
       name: updated.name,
       time: updated.timeText,
       cost_estimate: updated.priceText,
+      notes: updated.notes,
     };
   }
 
