@@ -380,7 +380,7 @@ const destinationDaylist = ref([
   { label: "5 destinations", value: "5" },
 ]);
 const eatDaylist = ref([
-  { label: "1 times", value: "1" },
+  { label: "1 time", value: "1" },
   { label: "2 times", value: "2" },
   { label: "3 times", value: "3" },
 ]);
@@ -579,22 +579,72 @@ const validateForm = () => {
   return isValid;
 };
 
-const handleNext = () => {
-  if (stepTab.value === 1) {
-    if (
-      !tripName.value.trim() ||
-      !departure.value.trim() ||
-      !startingPoint.value.trim()
-    ) {
-      toastStore.handleShowToast({
-        isShow: true,
-        message: "Please fill in Trip Name, Departure, and Starting Point",
-        type: "error",
-        timer: 3000,
-      });
-      return;
+const validateStep = (step) => {
+  let isValid = true;
+
+  // Reset error hanya untuk field di step ini
+  if (step === 1) {
+    errors.value.tripName = "";
+    errors.value.departure = "";
+    errors.value.startingPoint = "";
+
+    if (!tripName.value.trim()) {
+      errors.value.tripName = "Trip name is required";
+      isValid = false;
+    }
+
+    if (!departure.value.trim()) {
+      errors.value.departure = "Departure location is required";
+      isValid = false;
+    }
+
+    if (!startingPoint.value.trim()) {
+      errors.value.startingPoint = "Starting point is required";
+      isValid = false;
     }
   }
+
+  if (step === 2) {
+    errors.value.destination = "";
+    errors.value.startDate = "";
+    errors.value.endDate = "";
+    errors.value.who = "";
+    errors.value.budget = "";
+
+    if (!destination.value.trim()) {
+      errors.value.destination = "Destination is required";
+      isValid = false;
+    }
+
+    if (!startDate.value) {
+      errors.value.startDate = "Start date is required";
+      isValid = false;
+    }
+
+    if (!endDate.value) {
+      errors.value.endDate = "End date is required";
+      isValid = false;
+    }
+
+    if (!single.value) {
+      errors.value.who = "Please select who";
+      isValid = false;
+    }
+
+    if (!budget.value || Number(budget.value) <= 0) {
+      errors.value.budget = "Please enter a valid budget";
+      isValid = false;
+    }
+  }
+
+  return isValid;
+};
+
+const handleNext = () => {
+  if (!validateStep(stepTab.value)) {
+    return;
+  }
+
   stepTab.value = stepTab.value + 1;
 };
 
