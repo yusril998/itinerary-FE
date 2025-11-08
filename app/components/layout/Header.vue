@@ -3,9 +3,15 @@
     class="flex items-center justify-between p-5 border-b border-[#E5E6E6] bg-white relative"
   >
     <!-- Judul halaman -->
+
     <h1
-      class="text-[14px] font-montserrat md:text-[20px] font-semibold capitalize"
+      class="text-[14px] font-montserrat md:text-[20px] font-semibold capitalize flex items-center gap-3"
     >
+      <span iv v-if="backLink" class="flex-none">
+        <NuxtLink :to="backLink">
+          <UiIcon :icon="ArrowLeft01Icon" size="24" />
+        </NuxtLink>
+      </span>
       {{ title }}
     </h1>
 
@@ -168,6 +174,7 @@ import {
   Shield02Icon,
   File01Icon,
   Logout02Icon,
+  ArrowLeft01Icon,
 } from "@hugeicons/core-free-icons";
 
 const auth = useAuth();
@@ -183,6 +190,10 @@ const startCase = (s = "") =>
 
 const title = computed(() => {
   return route.meta?.headerTitle || startCase(String(route.name || ""));
+});
+
+const backLink = computed(() => {
+  return route.meta?.backLink || "";
 });
 
 function logout() {

@@ -71,7 +71,7 @@
       </p>
     </div>
 
-    <div class="sticky top-0 h-fit">
+    <div class="fixed top-[86px] h-fit right-0">
       <Map :locations="mapLocations" />
     </div>
   </section>
@@ -102,6 +102,7 @@ import {
 definePageMeta({
   layout: "dashboard",
   headerTitle: "Detail Itinerary",
+  backLink: "/trip-management",
 });
 
 const active = ref(0);
