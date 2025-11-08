@@ -11,7 +11,12 @@
 
     <!-- Trigger (read-only input) -->
     <div
-      class="flex items-center rounded-lg border border-outline bg-white h-[48px] px-5"
+      class="flex items-center rounded-lg border border-outline h-[48px] px-5"
+      :class="
+        props.disabled
+          ? 'bg-gray-100 cursor-not-allowed opacity-60'
+          : 'bg-white'
+      "
     >
       <input
         :id="inputId"
@@ -21,12 +26,13 @@
         :value="inputText"
         readonly
         @click="toggle"
-        @focus="open = true"
+        @focus="if (!props.disabled) open = true;"
         @keydown.enter.prevent="toggle"
         @keydown.space.prevent="toggle"
         :aria-haspopup="'dialog'"
         :aria-expanded="open ? 'true' : 'false'"
       />
+
       <button
         type="button"
         class="shrink-0 rounded-md p-1 hover:bg-black/5"
@@ -165,6 +171,7 @@ const props = defineProps({
   placeholder: { type: String, default: "dd/mm/yyyy" },
   label: { type: String, default: "" },
   id: { type: String, default: undefined }, // optional: custom id
+  disabled: { type: Boolean, default: false },
 });
 const emit = defineEmits(["update:modelValue"]);
 
@@ -250,6 +257,7 @@ function setPanelTo(d) {
 }
 
 function toggle() {
+  if (props.disabled) return;
   open.value = !open.value;
   mode.value = "date";
 }

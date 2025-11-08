@@ -146,6 +146,7 @@ const openModalGenerate = ref(false);
 const isGenerateDone = ref(false);
 const openModalAddItinerary = ref(false);
 const { generateTrip } = useGenerateItinerary();
+const itineraryActiveTab = useState("itineraryActiveTab", () => "");
 
 watch(
   trip,
@@ -249,6 +250,8 @@ onMounted(() => {
   if (storedTrip) {
     trip.value = JSON.parse(storedTrip);
     tabs.value = trip.value.days.map((d) => ({ label: d.day }));
+    const defaultDate = trip.value.days[0].date;
+    itineraryActiveTab.value = defaultDate;
 
     locations.value = trip.value.days.flatMap((day) =>
       day.items.map((item) => ({

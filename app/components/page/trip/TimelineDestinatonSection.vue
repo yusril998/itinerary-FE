@@ -116,6 +116,7 @@ const handleSaveEdit = (updated) => {
       target.name = updated.name;
       target.time = updated.timeText;
       target.cost_estimate = updated.priceText;
+      target.notes = updated.notes;
       break;
     }
   }
@@ -131,6 +132,7 @@ const handleSaveEdit = (updated) => {
       name: updated.name,
       time: updated.timeText,
       cost_estimate: updated.priceText,
+      notes: updated.notes,
     };
   }
 
