@@ -1,7 +1,7 @@
 <template>
   <section class="grid grid-cols-1">
     <div
-      class="bg-black opacity-30 inset-0 left-[240px] absolute pointer-events-none"
+      class="bg-black opacity-30 inset-0 -left-[30px] top-0 fixed pointer-events-none"
       v-if="selectedPlace"
     ></div>
     <CardTimelineDestination

@@ -85,68 +85,12 @@
       />
     </div>
 
-    <UiModal
+    <PageTripModalAddItinerary
       v-model="openModalAddItinerary"
-      title="Add Itinerary"
-      :isFooter="false"
-    >
-      <div class="px-8 pb-8 space-y-5 min-w-2xl">
-        <Category
-          :categories="getCategoriesModal"
-          v-model:activeCategory="activeCategoryModal"
-        />
-
-        <div class="flex gap-3">
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="Search itinerary location..."
-            class="flex-1 border border-outline rounded-lg px-4 py-2 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
-            @keyup.enter="handleSearchRecommendation"
-          />
-        </div>
-
-        <div
-          v-if="searchResults.length"
-          class="space-y-2 max-h-64 overflow-y-auto"
-        >
-          <div
-            v-for="(item, index) in searchResults"
-            :key="item.uuid"
-            @click="selectedRecommendation = item"
-            :class="[
-              'p-3 border rounded-lg cursor-pointer transition',
-              selectedRecommendation?.uuid === item.uuid
-                ? 'border-primary bg-primary text-white'
-                : 'border-outline hover:border-primary',
-            ]"
-          >
-            <p class="font-medium">{{ item.name }}</p>
-            <p class="text-sm opacity-80">{{ item.address }}</p>
-            <p class="text-xs opacity-70">{{ item.cost }}</p>
-          </div>
-        </div>
-
-        <div v-else-if="isSearching" class="text-on-surface-variant">
-          Searching recommendations...
-        </div>
-        <div
-          v-else-if="!isSearching && searchQuery && !searchResults.length"
-          class="text-on-surface-variant"
-        >
-          No results found.
-        </div>
-
-        <div class="pt-4 flex justify-center">
-          <UiButton
-            :disabled="!selectedRecommendation"
-            button-type="black"
-            text="Add to itinerary"
-            @click="handleAddItinerary"
-          />
-        </div>
-      </div>
-    </UiModal>
+      :trip="trip"
+      :activeDayIndex="active"
+      @add-itinerary="handleAddItinerary"
+    />
 
     <div class="fixed top-[86px] h-fit right-0">
       <Map :locations="locations" />
@@ -193,8 +137,7 @@ const active = ref(0);
 const trip = ref(null);
 const tabs = ref([]);
 const activeCategory = ref("Itinerary");
-const activeCategoryModal = ref("akomodasi");
-const { saveItinerary, loading, isSuccess, isError } = useItinerary();
+const { saveItinerary, loading, isSuccess } = useItinerary();
 const router = useRouter();
 const toastStore = useToastStore();
 const locations = ref([]);
@@ -202,11 +145,7 @@ const isSubmitting = ref(false);
 const openModalGenerate = ref(false);
 const isGenerateDone = ref(false);
 const openModalAddItinerary = ref(false);
-const searchQuery = ref("");
-const isSearching = ref(false);
-const searchResults = ref([]);
-const selectedRecommendation = ref(null);
-const { generateTrip, searchRecommendation } = useGenerateItinerary();
+const { generateTrip } = useGenerateItinerary();
 
 watch(
   trip,
@@ -272,57 +211,21 @@ const handleRegenerate = async () => {
   }
 };
 
-const handleSearchRecommendation = async () => {
-  if (!searchQuery.value) {
-    toastStore.handleShowToast({
-      isShow: true,
-      message: "Please enter a location name.",
-      type: "warning",
-      timer: 2000,
-    });
-    return;
-  }
-
-  try {
-    isSearching.value = true;
-    searchResults.value = [];
-
-    const res = await searchRecommendation(searchQuery.value);
-    searchResults.value = res?.data ?? res ?? [];
-
-    if (!searchResults.value.length) {
-      toastStore.handleShowToast({
-        isShow: true,
-        message: "No recommendations found.",
-        type: "info",
-        timer: 2500,
-      });
-    }
-  } catch (err) {
-    console.error(err);
-  } finally {
-    isSearching.value = false;
-  }
-};
-
-const handleAddItinerary = () => {
-  if (!selectedRecommendation.value || !trip.value) return;
+const handleAddItinerary = ({ recommendation, category }) => {
+  if (!recommendation || !trip.value) return;
 
   const targetDay = trip.value.days?.[active.value || 0];
   if (!targetDay) return;
 
   const newItem = {
-    day_id: targetDay.items?.[0]?.day_id || crypto.randomUUID(),
-    name: selectedRecommendation.value.name,
-    title: selectedRecommendation.value.name,
-    category: activeCategoryModal.value,
-    address: selectedRecommendation.value.address,
-    cost_estimate:
-      parseInt(selectedRecommendation.value.cost.replace(/[^\d]/g, "")) || 0,
+    uuid: targetDay.items?.[0]?.day_id || crypto.randomUUID(),
+    name: recommendation.name,
+    title: recommendation.name,
+    category,
+    address: recommendation.address,
+    cost_estimate: recommendation.cost_estimate || 0,
     google_maps_url: `https://www.google.com/maps?q=${encodeURIComponent(
-      selectedRecommendation.value.name +
-        " " +
-        selectedRecommendation.value.address
+      recommendation.name + " " + recommendation.address
     )}`,
     lat: 0,
     lon: 0,
@@ -335,15 +238,10 @@ const handleAddItinerary = () => {
 
   toastStore.handleShowToast({
     isShow: true,
-    message: `${selectedRecommendation.value.name} added to itinerary.`,
+    message: `${recommendation.name} added to itinerary.`,
     type: "success",
     timer: 2500,
   });
-
-  openModalAddItinerary.value = false;
-  selectedRecommendation.value = null;
-  searchResults.value = [];
-  searchQuery.value = "";
 };
 
 onMounted(() => {
@@ -379,13 +277,6 @@ const getCategories = () => {
   const unique = [...new Set(items.map((item) => item.category))];
   return ["Itinerary", ...unique];
 };
-
-const getCategoriesModal = [
-  "akomodasi",
-  "transportasi",
-  "makanan",
-  "tempat wisata",
-];
 
 const filteredItems = computed(() => {
   if (!trip.value?.days?.length) return [];
