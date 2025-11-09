@@ -219,20 +219,22 @@ const handleAddItinerary = ({ recommendation, category }) => {
   if (!targetDay) return;
 
   const newItem = {
-    uuid: targetDay.items?.[0]?.day_id || crypto.randomUUID(),
-    name: recommendation.name,
-    title: recommendation.name,
-    category,
     address: recommendation.address,
+    address_detail: recommendation.address,
+    category,
     cost_estimate: recommendation.cost_estimate || 0,
+    distance_km: "0",
     google_maps_url: `https://www.google.com/maps?q=${encodeURIComponent(
       recommendation.name + " " + recommendation.address
     )}`,
-    lat: 0,
-    lon: 0,
+    lat: "0",
+    lon: "0",
+    name: recommendation.name,
     notes: "-",
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    photo: "",
+    time: "",
+    title: recommendation.name,
+    uuid: targetDay.items?.[0]?.day_id || crypto.randomUUID(),
   };
 
   targetDay.items = [...(targetDay.items || []), newItem];
