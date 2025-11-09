@@ -1,62 +1,62 @@
 <template>
-  <section class="bg-white w-full rounded-3xl overflow-y-visible p-6">
-    <div class="flex items-center justify-between mb-7">
-      <h1 class="heading-xs font-semibold">Personal Information</h1>
-      <UiButton
-        @click="editUser"
-        buttonType="primary-none"
-        text="Edit"
-        iconPosition="left"
-        :icon="Edit02Icon"
-      />
-    </div>
-    <div class="grid grid-cols-2 gap-6">
-      <UiInput
-        label="First Name"
-        v-model="firstname"
-        :error="errors.firstname"
-        placeholder="First name"
-      />
-      <UiInput
-        label="Last Name"
-        :error="errors.lastname"
-        v-model="lastname"
-        placeholder="Last name"
-      />
-      <UiInput
-        label="Email"
-        :error="errors.email"
-        v-model="email"
-        placeholder="Enter your email"
-      />
-      <UiInput
-        type="date"
-        v-model="dob"
-        label="Date of Birth"
-        class="w-full"
-        :error="errors.dob"
-      />
-      <UiDropdown
-        v-model="gender"
-        :options="list"
-        :searchable="false"
-        :error="errors.gender"
-        label="Gender"
-        :errors="errors.gender"
-        placeholder="Select Gender"
-      />
-      <UiInput
-        label="Phone Number"
-        v-model="phone"
-        :error="errors.phone"
-        placeholder="Enter your phone number"
-      />
-      <div class="col-span-2">
+  <section class="bg-white w-full rounded-3xl overflow-y-visible">
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-7">
+        <h1 class="heading-xs font-semibold">Personal Information</h1>
+      </div>
+      <div class="grid grid-cols-2 gap-6">
         <UiInput
-          label="Address"
-          v-model="address"
-          placeholder="Enter your address"
+          label="First Name"
+          v-model="firstname"
+          :error="errors.firstname"
+          placeholder="First name"
         />
+        <UiInput
+          label="Last Name"
+          :error="errors.lastname"
+          v-model="lastname"
+          placeholder="Last name"
+        />
+
+        <UiDropdown
+          v-model="gender"
+          :options="list"
+          :searchable="false"
+          :error="errors.gender"
+          label="Gender"
+          :errors="errors.gender"
+          placeholder="Select Gender"
+        />
+        <UiInputPhone
+          label="Phone Number"
+          v-model="phone"
+          placeholder="812-3456-7890"
+          default-country="ID"
+          :error="errors.phone"
+          @countryChange="handleCountryChange"
+        />
+
+        <UiInput
+          label="Email"
+          :error="errors.email"
+          :disabled="true"
+          v-model="email"
+          placeholder="Enter your email"
+        />
+        <UiInput
+          type="date"
+          v-model="dob"
+          label="Date of Birth"
+          class="w-full"
+          :error="errors.dob"
+        />
+        <div class="col-span-2">
+          <UiInput
+            label="Address"
+            v-model="address"
+            placeholder="Enter your address"
+          />
+        </div>
       </div>
     </div>
   </section>
@@ -78,6 +78,15 @@ const {
   editUser,
   errors,
 } = useUser();
+
+const isConfirmModal = ref(false);
+
+const selectedCountry = ref(null);
+
+function handleCountryChange(country) {
+  selectedCountry.value = country;
+  console.log("Negara dipilih:", country);
+}
 
 const list = ref([
   { label: "Male", value: "male" },

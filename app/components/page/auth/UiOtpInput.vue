@@ -8,10 +8,18 @@
       type="text"
       maxlength="1"
       inputmode="numeric"
-      class="w-12 h-14 text-center text-xl font-semibold bg-surface-tint rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+      @focus="focusedIndex = index"
+      @blur="focusedIndex = null"
       @input="onInput(index, $event)"
       @keydown.backspace="onBackspace(index, $event)"
       @paste="onPaste($event)"
+      :class="[
+        'w-12 h-14 text-center text-xl font-semibold rounded-lg transition-all duration-200',
+        'bg-surface-tint outline-none ring-0 border-2',
+        focusedIndex === index
+          ? 'border-primary ring-2 ring-primary/30'
+          : 'border-transparent focus:ring-0',
+      ]"
     />
   </div>
 </template>
@@ -30,6 +38,7 @@ const emit = defineEmits(["update:modelValue"]);
 
 const otp = ref(["", "", "", "", ""]);
 const inputs = ref([]);
+const focusedIndex = ref(null);
 
 watch(
   () => props.modelValue,

@@ -14,6 +14,10 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  label: {
+    type: String,
+    default: "",
+  },
   error: {
     // boolean | string
     default: false,
@@ -28,13 +32,13 @@ const props = defineProps({
     type: Array,
     default: () => [
       { code: "ID", dial: "+62" },
-      { code: "SG", dial: "+65" },
-      { code: "MY", dial: "+60" },
-      { code: "TH", dial: "+66" },
-      { code: "PH", dial: "+63" },
-      { code: "VN", dial: "+84" },
-      { code: "US", dial: "+1" },
-      { code: "GB", dial: "+44" },
+      // { code: "SG", dial: "+65" },
+      // { code: "MY", dial: "+60" },
+      // { code: "TH", dial: "+66" },
+      // { code: "PH", dial: "+63" },
+      // { code: "VN", dial: "+84" },
+      // { code: "US", dial: "+1" },
+      // { code: "GB", dial: "+44" },
     ],
     validator: (arr) =>
       Array.isArray(arr) &&
@@ -88,13 +92,13 @@ function onInput(e) {
 }
 
 const paddings = computed(() =>
-  props.size === "sm" ? "h-10 px-3 text-sm" : "h-12 px-4 text-base"
+  props.size === "sm" ? "h-10 px-3 text-sm" : "h-12 px-4 text-s"
 );
 
 const border = computed(() => {
   if (props.disabled) return "border-outline";
   if (props.error) return "border-red-400 focus-within:border-red-500";
-  return "border-neutral-300 focus-within:border-neutral-900";
+  return "border-neutral-200 focus-within:border-neutral-900";
 });
 
 const open = ref(false);
@@ -110,9 +114,15 @@ function selectCountry(c) {
 
 <template>
   <div class="w-full relative" v-click-outside="() => (open = false)">
+    <span
+      v-if="label"
+      class="mb-[3px] block text-s-bold text-on-surface font-semibold"
+    >
+      {{ label }}
+    </span>
     <div
       :class="[
-        'flex items-center rounded-xl border transition bg-white disabled:bg-surface-tint',
+        'flex items-center rounded-lg border transition bg-white disabled:bg-surface-tint',
         paddings,
         border,
       ]"
@@ -159,7 +169,7 @@ function selectCountry(c) {
     <!-- Dropdown list -->
     <ul
       v-if="open"
-      class="absolute z-10 mt-1 max-h-48 overflow-auto w-40 bg-white border border-neutral-200 rounded-lg shadow-lg"
+      class="absolute z-10 mt-1 max-h-48 overflow-auto w-40 bg-white border border-outline rounded-lg shadow-lg"
     >
       <li
         v-for="c in countries"
