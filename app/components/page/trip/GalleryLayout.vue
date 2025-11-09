@@ -1,6 +1,6 @@
 <template>
   <div class="mb-4">
-    <div v-if="images.length === 6" class="flex flex-col gap-1">
+    <div v-if="images.length === 6" class="flex flex-col gap-2">
       <div class="flex gap-2 h-[160px]">
         <img :src="images[0]" class="w-[25%] object-cover rounded-tl-[24px]" />
         <img :src="images[1]" class="w-[50%] object-cover" />
@@ -13,7 +13,7 @@
       </div>
     </div>
 
-    <div v-else-if="images.length === 5" class="flex flex-col gap-1">
+    <div v-else-if="images.length === 5" class="flex flex-col gap-2">
       <div class="flex gap-1 h-[160px]">
         <img :src="images[0]" class="w-[25%] object-cover rounded-tl-[24px]" />
         <img :src="images[1]" class="w-[50%] object-cover" />
