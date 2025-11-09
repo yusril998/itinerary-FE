@@ -41,7 +41,7 @@
 
           <GalleryLayout :images="data.images" />
 
-          <h2 class="text-2xl font-semibold mb-4 mt-8">{{ data.name }}</h2>
+          <h2 class="text-2xl font-semibold mb-4 mt-8">{{ item.name }}</h2>
 
           <div class="flex gap-4 items-center mb-6">
             <span class="flex gap-2">
@@ -50,20 +50,34 @@
             </span>
             <span class="text-inverse-surface">45k reviews</span>
             <span class="text-inverse-surface flex gap-2">
-              <UiIcon :icon="BedDoubleIcon" size="20" />
-              <span>Hotel</span>
+              <UiIcon
+                :icon="BedDoubleIcon"
+                size="20"
+                v-if="item.category === 'Accommodation'"
+              />
+              <UiIcon
+                :icon="Car01Icon"
+                size="20"
+                v-if="item.category === 'Transport'"
+              />
+              <UiIcon
+                :icon="Dish02Icon"
+                size="20"
+                v-if="item.category === 'Food & Drink'"
+              />
+              <UiIcon
+                :icon="BeachIcon"
+                size="20"
+                v-if="item.category === 'Attraction'"
+              />
+              <span>{{ displayCategoryName(item.category) }}</span>
             </span>
           </div>
 
           <UiTabs :tabs="tabs" v-model="activeTab" />
 
           <p class="text-gray-700 leading-relaxed mt-5 mb-8">
-            Mercure Kuta Bali is a 4-star hotel situated directly across from
-            the renowned Kuta Beach in Bali, Indonesia. The hotel features 130
-            air-conditioned rooms, each equipped with modern amenities such as
-            flat-screen TVs, minibars, and private balconies or terraces. Guests
-            can enjoy a rooftop infinity pool offering panoramic ocean views, as
-            well as a spa provi...
+            {{ item.notes }}
           </p>
 
           <div class="grid grid-cols-2 font-semibold gap-5 mb-8">
@@ -136,6 +150,9 @@ import {
   Clock01Icon,
   CallIcon,
   Location01Icon,
+  Car01Icon,
+  Dish02Icon,
+  BeachIcon,
 } from "@hugeicons/core-free-icons";
 
 const props = defineProps({
@@ -144,6 +161,7 @@ const props = defineProps({
   description: String,
   lon: Number,
   lat: Number,
+  item: Object,
 });
 const emit = defineEmits(["close"]);
 const close = () => emit("close");
@@ -152,6 +170,13 @@ const data = ref(null);
 const loading = ref(false);
 const activeTab = ref(0);
 const tabs = ref([{ label: "Overview" }, { label: "Weather" }]);
+
+const displayCategoryName = (category) => {
+  const map = {
+    Accommodation: "Hotel",
+  };
+  return map[category] || category;
+};
 
 watch(
   () => props.name,

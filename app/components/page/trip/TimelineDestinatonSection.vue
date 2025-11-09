@@ -17,7 +17,7 @@
       :order="index"
       :distance-km="item.distance_km"
       :google-maps-url="item.google_maps_url"
-      @click="openDetail(item.name, item.description, item.lon, item.lat)"
+      @click="openDetail(item)"
       @edit="openEdit(item)"
       @delete="handleDelete(item.uuid)"
       class="cursor-pointer"
@@ -29,6 +29,7 @@
       :description="selectedDescription"
       :lon="selectedLon"
       :lat="selectedLat"
+      :item="viewedItem"
       @close="selectedPlace = null"
     />
 
@@ -62,12 +63,14 @@ const selectedLon = ref(null);
 const selectedLat = ref(null);
 const showEditModal = ref(false);
 const selectedItem = ref(null);
+const viewedItem = ref(null);
 
-const openDetail = (name, description, lon, lat) => {
-  selectedPlace.value = name;
-  selectedDescription.value = description;
-  selectedLon.value = lon;
-  selectedLat.value = lat;
+const openDetail = (item) => {
+  selectedPlace.value = item.name;
+  selectedDescription.value = item.description;
+  selectedLon.value = item.lon;
+  selectedLat.value = item.lat;
+  viewedItem.value = item;
 };
 
 const handleDelete = (uuid) => {

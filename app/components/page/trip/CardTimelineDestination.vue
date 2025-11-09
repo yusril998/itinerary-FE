@@ -39,15 +39,26 @@
 
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <UiIcon :icon="Beach02Icon" size="20" v-if="type === 'hotel'" />
-          <UiIcon :icon="BedDoubleIcon" size="20" v-if="type === 'akomodasi'" />
+          <UiIcon
+            :icon="Hotel02Icon"
+            size="20"
+            v-if="type === 'Accommodation'"
+          />
           <UiIcon
             :icon="Airplane01Icon"
             size="20"
-            v-if="type === 'transportasi'"
+            v-if="type === 'Transport'"
           />
-          <UiIcon :icon="ServingFoodIcon" size="20" v-if="type === 'makanan'" />
-          <UiIcon :icon="BeachIcon" size="20" v-if="type === 'tempat wisata'" />
+          <UiIcon
+            :icon="ServingFoodIcon"
+            size="20"
+            v-if="type === 'Food & Drink'"
+          />
+          <UiIcon
+            :icon="BeachIcon"
+            size="20"
+            v-if="type === 'Attraction' || type === 'Cultural'"
+          />
 
           <h1 class="headline-s font-bold text-xl">{{ name }}</h1>
         </div>
@@ -102,6 +113,7 @@ import {
   Airplane01Icon,
   ServingFoodIcon,
   BeachIcon,
+  Hotel02Icon,
 } from "@hugeicons/core-free-icons";
 import DropdownFlowbite from "../../ui/DropdownFlowbite.vue";
 import { ref, watchEffect } from "vue";

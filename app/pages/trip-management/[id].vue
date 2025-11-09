@@ -112,6 +112,7 @@ const tabs = ref([]);
 const activeCategory = ref("Itinerary");
 const editingField = ref(null);
 const loading = ref(false);
+const itineraryActiveTab = useState("itineraryActiveTab", () => "");
 
 const { getItineraryById, updateItinerary, itinerary } = useItinerary();
 const toastStore = useToastStore();
@@ -132,13 +133,12 @@ watch(
   { deep: true }
 );
 
-const startEdit = (field) => {
-  editingField.value = field;
-};
-
-const saveField = (field) => {
-  editingField.value = null;
-};
+watch(active, (newIndex) => {
+  if (trip.value?.days?.[newIndex]) {
+    const selectedDate = trip.value.days[newIndex].date;
+    itineraryActiveTab.value = selectedDate?.split("T")[0];
+  }
+});
 
 const formatDateRange = (start, end) => {
   const startDate = new Date(start);
@@ -163,6 +163,9 @@ onMounted(async () => {
       formatted.end_date = formatted.end_date?.split("T")[0];
 
       trip.value = formatted;
+      const defaultDate = trip.value.days[0].date;
+      itineraryActiveTab.value = defaultDate?.split("T")[0];
+
       originalTrip.value = JSON.parse(JSON.stringify(formatted));
       localStorage.setItem("tripResponse", JSON.stringify(formatted));
     }

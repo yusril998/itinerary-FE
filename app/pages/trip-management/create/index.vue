@@ -158,6 +158,13 @@ watch(
   { deep: true }
 );
 
+watch(active, (newIndex) => {
+  if (trip.value?.days?.[newIndex]) {
+    const selectedDate = trip.value.days[newIndex].date;
+    itineraryActiveTab.value = selectedDate?.split("T")[0];
+  }
+});
+
 const handleSave = async () => {
   await saveItinerary();
   if (isSuccess.value) {
