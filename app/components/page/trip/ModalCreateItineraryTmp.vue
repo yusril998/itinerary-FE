@@ -330,7 +330,6 @@ const handleSubmit = async () => {
 };
 
 const fetchCities = async (query, targetRef) => {
-  console.log("oke");
   if (!query || query.length < 2) {
     return;
   }

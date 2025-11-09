@@ -47,7 +47,6 @@ export const useItinerary = () => {
 
     try {
       const res = await $api.get(`/itineraries/${id}`);
-      console.log(res);
       itinerary.value = res || null;
       isSuccess.value = true;
     } catch (e) {

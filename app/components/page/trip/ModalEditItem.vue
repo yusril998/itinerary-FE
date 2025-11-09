@@ -185,7 +185,6 @@ watch(
       form.type = val.category || "";
       form.address = val.address || "";
       form.notes = val.notes || "";
-      console.log(itineraryActiveTab.value);
       form.date = itineraryActiveTab.value
         ? new Date(itineraryActiveTab.value)
         : "";

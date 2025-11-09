@@ -20,7 +20,6 @@ import { onMounted } from "vue";
 import { useUser } from "../composables/useUser";
 
 const user = useUser();
-console.log(user);
 
 onMounted(() => {
   user.getMe();

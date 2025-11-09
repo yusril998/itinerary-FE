@@ -76,39 +76,50 @@
 
           <UiTabs :tabs="tabs" v-model="activeTab" />
 
-          <p class="text-gray-700 leading-relaxed mt-5 mb-8">
-            {{ item.notes }}
-          </p>
+          <div v-if="activeTab === 0">
+            <p class="text-gray-700 leading-relaxed mt-5 mb-8">
+              {{ item.notes }}
+            </p>
 
-          <div class="grid grid-cols-2 font-semibold gap-5 mb-8">
-            <div class="flex gap-2">
-              <UiIcon :icon="Globe02Icon" size="20" class="mt-[1px]" />
-              <div>
-                <div class="mb-1">Website</div>
-                <div class="font-light">www.mercurekutabali.com</div>
+            <div class="grid grid-cols-2 font-semibold gap-5 mb-8">
+              <div class="flex gap-2">
+                <UiIcon :icon="Globe02Icon" size="20" class="mt-[1px]" />
+                <div>
+                  <div class="mb-1">Website</div>
+                  <div class="font-light">www.mercurekutabali.com</div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <UiIcon :icon="Clock01Icon" size="20" class="mt-[1px]" />
+                <div>
+                  <div class="mb-1">Check in</div>
+                  <div class="font-light">2:00 PM</div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <UiIcon :icon="CallIcon" size="20" class="mt-[1px]" />
+                <div>
+                  <div class="mb-1">Phone</div>
+                  <div class="font-light">+0062361767411</div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <UiIcon :icon="Clock01Icon" size="20" class="mt-[1px]" />
+                <div>
+                  <div class="mb-1">Check out</div>
+                  <div class="font-light">12:00 PM</div>
+                </div>
               </div>
             </div>
-            <div class="flex gap-2">
-              <UiIcon :icon="Clock01Icon" size="20" class="mt-[1px]" />
-              <div>
-                <div class="mb-1">Check in</div>
-                <div class="font-light">2:00 PM</div>
-              </div>
-            </div>
-            <div class="flex gap-2">
-              <UiIcon :icon="CallIcon" size="20" class="mt-[1px]" />
-              <div>
-                <div class="mb-1">Phone</div>
-                <div class="font-light">+0062361767411</div>
-              </div>
-            </div>
-            <div class="flex gap-2">
-              <UiIcon :icon="Clock01Icon" size="20" class="mt-[1px]" />
-              <div>
-                <div class="mb-1">Check out</div>
-                <div class="font-light">12:00 PM</div>
-              </div>
-            </div>
+          </div>
+
+          <div v-if="activeTab === 1" class="py-5">
+            <PageTripWeatherSection
+              :weather="weather"
+              :weather-loading="weatherLoading"
+              :to-fahrenheit="toFahrenheit"
+              :weather-code-to-text="weatherCodeToText"
+            />
           </div>
 
           <hr class="border-gray-200" />
@@ -154,6 +165,7 @@ import {
   Dish02Icon,
   BeachIcon,
 } from "@hugeicons/core-free-icons";
+import { useWeather } from "@/composables/useWeather";
 
 const props = defineProps({
   show: Boolean,
@@ -170,6 +182,14 @@ const data = ref(null);
 const loading = ref(false);
 const activeTab = ref(0);
 const tabs = ref([{ label: "Overview" }, { label: "Weather" }]);
+
+const {
+  weather,
+  weatherLoading,
+  fetchWeather,
+  weatherCodeToText,
+  toFahrenheit,
+} = useWeather();
 
 const displayCategoryName = (category) => {
   const map = {
@@ -189,6 +209,7 @@ watch(
       });
       if (!error.value) {
         data.value = result.value;
+        if (props.lat && props.lon) await fetchWeather(props.lat, props.lon);
       } else {
         console.error("Fetch error:", error.value);
       }
@@ -199,6 +220,13 @@ watch(
     }
   },
   { immediate: true }
+);
+
+watch(
+  () => [props.lat, props.lon],
+  async ([lat, lon]) => {
+    if (lat && lon) await fetchWeather(lat, lon);
+  }
 );
 </script>
 
