@@ -154,10 +154,41 @@ export function useGenerateItinerary() {
     }
   };
 
+  const getDetailItinerary = async (payload) => {
+    try {
+      const res = await $api.post(
+        "https://ai.goitinerary.xyz/v2/detail-itinerary",
+        payload,
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken.value}`,
+            "Content-Type": "application/json",
+          },
+          timeout: 60000,
+        }
+      );
+
+      return res?.data ?? res;
+    } catch (err) {
+      console.error("Error fetching detail itinerary:", err);
+
+      toastStore.handleShowToast({
+        isShow: true,
+        message:
+          err?.response?._data?.message || "Gagal memuat detail itinerary.",
+        type: "error",
+        timer: 3000,
+      });
+
+      throw err;
+    }
+  };
+
   return {
     generateTrip,
     searchRecommendation,
     addRecommendationToTrip,
     getStartingPoints,
+    getDetailItinerary,
   };
 }
