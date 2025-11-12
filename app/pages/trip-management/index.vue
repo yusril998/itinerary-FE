@@ -37,8 +37,8 @@ const refreshItineraries = async () => {
 
 const tabList = [
   { label: "All Trips" },
-  { label: "Upcoming" },
-  { label: "History" },
+  // { label: "Upcoming" },
+  // { label: "History" },
 ];
 
 onMounted(async () => {
