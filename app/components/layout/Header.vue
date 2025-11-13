@@ -4,6 +4,15 @@
   >
     <!-- Judul halaman -->
 
+    <div class="flex items-center justify-between relative" v-if="isShowLogo">
+      <img
+        src="/images/icons/logo.webp"
+        class="transition-all duration-300 w-[175px]"
+        alt="Logo"
+        @click="$router.push('/')"
+      />
+    </div>
+
     <h1
       class="text-[14px] font-montserrat md:text-[20px] font-semibold capitalize flex items-center gap-3"
     >
@@ -180,6 +189,13 @@ import {
 const auth = useAuth();
 const user = useUserStore();
 const route = useRoute();
+
+const props = defineProps({
+  isShowLogo: {
+    type: Boolean,
+    default: false,
+  },
+});
 
 const open = ref(false);
 const toggle = () => (open.value = !open.value);
