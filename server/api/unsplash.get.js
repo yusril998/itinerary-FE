@@ -1,22 +1,12 @@
 import { defineEventHandler, getQuery } from "h3";
 import { useRuntimeConfig } from "#imports";
 
-interface UnsplashPhoto {
-  urls: { regular: string };
-  user: { name: string };
-  links: { html: string };
-}
-
-interface UnsplashResponse {
-  results: UnsplashPhoto[];
-}
-
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
   const UNSPLASH_ACCESS_KEY =
     config.UNSPLASH_ACCESS_KEY || config.public.UNSPLASH_ACCESS_KEY;
 
-  const { query } = getQuery(event) as { query?: string };
+  const { query } = getQuery(event);
 
   if (!query || typeof query !== "string") {
     return {
@@ -30,7 +20,7 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const res = await $fetch<UnsplashResponse>(
+    const res = await $fetch(
       `https://api.unsplash.com/search/photos?query=${encodeURIComponent(
         query
       )}&per_page=1&client_id=${UNSPLASH_ACCESS_KEY}`

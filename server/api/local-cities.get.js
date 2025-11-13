@@ -29,7 +29,7 @@ export default defineEventHandler(async (event) => {
     const json = await res.json();
 
     const formatted =
-      json?.data?.map((item: any) => ({
+      json?.data?.map((item) => ({
         id: item.id,
         name: item.lokasi?.replace(/^Kota\s+/i, "").trim() || item.lokasi,
         country: item.country_name_en || "Indonesia",
