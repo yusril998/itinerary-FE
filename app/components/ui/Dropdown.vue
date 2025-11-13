@@ -49,7 +49,6 @@
             selectedItems[0].label
           }}</span>
           <span v-else class="text-neutral-400">{{ placeholder }}</span>
-
         </template>
       </div>
 

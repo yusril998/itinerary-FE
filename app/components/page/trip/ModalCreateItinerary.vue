@@ -51,7 +51,7 @@
             class="mb-5"
           />
 
-          <UiDropdown
+          <PageTripStartingPointDropdown
             v-model="startingPoint"
             :options="filteredStartingPoints"
             label="Starting Point"
