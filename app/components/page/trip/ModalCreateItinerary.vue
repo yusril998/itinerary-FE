@@ -756,7 +756,9 @@ const fetchCities = async (query, targetRef) => {
   }
 
   try {
-    const res = await $fetch(`/api/cities?search=${encodeURIComponent(query)}`);
+    const res = await $fetch(
+      `/api/local-cities?search=${encodeURIComponent(query)}`
+    );
     const cityList = res?.data ?? [];
     const currentValue =
       targetRef === filteredCities ? departure.value : destination.value;
@@ -766,14 +768,6 @@ const fetchCities = async (query, targetRef) => {
       label: `${city.name}, ${city.country}`,
       value: city.name,
     }));
-
-    if (
-      currentValue &&
-      !newList.some((c) => c.value === currentValue) &&
-      currentLabel
-    ) {
-      newList.unshift(currentLabel);
-    }
 
     targetRef.value = newList;
   } catch (err) {
