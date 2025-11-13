@@ -6,7 +6,6 @@ export default defineEventHandler(async (event) => {
     return { data: [] };
   }
 
-  // Gunakan parameter q= agar lebih universal
   const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
     search
   )}&format=json&addressdetails=1&limit=10&accept-language=id`;
@@ -29,10 +28,9 @@ export default defineEventHandler(async (event) => {
     const filtered =
       data
         ?.filter(
-          (item: any) =>
-            item.addresstype === "city" || item.addresstype === "town"
+          (item) => item.addresstype === "city" || item.addresstype === "town"
         )
-        ?.map((item: any) => ({
+        ?.map((item) => ({
           id: item.place_id,
           name: item.name,
           country: item.address?.country || "",
