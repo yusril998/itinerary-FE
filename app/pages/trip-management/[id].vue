@@ -240,6 +240,7 @@ const mapLocations = computed(() => {
       lat: item.lat,
       lon: item.lon,
       address: item.address,
+      category: item.category,
     }))
   );
 });

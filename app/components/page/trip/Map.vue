@@ -18,6 +18,24 @@ let map = null;
 let markers = [];
 let L;
 
+const categoryIcons = {
+  Accommodation: "/markers/Accommodation.png",
+  "Food & Drink": "/markers/Food.png",
+  Transport: "/markers/Transport.png",
+  Attraction: "/markers/Attraction.png",
+};
+
+const getCategoryIcon = (category) => {
+  const iconUrl = categoryIcons[category] || "/markers/default.png";
+
+  return L.icon({
+    iconUrl,
+    iconSize: [36, 36],
+    iconAnchor: [18, 36],
+    popupAnchor: [0, -30],
+  });
+};
+
 const renderMarkers = () => {
   if (!map || !props.locations.length) return;
 
@@ -27,9 +45,12 @@ const renderMarkers = () => {
   const bounds = [];
 
   props.locations.forEach((loc) => {
-    const marker = L.marker([loc.lat, loc.lon])
+    const marker = L.marker([loc.lat, loc.lon], {
+      icon: getCategoryIcon(loc.category),
+    })
       .addTo(map)
       .bindPopup(`<strong>${loc.title}</strong><br>${loc.address || ""}`);
+
     markers.push(marker);
     bounds.push([loc.lat, loc.lon]);
   });
@@ -48,16 +69,9 @@ onMounted(async () => {
 
     delete L.Icon.Default.prototype._getIconUrl;
     L.Icon.Default.mergeOptions({
-      iconRetinaUrl: new URL(
-        "leaflet/dist/images/marker-icon-2x.png",
-        import.meta.url
-      ).href,
-      iconUrl: new URL("leaflet/dist/images/marker-icon.png", import.meta.url)
-        .href,
-      shadowUrl: new URL(
-        "leaflet/dist/images/marker-shadow.png",
-        import.meta.url
-      ).href,
+      iconRetinaUrl: "",
+      iconUrl: "",
+      shadowUrl: "",
     });
   }
 

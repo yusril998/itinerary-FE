@@ -133,6 +133,7 @@
             :lon="lon"
             :title="item?.name"
             :address="item?.address"
+            :category="item?.category"
           />
         </div>
 
