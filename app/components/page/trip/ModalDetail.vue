@@ -124,16 +124,16 @@
           <div class="font-semibold text-xl mt-8">Location</div>
           <div class="flex gap-2 mt-5 mb-5">
             <UiIcon :icon="Location01Icon" size="20" class="mt-[1px]" />
-            <span>Jalan Pantai Kuta 10 X Br Pande Mas, Kuta, Indonesia</span>
+            <span>{{ item.address }}</span>
           </div>
 
-          <iframe
+          <PageTripDetailMap
             v-if="lat && lon"
-            class="w-full h-64 rounded-lg border-0 mt-4"
-            :src="`https://www.google.com/maps?q=${lat},${lon}&hl=en&z=14&output=embed`"
-            allowfullscreen
-            loading="lazy"
-          ></iframe>
+            :lat="lat"
+            :lon="lon"
+            :title="item?.name"
+            :address="item?.address"
+          />
         </div>
 
         <div v-else class="text-center text-gray-500 py-10">

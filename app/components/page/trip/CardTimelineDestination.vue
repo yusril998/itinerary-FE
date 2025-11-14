@@ -31,7 +31,13 @@
     @click="$emit('click')"
   >
     <div class="flex items-center gap-5">
+      <div
+        v-if="isLoadingImage"
+        class="animate-pulse w-full h-full bg-gray-300"
+      ></div>
+
       <img
+        v-else
         :src="resolvedThumbnail"
         alt="thumbnail"
         class="size-[103px] rounded-[20px] object-cover"
@@ -133,10 +139,13 @@ const props = defineProps({
 });
 
 const resolvedThumbnail = ref("");
+const isLoadingImage = ref(true);
 const emit = defineEmits(["click", "edit", "delete"]);
 
 watchEffect(async () => {
   try {
+    isLoadingImage.value = true;
+
     let query = props.name || "wisata";
     let res = await $fetch(`/api/unsplash?query=${encodeURIComponent(query)}`);
 
@@ -144,14 +153,12 @@ watchEffect(async () => {
       res = await $fetch(`/api/unsplash?query=wisata`);
     }
 
-    if (res?.image) {
-      resolvedThumbnail.value = res.image;
-    } else {
-      resolvedThumbnail.value = "";
-    }
+    resolvedThumbnail.value = res?.image || "";
   } catch (e) {
     console.error("Gagal memuat gambar Unsplash:", e);
     resolvedThumbnail.value = "";
+  } finally {
+    isLoadingImage.value = false;
   }
 });
 </script>

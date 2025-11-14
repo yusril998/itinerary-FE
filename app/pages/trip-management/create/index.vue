@@ -68,6 +68,7 @@
       </div>
 
       <TimelineDestinatonSection
+        ref="timelineRef"
         v-if="filteredItems.length"
         :items="filteredItems"
       />
@@ -147,6 +148,7 @@ const isGenerateDone = ref(false);
 const openModalAddItinerary = ref(false);
 const { generateTrip } = useGenerateItinerary();
 const itineraryActiveTab = useState("itineraryActiveTab", () => "");
+const timelineRef = ref(null);
 
 watch(
   trip,
@@ -241,10 +243,13 @@ const handleAddItinerary = ({ recommendation, category }) => {
     photo: "",
     time: "",
     title: recommendation.name,
-    uuid: targetDay.items?.[0]?.day_id || crypto.randomUUID(),
+    description: recommendation.description || "",
+    uuid: crypto.randomUUID(),
   };
 
   targetDay.items = [...(targetDay.items || []), newItem];
+
+  localStorage.setItem("tripResponse", JSON.stringify(trip.value));
 
   toastStore.handleShowToast({
     isShow: true,
@@ -252,6 +257,10 @@ const handleAddItinerary = ({ recommendation, category }) => {
     type: "success",
     timer: 2500,
   });
+
+  setTimeout(() => {
+    timelineRef.value?.openEdit(newItem);
+  }, 250);
 };
 
 onMounted(() => {

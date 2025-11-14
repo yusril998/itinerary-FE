@@ -176,7 +176,7 @@
 
             <li
               v-else-if="filteredOptions.length === 0"
-              class="px-3 py-3 text-sm text-neutral-500"
+              class="px-3 py-3 text-sm text-neutral-500 gap-2 flex"
             >
               {{ emptyText }}
             </li>
@@ -187,8 +187,13 @@
 
     <p
       v-if="typeof error === 'string' && error"
-      class="mt-1 text-xs text-danger"
+      class="mt-1 text-xs text-danger flex gap-2 items-center"
     >
+      <UiIcon
+        :icon="AlertDiamondIcon"
+        size="12"
+        class="text-danger -mt-[2px]"
+      />
       {{ error }}
     </p>
   </div>
@@ -203,6 +208,7 @@ import {
   onBeforeUnmount,
   nextTick,
 } from "vue";
+import { AlertDiamondIcon } from "@hugeicons/core-free-icons";
 
 const props = defineProps({
   label: { type: String, default: "" },

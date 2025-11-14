@@ -3,14 +3,21 @@
     @click="$router.push(`/trip-management/${id}`)"
     class="relative overflow-hidden rounded-2xl w-full aspect-[3/2] group cursor-pointer"
   >
+    <div
+      v-if="isLoading"
+      class="absolute inset-0 w-full h-full bg-gray-300 animate-pulse rounded-2xl"
+    ></div>
+
     <NuxtImg
+      v-show="!isLoading"
       :src="resolvedThumbnail"
       alt="destination"
       class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-      @click="$router.push(`/trip-management/${id}`)"
+      @load="handleImageLoaded"
     />
 
     <div
+      v-show="!isLoading"
       class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
     ></div>
 
@@ -21,7 +28,10 @@
       <UiIcon :icon="Delete01Icon" size="20" />
     </button>
 
-    <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+    <div
+      v-show="!isLoading"
+      class="absolute bottom-0 left-0 right-0 p-4 text-white"
+    >
       <h3 class="font-semibold text-lg">{{ title }}</h3>
       <p class="text-sm text-white/90 mt-1">
         {{ days }} days • {{ travelers }} travelers • Rp{{
@@ -33,6 +43,7 @@
 </template>
 
 <script setup>
+import { ref, watchEffect } from "vue";
 import { formatNumber } from "@/utils/format";
 import { useItinerary } from "~/composables/useItinerary";
 import { useToastStore } from "~/stores/toast";
@@ -46,9 +57,16 @@ const props = defineProps({
   price: { type: String, default: "10.000.000" },
   id: { type: [String, Number], required: true },
 });
+
 const emit = defineEmits(["deleted"]);
 const toastStore = useToastStore();
 
+const { deleteItinerary } = useItinerary();
+
+const resolvedThumbnail = ref(props.image);
+const isLoading = ref(true);
+
+// Handle delete
 const handleDelete = async () => {
   const { isError, errorMessage } = await deleteItinerary(props.id);
 
@@ -70,8 +88,9 @@ const handleDelete = async () => {
   }
 };
 
-const resolvedThumbnail = ref("");
-const { deleteItinerary } = useItinerary();
+const handleImageLoaded = () => {
+  isLoading.value = false;
+};
 
 watchEffect(async () => {
   try {
@@ -79,10 +98,9 @@ watchEffect(async () => {
       `/api/unsplash?query=${encodeURIComponent(props.title)}`
     );
 
-    resolvedThumbnail.value =
-      "image" in res && res.image ? res.image : props.image;
+    resolvedThumbnail.value = res?.image || props.image;
   } catch (e) {
-    console.error("Failed to load Unsplash images:", e);
+    console.error("Failed to load Unsplash:", e);
     resolvedThumbnail.value = props.image;
   }
 });

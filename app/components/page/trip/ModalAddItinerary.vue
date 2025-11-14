@@ -6,17 +6,28 @@
         v-model:activeCategory="activeCategoryModal"
       />
 
-      <div class="flex gap-3 relative">
-        <div class="absolute text-inverse-surface top-[10px] left-3">
+      <div class="relative w-full">
+        <div class="absolute text-inverse-surface top-[14px] left-3">
           <UiIcon :icon="SearchIcon" size="20" class="mb-6 mx-auto" />
         </div>
-        <input
-          v-model="searchQuery"
-          type="text"
-          placeholder="Search itinerary location..."
-          class="flex-1 pl-10 border border-outline rounded-lg px-4 py-2 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary placeholder:text-sm"
-          @keyup.enter="handleSearchRecommendation"
-        />
+        <div class="flex gap-2">
+          <input
+            v-model="searchQuery"
+            type="text"
+            placeholder="Search itinerary location..."
+            class="flex-grow pl-10 border border-outline rounded-full px-4 py-2 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary placeholder:text-sm"
+            @keyup.enter="handleSearchRecommendation"
+          />
+          <div class="flex-none">
+            <UiButton
+              :disabled="isSearching"
+              button-type="black"
+              text="Search"
+              class="flex-none"
+              @click="handleSearchRecommendation"
+            />
+          </div>
+        </div>
       </div>
 
       <div
@@ -69,7 +80,30 @@
         </div>
       </div>
 
-      <div v-else-if="isSearching" class="text-on-surface-variant">
+      <div
+        v-else-if="isSearching"
+        class="text-on-surface-variant flex gap-2 items-center"
+      >
+        <svg
+          class="animate-spin h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+        >
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            d="M4 12a8 8 0 018-8"
+            stroke-width="4"
+            stroke-linecap="round"
+          ></path>
+        </svg>
         Searching recommendations...
       </div>
 
@@ -147,6 +181,13 @@ const fallbackImage =
 
 const toastStore = useToastStore();
 const { searchRecommendation } = useGenerateItinerary();
+
+watch(activeCategoryModal, () => {
+  searchQuery.value = "";
+  searchResults.value = [];
+  selectedRecommendation.value = null;
+  thumbnails.value = {};
+});
 
 const handleSearchRecommendation = async () => {
   if (!searchQuery.value) {

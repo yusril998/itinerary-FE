@@ -230,7 +230,11 @@ onMounted(() => {
       v-if="typeof error === 'string' && error"
       class="flex items-center gap-2 mt-1"
     >
-      <UiIcon :icon="AlertDiamondIcon" size="12" class="text-danger" />
+      <UiIcon
+        :icon="AlertDiamondIcon"
+        size="12"
+        class="text-danger -mt-[2px]"
+      />
       <p class="text-xs text-danger">{{ error }}</p>
     </div>
   </label>

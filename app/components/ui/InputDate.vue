@@ -44,6 +44,18 @@
       </button>
     </div>
 
+    <div
+      v-if="typeof error === 'string' && error"
+      class="flex items-center gap-2 mt-1"
+    >
+      <UiIcon
+        :icon="AlertDiamondIcon"
+        size="12"
+        class="text-danger -mt-[2px]"
+      />
+      <p class="text-xs text-danger">{{ error }}</p>
+    </div>
+
     <!-- Panel -->
     <div
       v-if="open"
@@ -164,7 +176,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
-import { Calendar01Icon } from "@hugeicons/core-free-icons";
+import { Calendar01Icon, AlertDiamondIcon } from "@hugeicons/core-free-icons";
 
 const props = defineProps({
   modelValue: { type: Date, default: null },
@@ -172,6 +184,10 @@ const props = defineProps({
   label: { type: String, default: "" },
   id: { type: String, default: undefined }, // optional: custom id
   disabled: { type: Boolean, default: false },
+  error: {
+    default: false,
+    validator: (v) => typeof v === "boolean" || typeof v === "string",
+  },
 });
 const emit = defineEmits(["update:modelValue"]);
 
