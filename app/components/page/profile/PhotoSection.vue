@@ -27,6 +27,7 @@
     <!-- Foto Preview -->
     <img
       v-if="previewUrl"
+      @error="handleImageError"
       :src="previewUrl"
       class="size-[200px] bg-neutral-100 rounded-full object-cover absolute left-1/2 -translate-x-1/2 top-10 border-4 border-white shadow-lg"
       alt="preview"
@@ -63,4 +64,8 @@ const {
   openFilePicker,
   removePhoto,
 } = useUser();
+
+function handleImageError(e) {
+  e.target.src = "/images/auth/auth-image.webp";
+}
 </script>

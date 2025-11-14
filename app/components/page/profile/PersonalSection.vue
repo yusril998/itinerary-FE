@@ -88,6 +88,27 @@ function handleCountryChange(country) {
   console.log("Negara dipilih:", country);
 }
 
+watch(
+  phone,
+  (val) => {
+    phone.value = val.replace("0", ""); // hapus semua 0 di awal
+
+    // Jika user mencoba mengetik prefix yang dilarang
+    if (val.startsWith("0")) {
+      console.log(typeof val);
+    }
+
+    if (val.startsWith("62")) {
+      phone.value = val.replace(/^62+/, ""); // hapus prefix 62
+    }
+
+    if (val.startsWith("+62")) {
+      phone.value = val.replace(/^\+62+/, ""); // hapus prefix +62
+    }
+  },
+  { immediate: true }
+);
+
 const list = ref([
   { label: "Male", value: "male" },
   { label: "Female", value: "female" },

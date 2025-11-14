@@ -28,7 +28,7 @@
       <UiInput
         label="YouTube"
         v-model="socialMedia.youtube"
-        placeholder="https://youtube.com/@folkativemedia?si=QPwEZZ2YHwe79D10"
+        placeholder="https://youtube.com/@yourpacker"
         leftIcon="logos:youtube-icon"
         :error="errors?.socialMedia?.youtube"
       />
