@@ -21,9 +21,6 @@
         <div v-else-if="data">
           <div class="flex mb-8">
             <div class="flex-grow flex gap-3 items-center">
-              <div class="flex-none">
-                <UiIcon :icon="ArrowLeft03Icon" size="28" />
-              </div>
               <div class="flex-grow text-2xl font-semibold">
                 Detail Information
               </div>
@@ -152,7 +149,6 @@ import GalleryLayout from "./GalleryLayout.vue";
 import { ref, watch } from "vue";
 import { useFetch } from "#app";
 import {
-  ArrowLeft03Icon,
   Share01Icon,
   CheckmarkCircle01Icon,
   StarIcon,
