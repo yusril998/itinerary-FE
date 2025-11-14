@@ -31,7 +31,7 @@
       ></div>
     </div>
     <div class="px-5 md:px-8 pb-6 sm:pb-8">
-      <div v-if="stepTab === 1">
+      <div v-if="stepTab === 1" class="space-y-3">
         <UiInput
           v-model="tripName"
           label="Trip name"
@@ -39,41 +39,6 @@
           :error="errors.tripName"
         />
 
-        <div class="grid grid-cols-1 mb-5 sm:mb-[25px] pt-5">
-          <UiDropdown
-            v-model="departure"
-            :options="filteredCities"
-            label="Departure"
-            placeholder="You depart from?"
-            :searchable="true"
-            :error="errors.departure"
-            @search="filterCities"
-            class="mb-5"
-          />
-
-          <PageTripStartingPointDropdown
-            v-model="startingPoint"
-            :options="filteredStartingPoints"
-            label="Starting Point"
-            placeholder="Select a starting point..."
-            :searchable="true"
-            :loading="isLoadingStartingPoints"
-            :error="errors.startingPoint"
-            @search="filterStartingPoints"
-          />
-          <div class="text-xs text-on-surface-variant mt-1 flex gap-1">
-            <UiIcon
-              :icon="InformationCircleIcon"
-              size="16"
-              class="text-on-surface-variant"
-            />
-            Your house, the hotel where you’re staying, the station, the
-            airport, etc.
-          </div>
-        </div>
-      </div>
-
-      <div v-if="stepTab === 2" class="space-y-5">
         <UiDropdown
           v-model="destination"
           :options="filteredCitiesDest"
@@ -81,9 +46,44 @@
           placeholder="Search city..."
           :searchable="true"
           :error="errors.destination"
+          :loading="isLoadingCitiesDest"
           @search="filterCitiesDest"
         />
 
+        <UiDropdown
+          v-model="departure"
+          :options="filteredCities"
+          label="From"
+          placeholder="You depart from?"
+          :searchable="true"
+          :error="errors.departure"
+          @search="filterCities"
+          class="mb-5"
+          :loading="isLoadingCities"
+        />
+
+        <PageTripStartingPointDropdown
+          v-model="startingPoint"
+          :options="filteredStartingPoints"
+          label="Starting Point"
+          placeholder="Select a starting point..."
+          :searchable="true"
+          :loading="isLoadingStartingPoints"
+          :error="errors.startingPoint"
+          @search="filterStartingPoints"
+        />
+        <div class="text-xs text-on-surface-variant mt-1 flex gap-1">
+          <UiIcon
+            :icon="InformationCircleIcon"
+            size="16"
+            class="text-on-surface-variant"
+          />
+          Your house, the hotel where you’re staying, the station, the airport,
+          etc.
+        </div>
+      </div>
+
+      <div v-if="stepTab === 2" class="space-y-5">
         <div class="grid grid-cols-2 gap-5">
           <UiDropdown
             v-model="single"
@@ -100,7 +100,7 @@
             :searchable="false"
             label="Destinations in one day"
             placeholder="Choose destinations in one day"
-            :error="errors.who"
+            :error="errors.destinationInADay"
           />
 
           <UiDropdown
@@ -109,7 +109,7 @@
             :searchable="false"
             label="Eat in one day"
             placeholder="Choose eat in one day"
-            :error="errors.who"
+            :error="errors.eatInADay"
           />
 
           <UiInput
@@ -363,7 +363,8 @@ const departure = ref("");
 const destination = ref("");
 const startDate = ref("");
 const endDate = ref("");
-
+const isLoadingCities = ref(false);
+const isLoadingCitiesDest = ref(false);
 const eatInADay = ref("");
 const destinationInADay = ref("");
 const isSubmitting = ref(false);
@@ -387,7 +388,7 @@ const eatDaylist = ref([
 const cities = ref([]);
 const filteredCities = ref([]);
 const filteredCitiesDest = ref([]);
-const stepTab = ref(1);
+const stepTab = ref(2);
 const vibeOptions = ref([
   "Artistic inspiration",
   "Cultural exploration",
@@ -582,14 +583,22 @@ const validateForm = () => {
 const validateStep = (step) => {
   let isValid = true;
 
-  // Reset error hanya untuk field di step ini
   if (step === 1) {
-    errors.value.tripName = "";
-    errors.value.departure = "";
-    errors.value.startingPoint = "";
+    errors.value = {
+      ...errors.value,
+      tripName: "",
+      destination: "",
+      departure: "",
+      startingPoint: "",
+    };
 
     if (!tripName.value.trim()) {
       errors.value.tripName = "Trip name is required";
+      isValid = false;
+    }
+
+    if (!destination.value.trim()) {
+      errors.value.destination = "Destination is required";
       isValid = false;
     }
 
@@ -605,14 +614,25 @@ const validateStep = (step) => {
   }
 
   if (step === 2) {
-    errors.value.destination = "";
+    errors.value.who = "";
+    errors.value.destinationInADay = "";
+    errors.value.eatInADay = "";
+    errors.value.budget = "";
     errors.value.startDate = "";
     errors.value.endDate = "";
-    errors.value.who = "";
-    errors.value.budget = "";
 
-    if (!destination.value.trim()) {
-      errors.value.destination = "Destination is required";
+    if (!single.value) {
+      errors.value.who = "Please select who";
+      isValid = false;
+    }
+
+    if (!destinationInADay.value) {
+      errors.value.destinationInADay = "Please select destinations in one day";
+      isValid = false;
+    }
+
+    if (!eatInADay.value.trim()) {
+      errors.value.eatInADay = "Please select Eat in one day";
       isValid = false;
     }
 
@@ -626,13 +646,8 @@ const validateStep = (step) => {
       isValid = false;
     }
 
-    if (!single.value) {
-      errors.value.who = "Please select who";
-      isValid = false;
-    }
-
     if (!budget.value || Number(budget.value) <= 0) {
-      errors.value.budget = "Please enter a valid budget";
+      errors.value.budget = "Please enter budget";
       isValid = false;
     }
   }
@@ -750,19 +765,16 @@ const handleSubmit = async () => {
   await tryGenerate(1);
 };
 
-const fetchCities = async (query, targetRef) => {
-  if (!query || query.length < 2) {
-    return;
-  }
+const fetchCities = async (query, targetRef, loadingRef) => {
+  if (!query || query.length < 2) return;
 
+  loadingRef.value = true;
   try {
     const res = await $fetch(
       `/api/local-cities?search=${encodeURIComponent(query)}`
     );
+
     const cityList = res?.data ?? [];
-    const currentValue =
-      targetRef === filteredCities ? departure.value : destination.value;
-    const currentLabel = targetRef.value.find((c) => c.value === currentValue);
 
     const newList = cityList.map((city) => ({
       label: `${city.name}, ${city.country}`,
@@ -772,15 +784,18 @@ const fetchCities = async (query, targetRef) => {
     targetRef.value = newList;
   } catch (err) {
     console.error("Failed to fetch cities:", err);
+  } finally {
+    loadingRef.value = false;
   }
 };
 
 const filterCities = debounce(
-  (query) => fetchCities(query, filteredCities),
+  (query) => fetchCities(query, filteredCities, isLoadingCities),
   400
 );
+
 const filterCitiesDest = debounce(
-  (query) => fetchCities(query, filteredCitiesDest),
+  (query) => fetchCities(query, filteredCitiesDest, isLoadingCitiesDest),
   400
 );
 </script>

@@ -107,6 +107,10 @@ const openEdit = (item) => {
   showEditModal.value = true;
 };
 
+defineExpose({
+  openEdit,
+});
+
 const handleSaveEdit = (updated) => {
   const storedTrip = localStorage.getItem("tripResponse");
   if (!storedTrip) return;

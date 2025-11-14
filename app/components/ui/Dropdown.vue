@@ -121,7 +121,34 @@
             :class="!searchable ? 'pt-2' : ''"
           >
             <li
-              v-for="(opt, idx) in filteredOptions"
+              v-if="loading"
+              class="px-3 py-3 text-sm text-neutral-500 flex items-center gap-2"
+            >
+              <svg
+                class="animate-spin h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+              >
+                <circle
+                  class="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke-width="4"
+                ></circle>
+                <path
+                  class="opacity-75"
+                  d="M4 12a8 8 0 018-8"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                ></path>
+              </svg>
+              Loading...
+            </li>
+
+            <li
+              v-for="(opt, idx) in !loading ? filteredOptions : []"
               :key="opt.value"
               class="cursor-pointer px-3 py-2"
               :class="[
@@ -148,7 +175,7 @@
             </li>
 
             <li
-              v-if="filteredOptions.length === 0"
+              v-if="!loading && filteredOptions.length === 0"
               class="px-3 py-3 text-sm text-neutral-500"
             >
               {{ emptyText }}
@@ -160,8 +187,13 @@
 
     <p
       v-if="typeof error === 'string' && error"
-      class="mt-1 text-xs text-danger"
+      class="mt-1 text-xs text-danger flex gap-2 items-center"
     >
+      <UiIcon
+        :icon="AlertDiamondIcon"
+        size="12"
+        class="text-danger -mt-[2px]"
+      />
       {{ error }}
     </p>
   </div>
@@ -176,6 +208,7 @@ import {
   onBeforeUnmount,
   nextTick,
 } from "vue";
+import { AlertDiamondIcon } from "@hugeicons/core-free-icons";
 
 const props = defineProps({
   label: { type: String, default: "" },
@@ -195,6 +228,7 @@ const props = defineProps({
   emptyText: { type: String, default: "No result found" },
   filter: { type: Function, default: null },
   by: { type: String, default: "value" },
+  loading: { type: Boolean, default: false },
 });
 
 const emit = defineEmits([

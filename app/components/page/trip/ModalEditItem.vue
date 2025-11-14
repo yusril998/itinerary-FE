@@ -78,7 +78,7 @@
         <div class="space-y-4">
           <div></div>
 
-          <div>
+          <div class="hidden">
             <label class="text-sm font-semibold mb-1 block">Name</label>
             <input
               v-model="form.name"
