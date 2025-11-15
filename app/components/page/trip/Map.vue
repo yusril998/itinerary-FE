@@ -19,10 +19,10 @@ let markers = [];
 let L;
 
 const categoryIcons = {
-  Accommodation: "/markers/Accommodation.png",
-  "Food & Drink": "/markers/Food.png",
-  Transport: "/markers/Transport.png",
-  Attraction: "/markers/Attraction.png",
+  Accommodation: "/markers/accommodation-marker.png",
+  "Food & Drink": "/markers/food-marker.png",
+  Transport: "/markers/transport-marker.png",
+  Attraction: "/markers/attraction-marker.png",
 };
 
 const getCategoryIcon = (category) => {
@@ -30,7 +30,7 @@ const getCategoryIcon = (category) => {
 
   return L.icon({
     iconUrl,
-    iconSize: [36, 36],
+    iconSize: [42, 42],
     iconAnchor: [18, 36],
     popupAnchor: [0, -30],
   });

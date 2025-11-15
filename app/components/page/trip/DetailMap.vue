@@ -20,10 +20,10 @@ let marker = null;
 let L;
 
 const categoryIcons = {
-  Accommodation: "/markers/Accommodation.png",
-  "Food & Drink": "/markers/food.png",
-  Transport: "/markers/Transport.png",
-  Attraction: "/markers/Attraction.png",
+  Accommodation: "/markers/accommodation-marker.png",
+  "Food & Drink": "/markers/food-marker.png",
+  Transport: "/markers/transport-marker.png",
+  Attraction: "/markers/attraction-marker.png",
 };
 
 const getCategoryIcon = (category) => {
