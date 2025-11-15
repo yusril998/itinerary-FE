@@ -26,7 +26,7 @@ export const useTripForm = () => {
 
       targetRef.value = cityList.map((city) => ({
         label: `${city.name}, ${city.country}`,
-        value: city.name,
+        value: `${city.name}, ${city.country}`,
       }));
     } catch (err) {
       console.error("Failed to fetch cities:", err);
@@ -45,10 +45,11 @@ export const useTripForm = () => {
     400
   );
 
-  const fetchStartingPoints = async (query) => {
+  const fetchStartingPoints = async ({ query, country }) => {
     if (!query || query.length < 2) return;
 
-    const trimmed = query.trim();
+    const trimmed = `${query.trim()} ${country}`;
+
     if (!trimmed || trimmed.length < 2) {
       filteredStartingPoints.value = [];
       return;
@@ -56,7 +57,7 @@ export const useTripForm = () => {
 
     isLoadingStartingPoints.value = true;
     try {
-      const points = await getStartingPoints(trimmed);
+      const points = await getStartingPoints(trimmed, country);
       const data = points?.data ?? points ?? [];
 
       if (!Array.isArray(data)) {

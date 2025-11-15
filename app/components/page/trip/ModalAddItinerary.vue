@@ -203,7 +203,12 @@ const handleSearchRecommendation = async () => {
   try {
     isSearching.value = true;
     searchResults.value = [];
-    const res = await searchRecommendation(searchQuery.value);
+    const res = await searchRecommendation(
+      searchQuery.value,
+      activeCategoryModal.value,
+      props.trip.destination
+    );
+
     searchResults.value = res?.data ?? res ?? [];
 
     for (const item of searchResults.value) {
