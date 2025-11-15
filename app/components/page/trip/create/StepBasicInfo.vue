@@ -37,7 +37,13 @@
       :searchable="true"
       :loading="isLoadingStartingPoints"
       :error="errors.startingPoint"
-      @search="(q) => emit('search-starting-point', q)"
+      @search="
+        (q) =>
+          emit('search-starting-point', {
+            query: q,
+            country: props.destination,
+          })
+      "
     />
 
     <div class="text-xs text-on-surface-variant mt-1 flex gap-1">

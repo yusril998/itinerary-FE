@@ -37,11 +37,11 @@ export function useGenerateItinerary() {
     }
   };
 
-  const searchRecommendation = async (title) => {
+  const searchRecommendation = async (title, category, location) => {
     try {
       const res = await $api.post(
         "https://ai.goitinerary.xyz/v2/recommendation",
-        { title },
+        { title, category, location },
         {
           headers: {
             Authorization: `Bearer ${accessToken.value}`,
@@ -123,11 +123,11 @@ export function useGenerateItinerary() {
     }
   };
 
-  const getStartingPoints = async (departure) => {
+  const getStartingPoints = async (departure, location) => {
     try {
       const res = await $api.post(
         "https://ai.goitinerary.xyz/v2/starting-point",
-        { departure },
+        { departure, location },
         {
           headers: {
             Authorization: `Bearer ${accessToken.value}`,
