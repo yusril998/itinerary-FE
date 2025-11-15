@@ -87,7 +87,7 @@
         <div class="grid grid-cols-2 gap-5">
           <UiDropdown
             v-model="single"
-            :options="travelerlist"
+            :options="travelerList"
             :searchable="false"
             label="How many traveler"
             placeholder="Choose how many traveler"
@@ -96,7 +96,7 @@
 
           <UiDropdown
             v-model="destinationInADay"
-            :options="destinationDaylist"
+            :options="destinationDayList"
             :searchable="false"
             label="Destinations in one day"
             placeholder="Choose destinations in one day"
@@ -273,49 +273,11 @@
       </div>
     </div>
   </UiModal>
-  <UiModal
-    v-if="showConfirmClose"
+  <PageTripCreateConfirmCloseModal
     v-model="showConfirmClose"
-    :is-header="false"
-    :is-footer="false"
-    :close-on-outside-click="false"
-    :width-class="'w-[min(90vw,400px)] rounded-[24px]'"
-  >
-    <div class="p-6 text-center space-y-4 relative">
-      <button
-        class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary cursor-pointer absolute right-5 top-5"
-        @click="cancelClose"
-        aria-label="Close dialog"
-      >
-        ✕
-      </button>
-      <div
-        class="w-[100px] h-[100px] rounded-full bg-surface-tint mx-auto flex items-center justify-center"
-      >
-        <img :src="'/icons/warning.svg'" alt="Warning" />
-      </div>
-      <p class="text-2xl font-semibold mb-3">Are You Sure?</p>
-      <p class="text-on-surface-variant text-base">
-        If you cancel the itinerary creation process, the data you entered will
-        not be saved.
-      </p>
-
-      <div class="flex justify-center gap-3 mt-6">
-        <UiButton
-          button-type="white"
-          text="No, thanks"
-          customClass="w-1/2 border border-primary text-primary"
-          @click="cancelClose"
-        />
-        <UiButton
-          button-type="primary"
-          text="Yes"
-          customClass="w-1/2"
-          @click="confirmClose"
-        />
-      </div>
-    </div>
-  </UiModal>
+    @confirm-close="confirmClose"
+    @cancel-close="cancelClose"
+  />
 </template>
 
 <script setup>
@@ -339,8 +301,13 @@ import { useGenerateItinerary } from "~/composables/useGenerateItinerary";
 import { useToastStore } from "~/stores/toast";
 import { computed } from "vue";
 import { useRouter } from "vue-router";
-import { tripResponse } from "~/datas/tripResponse";
 import { debounce } from "~/utils/debounce";
+import {
+  travelerListData,
+  destinationDayListData,
+  eatDayListData,
+  vibeOptionsData,
+} from "~/datas/tripOptions";
 
 const showConfirmClose = ref(false);
 const props = defineProps({ modelValue: Boolean });
@@ -368,39 +335,13 @@ const isLoadingCitiesDest = ref(false);
 const eatInADay = ref("");
 const destinationInADay = ref("");
 const isSubmitting = ref(false);
-const travelerlist = ref([
-  { label: "1 traveler", value: "1" },
-  { label: "2 travelers", value: "2" },
-  { label: "3 travelers", value: "3" },
-]);
-const destinationDaylist = ref([
-  { label: "1 destination", value: "1" },
-  { label: "2 destinations", value: "2" },
-  { label: "3 destinations", value: "3" },
-  { label: "4 destinations", value: "4" },
-  { label: "5 destinations", value: "5" },
-]);
-const eatDaylist = ref([
-  { label: "1 time", value: "1" },
-  { label: "2 times", value: "2" },
-  { label: "3 times", value: "3" },
-]);
-const cities = ref([]);
 const filteredCities = ref([]);
 const filteredCitiesDest = ref([]);
-const stepTab = ref(2);
-const vibeOptions = ref([
-  "Artistic inspiration",
-  "Cultural exploration",
-  "Culinary delights",
-  "Historical journey",
-  "Local markets",
-  "Music & dance",
-  "Scenic views",
-  "Nature adventure",
-  "Spiritual retreat",
-  "Traditional crafts",
-]);
+const stepTab = ref(1);
+const travelerList = ref(travelerListData);
+const destinationDayList = ref(destinationDayListData);
+const eatDaylist = ref(eatDayListData);
+const vibeOptions = ref(vibeOptionsData);
 
 const selectedVibes = ref([]);
 
