@@ -1,44 +1,43 @@
 <template>
   <div class="space-y-3">
     <UiInput
-      v-model="local.tripName"
+      v-model="localTripName"
       label="Trip name"
       placeholder="Give your trip a name..."
       :error="errors.tripName"
     />
 
     <UiDropdown
-      v-model="local.destination"
+      v-model="localDestination"
       :options="filteredCitiesDest"
       label="Destination"
       placeholder="Search city..."
       :searchable="true"
       :error="errors.destination"
       :loading="isLoadingCitiesDest"
-      @search="$emit('searchDestination', $event)"
+      @search="(q) => emit('search-destination', q)"
     />
 
     <UiDropdown
-      v-model="local.departure"
+      v-model="localDeparture"
       :options="filteredCities"
       label="From"
       placeholder="You depart from?"
       :searchable="true"
       :error="errors.departure"
-      @search="$emit('searchDeparture', $event)"
-      class="mb-5"
+      @search="(q) => emit('search-departure', q)"
       :loading="isLoadingCities"
     />
 
     <PageTripStartingPointDropdown
-      v-model="local.startingPoint"
+      v-model="localStartingPoint"
       :options="filteredStartingPoints"
       label="Starting Point"
       placeholder="Select a starting point..."
       :searchable="true"
       :loading="isLoadingStartingPoints"
       :error="errors.startingPoint"
-      @search="$emit('searchStartingPoint', $event)"
+      @search="(q) => emit('search-starting-point', q)"
     />
 
     <div class="text-xs text-on-surface-variant mt-1 flex gap-1">
@@ -53,18 +52,15 @@
 </template>
 
 <script setup>
-import { reactive, watch } from "vue";
+import { computed } from "vue";
 import { InformationCircleIcon } from "@hugeicons/core-free-icons";
 
 const props = defineProps({
-  modelValue: {
-    type: Object,
-    required: true,
-  },
-  errors: {
-    type: Object,
-    default: () => ({}),
-  },
+  tripName: String,
+  destination: String,
+  departure: String,
+  startingPoint: String,
+  errors: Object,
   filteredCities: Array,
   filteredCitiesDest: Array,
   filteredStartingPoints: Array,
@@ -74,31 +70,32 @@ const props = defineProps({
 });
 
 const emit = defineEmits([
-  "update:modelValue",
-  "searchDestination",
-  "searchDeparture",
-  "searchStartingPoint",
+  "update:tripName",
+  "update:destination",
+  "update:departure",
+  "update:startingPoint",
+  "search-destination",
+  "search-departure",
+  "search-starting-point",
 ]);
 
-const local = reactive({
-  tripName: props.modelValue.tripName || "",
-  destination: props.modelValue.destination || "",
-  departure: props.modelValue.departure || "",
-  startingPoint: props.modelValue.startingPoint || "",
+const localTripName = computed({
+  get: () => props.tripName,
+  set: (v) => emit("update:tripName", v),
 });
 
-watch(
-  () => props.modelValue,
-  (v) => {
-    Object.assign(local, v);
-  }
-);
+const localDestination = computed({
+  get: () => props.destination,
+  set: (v) => emit("update:destination", v),
+});
 
-watch(
-  local,
-  (v) => {
-    emit("update:modelValue", v);
-  },
-  { deep: true }
-);
+const localDeparture = computed({
+  get: () => props.departure,
+  set: (v) => emit("update:departure", v),
+});
+
+const localStartingPoint = computed({
+  get: () => props.startingPoint,
+  set: (v) => emit("update:startingPoint", v),
+});
 </script>
