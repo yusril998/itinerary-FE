@@ -76,8 +76,11 @@
               {{ timeText }}
             </span>
           </div>
-          <div class="h-4 w-1 bg-outline"></div>
-          <div class="flex items-center gap-1 text-on-surface-variant">
+          <div class="h-4 w-1 bg-outline" v-if="priceText > 0"></div>
+          <div
+            class="flex items-center gap-1 text-on-surface-variant"
+            v-if="priceText > 0"
+          >
             <UiIcon :icon="Money02Icon" size="20" />
             <span class="text-m-regular">
               {{ formatNumber(priceText) }}
