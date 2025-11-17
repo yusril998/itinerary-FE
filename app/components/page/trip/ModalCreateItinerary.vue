@@ -231,11 +231,6 @@ const validateForm = () => {
     isValid = false;
   }
 
-  if (!endDate.value) {
-    errors.value.endDate = "End date is required";
-    isValid = false;
-  }
-
   if (!startingPoint.value.trim()) {
     errors.value.startingPoint = "Starting point is required";
     isValid = false;
@@ -283,7 +278,6 @@ const validateStep = (step) => {
     errors.value.eatInADay = "";
     errors.value.budget = "";
     errors.value.startDate = "";
-    errors.value.endDate = "";
 
     if (!single.value) {
       errors.value.who = "Please select who";
@@ -305,9 +299,18 @@ const validateStep = (step) => {
       isValid = false;
     }
 
-    if (!endDate.value) {
-      errors.value.endDate = "End date is required";
+    if (
+      startDate.value &&
+      endDate.value &&
+      new Date(endDate.value) < new Date(startDate.value)
+    ) {
+      errors.value.endDate = "End date can't be earlier than start date";
       isValid = false;
+    } else if (!endDate.value) {
+      errors.value.endDate = "End date can't be earlier than start date";
+      isValid = false;
+    } else {
+      errors.value.endDate = "";
     }
 
     if (!budget.value || Number(budget.value) <= 0) {
@@ -330,6 +333,52 @@ const handleNext = () => {
 const handlePrevious = () => {
   stepTab.value = stepTab.value - 1;
 };
+
+watch(tripName, (v) => {
+  if (v?.trim()) errors.value.tripName = "";
+});
+
+watch(destination, (v) => {
+  if (v?.trim()) errors.value.destination = "";
+});
+
+watch(departure, (v) => {
+  if (v?.trim()) errors.value.departure = "";
+});
+
+watch(startingPoint, (v) => {
+  if (v?.trim()) errors.value.startingPoint = "";
+});
+
+watch(single, (v) => {
+  if (v) errors.value.who = "";
+});
+
+watch(destinationInADay, (v) => {
+  if (v) errors.value.destinationInADay = "";
+});
+
+watch(eatInADay, (v) => {
+  if (v) errors.value.eatInADay = "";
+});
+
+watch(budget, (v) => {
+  if (v && Number(v) > 0) errors.value.budget = "";
+});
+
+watch(startDate, (v) => {
+  if (v) errors.value.startDate = "";
+});
+
+watch(endDate, (v) => {
+  if (!v) return;
+
+  if (new Date(v) < new Date(startDate.value)) {
+    errors.value.endDate = "End date can't be earlier than start date";
+  } else {
+    errors.value.endDate = "";
+  }
+});
 
 const handleSubmit = async () => {
   if (!validateForm()) {

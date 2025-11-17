@@ -121,6 +121,18 @@ const localStartDate = computed({
 
 const localEndDate = computed({
   get: () => props.endDate,
-  set: (v) => emit("update:endDate", v),
+  set: (v) => {
+    if (!props.startDate) {
+      emit("update:endDate", v);
+      return;
+    }
+
+    if (new Date(v) < new Date(props.startDate)) {
+      props.errors.endDate = "End date can't be earlier than start date";
+    } else {
+      emit("update:endDate", v);
+      props.errors.endDate = "";
+    }
+  },
 });
 </script>
