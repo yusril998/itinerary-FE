@@ -5,6 +5,7 @@ import { useToastStore } from "~/stores/toast";
 import { useRouter } from "vue-router";
 
 export const useTripForm = () => {
+  const { $api } = useNuxtApp();
   const router = useRouter();
   const toastStore = useToastStore();
   const { generateTrip, getStartingPoints } = useGenerateItinerary();
@@ -19,14 +20,14 @@ export const useTripForm = () => {
 
     loadingRef.value = true;
     try {
-      const res = await $fetch(
-        `/api/local-cities?search=${encodeURIComponent(query)}`
-      );
-      const cityList = res?.data ?? [];
+      const res = await $api.get(`/umum/indonesia-cities?lokasi=${query}`);
+      const cityList = res ?? [];
 
       targetRef.value = cityList.map((city) => ({
-        label: `${city.name}, ${city.country}`,
-        value: `${city.name}, ${city.country}`,
+        label: `${city.departure}`,
+        value: `${city.departure}`,
+        lat: `${city.lat}`,
+        lon: `${city.lon}`,
       }));
     } catch (err) {
       console.error("Failed to fetch cities:", err);
@@ -45,7 +46,7 @@ export const useTripForm = () => {
     400
   );
 
-  const fetchStartingPoints = async ({ query, country }) => {
+  const fetchStartingPoints = async ({ query, country, lat, lon }) => {
     if (!query || query.length < 2) return;
 
     const trimmed = `${query.trim()} ${country}`;
@@ -57,31 +58,21 @@ export const useTripForm = () => {
 
     isLoadingStartingPoints.value = true;
     try {
-      const points = await getStartingPoints(trimmed, country);
+      const points = await getStartingPoints(trimmed, lat, lon);
       const data = points?.data ?? points ?? [];
 
-      if (!Array.isArray(data)) {
-        filteredStartingPoints.value = [];
-        return;
-      }
-
       filteredStartingPoints.value = data.map((p) => {
-        const [lat, lon] = (p.coordinates || "")
+        const [plat, plon] = (p.coordinates || "")
           .split(",")
           .map((x) => parseFloat(x.trim()));
-
-        const addressText = Array.isArray(p.address)
-          ? p.address.join(", ")
-          : "";
-
         return {
           label: p.name || "Unnamed Place",
           value: p.name || "",
-          caption: addressText,
+          caption: Array.isArray(p.address) ? p.address.join(", ") : "",
           meta: {
-            address: addressText,
-            lat: lat || null,
-            lon: lon || null,
+            address: Array.isArray(p.address) ? p.address.join(", ") : "",
+            lat: plat || null,
+            lon: plon || null,
             link: p.link || "",
             category: p.category || "",
           },
@@ -96,7 +87,8 @@ export const useTripForm = () => {
   };
 
   const filterStartingPoints = debounce(
-    (query) => fetchStartingPoints(query),
+    ({ query, country, lat, lon }) =>
+      fetchStartingPoints({ query, country, lat, lon }),
     400
   );
 

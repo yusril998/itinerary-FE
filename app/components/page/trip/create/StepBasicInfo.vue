@@ -7,7 +7,7 @@
       :error="errors.tripName"
     />
 
-    <UiDropdown
+    <PageTripDropdownCity
       v-model="localDestination"
       :options="filteredCitiesDest"
       label="Destination"
@@ -37,13 +37,7 @@
       :searchable="true"
       :loading="isLoadingStartingPoints"
       :error="errors.startingPoint"
-      @search="
-        (q) =>
-          emit('search-starting-point', {
-            query: q,
-            country: props.destination,
-          })
-      "
+      @search="handleSearchStartingPoint"
     />
 
     <div class="text-xs text-on-surface-variant mt-1 flex gap-1">
@@ -63,7 +57,10 @@ import { InformationCircleIcon } from "@hugeicons/core-free-icons";
 
 const props = defineProps({
   tripName: String,
-  destination: String,
+  destination: {
+    type: Object,
+    default: () => ({ label: "", value: "", lat: null, lon: null }),
+  },
   departure: String,
   startingPoint: String,
   errors: Object,
@@ -84,6 +81,17 @@ const emit = defineEmits([
   "search-departure",
   "search-starting-point",
 ]);
+
+const handleSearchStartingPoint = (query) => {
+  const dest = localDestination.value || { value: "", lat: null, lon: null };
+
+  emit("search-starting-point", {
+    query,
+    country: dest.value,
+    lat: dest.lat,
+    lon: dest.lon,
+  });
+};
 
 const localTripName = computed({
   get: () => props.tripName,
