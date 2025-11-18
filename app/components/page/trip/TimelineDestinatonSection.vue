@@ -17,9 +17,10 @@
       :order="index"
       :distance-km="item.distance_km"
       :google-maps-url="item.google_maps_url"
+      :photo="item.photo"
       @click="openDetail(item)"
       @edit="openEdit(item)"
-      @delete="handleDelete(item.uuid)"
+      @delete="requestDelete(item.uuid)"
       class="cursor-pointer"
     />
 
@@ -38,6 +39,11 @@
       :item="selectedItem"
       @close="showEditModal = false"
       @save="handleSaveEdit"
+    />
+
+    <PageTripConfirmDeleteItem
+      v-model="showConfirmDelete"
+      @confirm-delete="handleDelete(uuidToDelete)"
     />
   </section>
 </template>
@@ -64,6 +70,8 @@ const selectedLat = ref(null);
 const showEditModal = ref(false);
 const selectedItem = ref(null);
 const viewedItem = ref(null);
+const showConfirmDelete = ref(false);
+const uuidToDelete = ref(null);
 
 const openDetail = (item) => {
   selectedPlace.value = item.name;
@@ -71,6 +79,11 @@ const openDetail = (item) => {
   selectedLon.value = item.lon;
   selectedLat.value = item.lat;
   viewedItem.value = item;
+};
+
+const requestDelete = (uuid) => {
+  uuidToDelete.value = uuid;
+  showConfirmDelete.value = true;
 };
 
 const handleDelete = (uuid) => {
