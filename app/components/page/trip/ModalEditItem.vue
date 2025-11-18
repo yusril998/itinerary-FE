@@ -30,7 +30,7 @@
                 <UiIcon
                   :icon="BedDoubleIcon"
                   size="20"
-                  v-if="form.type === 'Accommodation'"
+                  v-if="form.type === 'Hotel'"
                 />
                 <UiIcon
                   :icon="Airplane01Icon"

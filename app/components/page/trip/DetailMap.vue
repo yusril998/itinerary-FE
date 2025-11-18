@@ -20,7 +20,7 @@ let marker = null;
 let L;
 
 const categoryIcons = {
-  Accommodation: "/markers/accommodation-marker.png",
+  Hotel: "/markers/accommodation-marker.png",
   "Food & Drink": "/markers/food-marker.png",
   Transport: "/markers/transport-marker.png",
   Attraction: "/markers/attraction-marker.png",

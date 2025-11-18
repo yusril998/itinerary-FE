@@ -18,11 +18,7 @@
         size="16"
         v-if="category === 'Itinerary'"
       />
-      <UiIcon
-        :icon="Hotel02Icon"
-        size="16"
-        v-if="category === 'Accommodation'"
-      />
+      <UiIcon :icon="Hotel02Icon" size="16" v-if="category === 'Hotel'" />
       <UiIcon :icon="Car01Icon" size="16" v-if="category === 'Transport'" />
       <UiIcon :icon="Dish02Icon" size="16" v-if="category === 'Food & Drink'" />
       <UiIcon
@@ -60,14 +56,14 @@ defineEmits(["update:activeCategory"]);
 
 const displayCategoryName = (category) => {
   const map = {
-    Accommodation: "Hotel",
+    Hotel: "Hotel",
   };
   return map[category] || category;
 };
 
 const preferredOrder = [
   "Itinerary",
-  "Accommodation",
+  "Hotel",
   "Transport",
   "Food & Drink",
   "Attraction",

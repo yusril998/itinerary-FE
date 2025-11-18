@@ -50,7 +50,7 @@
               <UiIcon
                 :icon="BedDoubleIcon"
                 size="20"
-                v-if="item.category === 'Accommodation'"
+                v-if="item.category === 'Hotel'"
               />
               <UiIcon
                 :icon="Car01Icon"
@@ -86,7 +86,7 @@
                   <div class="font-light">{{ detailData.website }}</div>
                 </div>
               </div>
-              <div class="flex gap-2" v-if="item.category === 'Accommodation'">
+              <div class="flex gap-2" v-if="item.category === 'Hotel'">
                 <UiIcon :icon="Clock01Icon" size="20" class="mt-[1px]" />
                 <div>
                   <div class="mb-1">Check in</div>
@@ -100,7 +100,7 @@
                   <div class="font-light">{{ detailData.phone }}</div>
                 </div>
               </div>
-              <div class="flex gap-2" v-if="item.category === 'Accommodation'">
+              <div class="flex gap-2" v-if="item.category === 'Hotel'">
                 <UiIcon :icon="Clock01Icon" size="20" class="mt-[1px]" />
                 <div>
                   <div class="mb-1">Check out</div>
@@ -194,7 +194,7 @@ const { getDetailItinerary } = useGenerateItinerary();
 
 const displayCategoryName = (category) => {
   const map = {
-    Accommodation: "Hotel",
+    Hotel: "Hotel",
   };
   return map[category] || category;
 };
