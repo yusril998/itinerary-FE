@@ -218,15 +218,30 @@ watchEffect(async () => {
 
 const validate = () => {
   let isValid = true;
-  errors.name = form.name ? "" : "Name tidak boleh kosong";
-  errors.startTime = form.startTime ? "" : "Start time wajib diisi";
-  errors.endTime = form.endTime ? "" : "End time wajib diisi";
-  errors.priceText = form.priceText > 0 ? "" : "Price harus lebih dari 0";
+  errors.name = form.name ? "" : "Name is required";
+  errors.startTime = form.startTime ? "" : "Start time is required";
+  errors.endTime = form.endTime ? "" : "End time is required";
+  errors.priceText = form.priceText > 0 ? "" : "Budget must be greater than 0";
+  if (form.startTime && form.endTime) {
+    const start = form.startTime;
+    const end = form.endTime;
 
+    errors.startTime = "";
+    errors.endTime = "";
+
+    if (start === end) {
+      errors.startTime = "Start time cannot be the same as end time";
+      errors.endTime = "End time cannot be the same as start time";
+      isValid = false;
+    } else if (start > end) {
+      errors.startTime = "Start time cannot be later than end time";
+      errors.endTime = "End time cannot be earlier than start time";
+      isValid = false;
+    }
+  }
   if (errors.name || errors.startTime || errors.endTime || errors.priceText) {
     isValid = false;
   }
-
   return isValid;
 };
 

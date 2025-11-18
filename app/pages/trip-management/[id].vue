@@ -92,8 +92,6 @@ import { useRouter, useRoute } from "vue-router";
 import { useToastStore } from "~/stores/toast";
 
 import {
-  Bookmark01Icon,
-  SparklesIcon,
   Calendar01Icon,
   Money02Icon,
   LocationUser02Icon,
@@ -110,7 +108,6 @@ const trip = ref(null);
 const originalTrip = ref(null);
 const tabs = ref([]);
 const activeCategory = ref("Itinerary");
-const editingField = ref(null);
 const loading = ref(false);
 const itineraryActiveTab = useState("itineraryActiveTab", () => "");
 
@@ -118,10 +115,6 @@ const { getItineraryById, updateItinerary, itinerary } = useItinerary();
 const toastStore = useToastStore();
 const router = useRouter();
 const route = useRoute();
-
-const handleBack = async () => {
-  router.push("/trip-management");
-};
 
 watch(
   trip,

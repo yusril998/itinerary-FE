@@ -1,5 +1,4 @@
 <template>
-  <!-- Hotel -->
   <div class="flex items-center" v-if="order !== 0">
     <div
       class="py-4 border-l ml-8 pl-4 border-dashed border-gray-300 text-inverse-surface text-sm"
@@ -24,7 +23,6 @@
     <DropdownFlowbite />
   </div>
 
-  <!-- Destination -->
   <div
     v-else
     class="p-5 border border-outline rounded-3xl flex justify-between items-start hover:bg-gray-50 transition cursor-pointer"
@@ -38,7 +36,7 @@
 
       <img
         v-else
-        :src="resolvedThumbnail"
+        :src="photo ? photo : resolvedThumbnail"
         alt="thumbnail"
         class="size-[103px] rounded-[20px] object-cover"
       />
@@ -102,7 +100,6 @@
         </div>
       </div>
     </div>
-    <!-- <DropdownFlowbite /> -->
   </div>
 </template>
 
@@ -135,6 +132,7 @@ const props = defineProps({
   thumbnail: { type: String, default: "" },
   distanceKm: { type: Number, default: "" },
   googleMapsUrl: { type: String, default: "" },
+  photo: { type: String, default: "" },
 });
 
 const resolvedThumbnail = ref("");
