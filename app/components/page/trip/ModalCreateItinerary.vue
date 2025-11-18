@@ -34,7 +34,7 @@
         :isLoadingStartingPoints="isLoadingStartingPoints"
         @search-destination="filterCitiesDest"
         @search-departure="filterCities"
-        @search-starting-point="filterStartingPoints"
+        @search-starting-point="handleSearchStartingPoints"
       />
 
       <PageTripCreateStepTripDetails
@@ -109,7 +109,7 @@ const tripName = ref("");
 const single = ref(null);
 const budget = ref("");
 const departure = ref("");
-const destination = ref("");
+const destination = ref({ label: "", value: "", lat: null, lon: null });
 const startDate = ref("");
 const endDate = ref("");
 const eatInADay = ref("");
@@ -176,6 +176,10 @@ watch(
   }
 );
 
+const handleSearchStartingPoints = ({ query, country, lat, lon }) => {
+  filterStartingPoints({ query, country, lat, lon });
+};
+
 const handleCloseAttempt = () => {
   showConfirmClose.value = true;
 };
@@ -221,7 +225,7 @@ const validateForm = () => {
     isValid = false;
   }
 
-  if (!destination.value.trim()) {
+  if (!destination.value?.value?.trim()) {
     errors.value.destination = "Destination is required";
     isValid = false;
   }
@@ -256,7 +260,7 @@ const validateStep = (step) => {
       isValid = false;
     }
 
-    if (!destination.value.trim()) {
+    if (!destination.value?.value?.trim()) {
       errors.value.destination = "Destination is required";
       isValid = false;
     }
@@ -339,7 +343,7 @@ watch(tripName, (v) => {
 });
 
 watch(destination, (v) => {
-  if (v?.trim()) errors.value.destination = "";
+  if (v?.value?.trim()) errors.value.destination = "";
 });
 
 watch(departure, (v) => {

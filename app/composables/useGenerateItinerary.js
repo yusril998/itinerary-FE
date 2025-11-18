@@ -123,11 +123,11 @@ export function useGenerateItinerary() {
     }
   };
 
-  const getStartingPoints = async (departure, location) => {
+  const getStartingPoints = async (departure, lat, lon) => {
     try {
       const res = await $api.post(
         "https://ai.goitinerary.xyz/v2/starting-point",
-        { departure, location },
+        { departure, lat, lon },
         {
           headers: {
             Authorization: `Bearer ${accessToken.value}`,
