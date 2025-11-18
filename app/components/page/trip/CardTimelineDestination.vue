@@ -45,11 +45,7 @@
 
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <UiIcon
-            :icon="Hotel02Icon"
-            size="20"
-            v-if="type === 'Accommodation'"
-          />
+          <UiIcon :icon="Hotel02Icon" size="20" v-if="type === 'Hotel'" />
           <UiIcon
             :icon="Airplane01Icon"
             size="20"

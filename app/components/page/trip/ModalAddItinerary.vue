@@ -162,14 +162,9 @@ watch(
 );
 watch(modelValue, (v) => emit("update:modelValue", v));
 
-const getCategoriesModal = [
-  "Accommodation",
-  "Transport",
-  "Food & Drink",
-  "Attraction",
-];
+const getCategoriesModal = ["Hotel", "Transport", "Food & Drink", "Attraction"];
 
-const activeCategoryModal = ref("Accommodation");
+const activeCategoryModal = ref("Hotel");
 const searchQuery = ref("");
 const searchResults = ref([]);
 const selectedRecommendation = ref(null);

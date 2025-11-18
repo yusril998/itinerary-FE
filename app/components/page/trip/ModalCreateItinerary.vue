@@ -402,7 +402,7 @@ const handleSubmit = async () => {
     who: single.value,
     budget: budget.value,
     departure: departure.value,
-    destination: destination.value,
+    destination: destination.value.value,
     start_date: formatDateOnly(startDate.value),
     end_date: formatDateOnly(endDate.value),
     starting_point: startingPoint.value || "",
