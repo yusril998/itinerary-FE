@@ -106,9 +106,14 @@ export const useTripForm = () => {
     for (const day of newTrip.days) {
       for (const item of day.items) {
         try {
-          const res = await $fetch(
+          let res = await $fetch(
             `/api/unsplash?query=${encodeURIComponent(item.name)}`
           );
+
+          if (!res?.image) {
+            res = await $fetch(`/api/unsplash?query=wisata`);
+          }
+
           item.photo = res?.image ?? null;
         } catch {
           item.photo = null;
