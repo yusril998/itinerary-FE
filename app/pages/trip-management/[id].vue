@@ -163,8 +163,6 @@ onMounted(async () => {
       localStorage.setItem("tripResponse", JSON.stringify(formatted));
     }
   } catch (err) {
-    console.error("Gagal mengambil itinerary dari API:", err);
-
     const storedTrip = localStorage.getItem("tripResponse");
     if (storedTrip) {
       trip.value = JSON.parse(storedTrip);

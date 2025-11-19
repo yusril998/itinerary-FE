@@ -20,7 +20,7 @@ const openModalCreate = ref(false);
 const openModalGenerate = ref(false);
 const isGenerateDone = ref(false);
 const active = ref(0);
-
+const openBudgetTightModal = ref(false);
 const page = ref(1);
 const limit = 8;
 const observerTarget = ref(null);
@@ -63,6 +63,21 @@ onMounted(async () => {
     if (observerTarget.value) observer.unobserve(observerTarget.value);
   });
 });
+
+const confirmClose = () => {
+  openBudgetTightModal.value = false;
+  openModalCreate.value = true;
+};
+
+const cancelClose = () => {
+  openBudgetTightModal.value = false;
+};
+
+const handleBudgetTight = () => {
+  openModalCreate.value = false;
+  openModalGenerate.value = false;
+  openBudgetTightModal.value = true;
+};
 </script>
 
 <template>
@@ -131,12 +146,19 @@ onMounted(async () => {
       v-model="openModalCreate"
       @openGenerate="handleOpenGenerate"
       @doneGenerate="isGenerateDone = true"
+      @budget-tight="handleBudgetTight"
     />
 
     <PageTripModalGenerateItinerary
       v-show="openModalGenerate"
       v-model="openModalGenerate"
       :isLoadingDone="isGenerateDone"
+    />
+
+    <PageTripCreateModalBudgetTight
+      v-model="openBudgetTightModal"
+      @confirm-close="confirmClose"
+      @cancel-close="cancelClose"
     />
   </section>
 </template>
