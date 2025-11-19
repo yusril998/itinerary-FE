@@ -137,6 +137,14 @@ export const useTripForm = () => {
       } catch (err) {
         console.error(`Generate trip failed (attempt ${attempt}):`, err);
 
+        const msg = err?.response?._data?.messages || err?.messages;
+        if (msg === "the budget's abit tight") {
+          emit("budgetTight", msg);
+          emit("doneGenerate");
+          isSubmitting.value = false;
+          return;
+        }
+
         toastStore.handleShowToast({
           isShow: true,
           message: `Failed to generate itinerary (attempt ${attempt})`,

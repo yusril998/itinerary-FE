@@ -96,7 +96,12 @@ import { useTripForm } from "~/composables/useTripForm";
 
 const showConfirmClose = ref(false);
 const props = defineProps({ modelValue: Boolean });
-const emit = defineEmits(["update:modelValue", "openGenerate", "doneGenerate"]);
+const emit = defineEmits([
+  "update:modelValue",
+  "openGenerate",
+  "doneGenerate",
+  "budgetTight",
+]);
 
 const isOpen = computed({
   get: () => props.modelValue,
@@ -121,6 +126,7 @@ const destinationDayList = ref(destinationDayListData);
 const eatDaylist = ref(eatDayListData);
 const vibeOptions = ref(vibeOptionsData);
 const selectedVibes = ref([]);
+const firstOpen = ref(true);
 const {
   filteredCities,
   filteredCitiesDest,
@@ -147,7 +153,9 @@ const errors = ref({
 });
 
 watch(isOpen, (val) => {
-  if (val) {
+  if (val && firstOpen.value) {
+    firstOpen.value = false;
+
     tripName.value = "";
     single.value = null;
     budget.value = "";
@@ -155,6 +163,7 @@ watch(isOpen, (val) => {
     destination.value = "";
     startDate.value = "";
     endDate.value = "";
+
     errors.value = {
       tripName: "",
       who: "",
@@ -187,6 +196,7 @@ const handleCloseAttempt = () => {
 const confirmClose = () => {
   showConfirmClose.value = false;
   isOpen.value = false;
+  firstOpen.value = true;
 };
 
 const cancelClose = () => {
