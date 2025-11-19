@@ -140,6 +140,12 @@ const isLoadingImage = ref(true);
 const emit = defineEmits(["click", "edit", "delete"]);
 
 watchEffect(async () => {
+  if (props.photo && props.photo !== "") {
+    isLoadingImage.value = false;
+    resolvedThumbnail.value = props.photo;
+    return;
+  }
+
   try {
     isLoadingImage.value = true;
 
