@@ -37,13 +37,24 @@
     <ModalEditItem
       :show="showEditModal"
       :item="selectedItem"
+      :selected-id="itinerarySelectedId"
       @close="showEditModal = false"
       @save="handleSaveEdit"
+      @open-add-itinerary="openAddItineraryFromEdit"
     />
 
     <PageTripConfirmDeleteItem
       v-model="showConfirmDelete"
       @confirm-delete="handleDelete(uuidToDelete)"
+    />
+
+    <PageTripModalAddItinerary
+      v-model="openModalAddItinerary"
+      :trip="trip"
+      :activeDayIndex="0"
+      :selected-id="itinerarySelectedId"
+      @add-itinerary="handleAddItinerary"
+      @update-itinerary="handleUpdateItinerary"
     />
   </section>
 </template>
@@ -55,9 +66,15 @@ import ModalDetail from "@/components/page/trip/ModalDetail.vue";
 import ModalEditItem from "@/components/page/trip/ModalEditItem.vue";
 import { useToastStore } from "~/stores/toast";
 
+const itinerarySelectedId = useState("itinerarySelectedId");
+
 const props = defineProps({
   items: {
     type: Array,
+    required: true,
+  },
+  trip: {
+    type: Object,
     required: true,
   },
 });
@@ -72,6 +89,7 @@ const selectedItem = ref(null);
 const viewedItem = ref(null);
 const showConfirmDelete = ref(false);
 const uuidToDelete = ref(null);
+const openModalAddItinerary = ref(false);
 
 const openDetail = (item) => {
   selectedPlace.value = item.name;
@@ -84,6 +102,12 @@ const openDetail = (item) => {
 const requestDelete = (uuid) => {
   uuidToDelete.value = uuid;
   showConfirmDelete.value = true;
+};
+
+const openAddItineraryFromEdit = (id) => {
+  itinerarySelectedId.value = id;
+  showEditModal.value = false;
+  openModalAddItinerary.value = true;
 };
 
 const handleDelete = (uuid) => {
@@ -117,6 +141,7 @@ const handleDelete = (uuid) => {
 
 const openEdit = (item) => {
   selectedItem.value = { ...item };
+  itinerarySelectedId.value = item.uuid;
   showEditModal.value = true;
 };
 
@@ -157,5 +182,90 @@ const handleSaveEdit = (updated) => {
   }
 
   showEditModal.value = false;
+};
+
+const handleAddItinerary = ({ recommendation, category }) => {
+  if (!recommendation || !trip.value) return;
+
+  const targetDay = trip.value.days?.[active.value || 0];
+  if (!targetDay) return;
+
+  const newItem = {
+    address: recommendation.address,
+    address_detail: recommendation.address,
+    category,
+    cost_estimate: recommendation.cost_estimate || 0,
+    distance_km: "0",
+    google_maps_url: `https://www.google.com/maps?q=${encodeURIComponent(
+      recommendation.name + " " + recommendation.address
+    )}`,
+    lat: "0",
+    lon: "0",
+    name: recommendation.name,
+    notes: "-",
+    photo: "",
+    time: "",
+    title: recommendation.name,
+    description: recommendation.description || "",
+    uuid: crypto.randomUUID(),
+  };
+
+  targetDay.items = [...(targetDay.items || []), newItem];
+
+  localStorage.setItem("tripResponse", JSON.stringify(trip.value));
+
+  toastStore.handleShowToast({
+    isShow: true,
+    message: `${recommendation.name} added to itinerary.`,
+    type: "success",
+    timer: 2500,
+  });
+};
+
+const handleUpdateItinerary = ({ uuid, recommendation, category }) => {
+  const storedTrip = localStorage.getItem("tripResponse");
+  if (!storedTrip) return;
+  const tripData = JSON.parse(storedTrip);
+
+  for (const day of tripData.days) {
+    const item = day.items.find((i) => i.uuid === uuid);
+    if (item) {
+      item.name = recommendation.name;
+      item.description = recommendation.description || "";
+      item.address = recommendation.address;
+      item.category = category;
+      item.cost_estimate = recommendation.cost_estimate || 0;
+      item.title = recommendation.name;
+      item.photo =
+        recommendation.thumbnail || recommendation.image_url || item.photo;
+      break;
+    }
+  }
+
+  localStorage.setItem("tripResponse", JSON.stringify(tripData));
+
+  const idx = props.items.findIndex((i) => i.uuid === uuid);
+  if (idx !== -1) {
+    props.items[idx] = {
+      ...props.items[idx],
+      name: recommendation.name,
+      description: recommendation.description || "",
+      address: recommendation.address,
+      category: category,
+      cost_estimate: recommendation.cost_estimate || 0,
+      title: recommendation.name,
+      photo:
+        recommendation.thumbnail ||
+        recommendation.image_url ||
+        props.items[idx].photo,
+    };
+  }
+
+  toastStore.handleShowToast({
+    isShow: true,
+    message: `${recommendation.name} updated successfully.`,
+    type: "success",
+    timer: 2500,
+  });
 };
 </script>

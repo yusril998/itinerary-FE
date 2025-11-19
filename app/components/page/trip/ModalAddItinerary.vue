@@ -132,7 +132,7 @@
 </template>
 
 <script setup>
-import { ref, watch, watchEffect } from "vue";
+import { ref, watch } from "vue";
 import Category from "~/pages/trip-management/category.vue";
 import { useToastStore } from "~/stores/toast";
 import { useGenerateItinerary } from "~/composables/useGenerateItinerary";
@@ -151,9 +151,17 @@ const props = defineProps({
     type: Number,
     default: 0,
   },
+  selectedId: {
+    type: String,
+    default: "",
+  },
 });
 
-const emit = defineEmits(["update:modelValue", "add-itinerary"]);
+const emit = defineEmits([
+  "update:modelValue",
+  "add-itinerary",
+  "update-itinerary",
+]);
 
 const modelValue = ref(props.modelValue);
 watch(
@@ -228,10 +236,23 @@ const handleSearchRecommendation = async () => {
 
 const handleAddItinerary = () => {
   if (!selectedRecommendation.value) return;
-  emit("add-itinerary", {
-    recommendation: selectedRecommendation.value,
-    category: activeCategoryModal.value,
-  });
+
+  if (props.selectedId) {
+    emit("update-itinerary", {
+      uuid: props.selectedId,
+      recommendation: {
+        ...selectedRecommendation.value,
+        thumbnail: selectedRecommendation.value.thumbnail,
+        image_url: selectedRecommendation.value.image_url,
+      },
+      category: activeCategoryModal.value,
+    });
+  } else {
+    emit("add-itinerary", {
+      recommendation: selectedRecommendation.value,
+      category: activeCategoryModal.value,
+    });
+  }
 
   modelValue.value = false;
   selectedRecommendation.value = null;
