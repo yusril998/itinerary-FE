@@ -65,6 +65,7 @@
       <TimelineDestinatonSection
         v-if="filteredItems.length"
         :items="filteredItems"
+        :trip="trip"
       />
       <p v-else class="text-on-surface-variant text-center mt-5">
         No items found for this category.
@@ -126,10 +127,22 @@ watch(
   { deep: true }
 );
 
+watch(
+  () => trip.value,
+  (val) => {
+    if (val?.days?.length) {
+      itineraryActiveTab.value = val.days[0].date.split("T")[0];
+    }
+  },
+  { immediate: true }
+);
+
 watch(active, (newIndex) => {
   if (trip.value?.days?.[newIndex]) {
     const selectedDate = trip.value.days[newIndex].date;
     itineraryActiveTab.value = selectedDate?.split("T")[0];
+  } else {
+    itineraryActiveTab.value = trip.value.days[0].date;
   }
 });
 

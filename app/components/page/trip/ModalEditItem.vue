@@ -16,7 +16,7 @@
       <form @submit.prevent="handleSubmit">
         <div
           class="p-5 border border-outline rounded-3xl flex justify-between items-start hover:bg-gray-50 transition cursor-pointer mb-4"
-          @click="$emit('click')"
+          @click.stop="emit('open-add-itinerary', props.selectedId)"
         >
           <div class="flex items-center gap-5">
             <img
@@ -152,11 +152,13 @@ import {
 const props = defineProps({
   show: Boolean,
   item: Object,
+  selectedId: String,
 });
 
-const emit = defineEmits(["close", "save"]);
+const emit = defineEmits(["close", "save", "open-add-itinerary"]);
 const resolvedThumbnail = ref("");
 const itineraryActiveTab = useState("itineraryActiveTab");
+const itinerarySelectedId = useState("itinerarySelectedId");
 
 const form = reactive({
   name: "",
