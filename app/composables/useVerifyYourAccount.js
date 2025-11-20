@@ -35,7 +35,7 @@ export function useVerifyYourAccount() {
     errorMsg.value = null;
 
     try {
-      const res = await $api.post("/auth/verify-otp", {
+      const res = await $api.put("/auth/verify-otp", {
         email,
         otp: otpCode,
       });
@@ -57,10 +57,11 @@ export function useVerifyYourAccount() {
       if (status === 401) {
         errorMsg.value = "Email atau kode OTP salah.";
       } else {
-        errorMsg.value =
-          error?.response?.data?.meta?.message ||
-          error?.message ||
-          "Terjadi kesalahan. Silakan coba lagi.";
+        errorMsg.value = "kode OTP salah.";
+        // errorMsg.value =
+        //   error?.response?.data?.meta?.message ||
+        //   error?.message ||
+        //   "Terjadi kesalahan. Silakan coba lagi.";
       }
 
       toastStore.handleShowToast({

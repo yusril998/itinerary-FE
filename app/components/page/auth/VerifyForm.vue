@@ -23,7 +23,7 @@
   </div>
 
   <!-- Tampilkan pesan error jika ada -->
-  <p v-if="errorMsg" class="text-red-500 text-sm text-center mt-2">
+  <p v-if="errorMsg" class="text-red-500 text-sm text-center my-2">
     {{ errorMsg }}
   </p>
 </template>
@@ -50,7 +50,7 @@ const handleSubmit = async () => {
 
   if (result.success) {
     localStorage.removeItem("verify_email");
-    router.push("/auth");
+    router.push("/profile");
   }
   // kalau gagal, tidak redirect — cukup tampilkan pesan error
 };

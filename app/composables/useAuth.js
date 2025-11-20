@@ -200,6 +200,12 @@ export function useAuth() {
         type: "success",
       });
       router.push("/profile");
+
+      // if (res.user.is_verified) {
+      //   router.push("/profile");
+      // } else {
+      //   router.push("/auth/verify-your-account");
+      // }
       return true;
     } catch (e) {
       errorMsg.value = "Invalid email or password";
