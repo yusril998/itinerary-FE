@@ -91,11 +91,9 @@ function handleCountryChange(country) {
 watch(
   phone,
   (val) => {
-    phone.value = val.replace("0", ""); // hapus semua 0 di awal
-
     // Jika user mencoba mengetik prefix yang dilarang
     if (val.startsWith("0")) {
-      console.log(typeof val);
+      phone.value = val.replace("0", ""); // hapus semua 0 di awal
     }
 
     if (val.startsWith("62")) {

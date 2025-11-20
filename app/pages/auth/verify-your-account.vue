@@ -15,12 +15,13 @@
 
       <p class="text-s font-montserrat text-on-surface-variant mb-7">
         Didn’t get the code?
-        <span
-          class="font-semibold text-primary cursor-pointer"
+        <button
+          :disabled="formattedTime !== '0:00'"
+          class="font-semibold text-primary disabled:text-neutral-600 cursor-pointer"
           @click="handleResend"
         >
           Resend code
-        </span>
+        </button>
       </p>
     </div>
   </section>
@@ -28,11 +29,15 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
+import { useUserStore } from "../../stores/user";
 
 definePageMeta({ layout: "blank" });
 useHead({ title: "YourPacker | Verify Your Account" });
 
 const timeLeft = ref(90);
+const { $api } = useNuxtApp();
+const userStore = useUserStore();
+
 let timerInterval = null;
 
 const formattedTime = computed(() => {
@@ -55,9 +60,13 @@ onUnmounted(() => {
   clearInterval(timerInterval);
 });
 
-const handleResend = () => {
+const handleResend = async () => {
+  const res = await $api.post("/auth/resend-otp", {
+    email: localStorage.getItem("verify_email"),
+  });
+
   if (timeLeft.value === 0) {
-    timeLeft.value = 59;
+    timeLeft.value = 90;
 
     timerInterval = setInterval(() => {
       if (timeLeft.value > 0) {

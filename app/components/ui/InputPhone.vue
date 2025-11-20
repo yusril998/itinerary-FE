@@ -100,12 +100,6 @@ const border = computed(() => {
   if (props.error) return "border-red-400 focus-within:border-red-500";
   return "border-neutral-200 focus-within:border-neutral-900";
 });
-function preventLeadingZero(e) {
-  // Hanya blok kalau input kosong & user menekan '0'
-  if (e.key === "0" && internal.value.length === 0) {
-    e.preventDefault();
-  }
-}
 
 const open = ref(false);
 function toggleDropdown() {

@@ -11,9 +11,9 @@ export default defineNuxtRouteMiddleware((to, from) => {
     return navigateTo("/auth");
   }
 
-  if (isAuthenticated && to.path.startsWith("/auth")) {
-    const lastRoute = useCookie("last_protected_route");
+  // if (isAuthenticated && to.path.startsWith("/auth")) {
+  //   const lastRoute = useCookie("last_protected_route");
 
-    return navigateTo("/");
-  }
+  //   return navigateTo("/");
+  // }
 });
