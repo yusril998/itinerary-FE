@@ -1,5 +1,9 @@
 <template>
-  <UiModal v-model="modelValue" title="Add Itinerary" :isFooter="false">
+  <UiModal
+    v-model="modelValue"
+    :title="selectedId ? 'Edit Itinerary' : 'Add Itinerary'"
+    :isFooter="false"
+  >
     <div class="px-8 pb-8 space-y-5 min-w-2xl">
       <Category
         :categories="getCategoriesModal"

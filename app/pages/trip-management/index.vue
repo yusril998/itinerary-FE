@@ -24,6 +24,7 @@ const openBudgetTightModal = ref(false);
 const page = ref(1);
 const limit = 8;
 const observerTarget = ref(null);
+const stepTab = ref(1);
 
 const handleOpenGenerate = () => {
   isGenerateDone.value = false;
@@ -66,6 +67,7 @@ onMounted(async () => {
 
 const confirmClose = () => {
   openBudgetTightModal.value = false;
+  stepTab.value = 2;
   openModalCreate.value = true;
 };
 
@@ -144,6 +146,7 @@ const handleBudgetTight = () => {
     <PageTripModalCreateItinerary
       v-show="openModalCreate"
       v-model="openModalCreate"
+      v-model:stepTab="stepTab"
       @openGenerate="handleOpenGenerate"
       @doneGenerate="isGenerateDone = true"
       @budget-tight="handleBudgetTight"

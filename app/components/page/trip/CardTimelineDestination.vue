@@ -5,12 +5,6 @@
     >
       {{ distanceKm }} KM
     </div>
-    <div class="text-sm font-semibold ml-10">
-      <a :href="googleMapsUrl" target="_blank" class="flex gap-2">
-        <span>Direction</span>
-        <UiIcon :icon="MapsIcon" size="20" />
-      </a>
-    </div>
   </div>
   <div
     v-if="type === 'hotel'"
@@ -96,6 +90,17 @@
           >
             <UiIcon :icon="Delete01Icon" size="20" />
             <h1 class="text-sm font-bold">Delete</h1>
+          </div>
+          <div class="text-sm font-semibold">
+            <a
+              :href="googleMapsUrl"
+              target="_blank"
+              class="flex gap-2"
+              @click.stop
+            >
+              <span>Direction</span>
+              <UiIcon :icon="MapsIcon" size="20" />
+            </a>
           </div>
         </div>
       </div>

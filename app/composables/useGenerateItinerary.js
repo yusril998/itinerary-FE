@@ -28,7 +28,7 @@ export function useGenerateItinerary() {
         isShow: true,
         message:
           err?.response?._data?.message ||
-          "Gagal membuat itinerary. Silakan coba lagi.",
+          "Sorry we couldn’t create your itinerary. Please try again.",
         type: "error",
         timer: 4000,
       });
@@ -115,7 +115,7 @@ export function useGenerateItinerary() {
       console.error("Error adding itinerary:", err);
       toastStore.handleShowToast({
         isShow: true,
-        message: "Gagal menambahkan itinerary.",
+        message: "Failed to add itinerary.",
         type: "error",
         timer: 3000,
       });
@@ -144,8 +144,7 @@ export function useGenerateItinerary() {
       toastStore.handleShowToast({
         isShow: true,
         message:
-          err?.response?._data?.message ||
-          "Gagal memuat daftar starting point.",
+          err?.response?._data?.message || "Failed to get starting point.",
         type: "error",
         timer: 3000,
       });
@@ -175,7 +174,7 @@ export function useGenerateItinerary() {
       toastStore.handleShowToast({
         isShow: true,
         message:
-          err?.response?._data?.message || "Gagal memuat detail itinerary.",
+          err?.response?._data?.message || "Failed to load detail itinerary.",
         type: "error",
         timer: 3000,
       });
