@@ -43,7 +43,7 @@
                 size="24"
                 class="text-on-surface-variant"
               />
-              {{ trip.who }} {{ trip.who === 1 ? "Traveler" : "Travelers" }}
+              {{ trip.who }} {{ trip.who === "1" ? "Traveler" : "Travelers" }}
             </span>
             <span
               class="text-base text-on-surface-variant flex gap-2 items-center"
@@ -245,7 +245,6 @@ const handleAddItinerary = ({ recommendation, category }) => {
     photo: "",
     time: "",
     title: recommendation.name,
-    description: recommendation.description || "",
     uuid: crypto.randomUUID(),
   };
 

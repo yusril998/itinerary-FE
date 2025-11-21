@@ -111,13 +111,6 @@
         Searching recommendations...
       </div>
 
-      <div
-        v-else-if="!isSearching && searchQuery && !searchResults.length"
-        class="text-on-surface-variant"
-      >
-        No results found.
-      </div>
-
       <div v-else class="text-inverse-surface text-center py-10">
         <UiIcon :icon="SearchIcon" size="40" class="mb-6 mx-auto" />
         Search for destination, hotel, transport or attractions.

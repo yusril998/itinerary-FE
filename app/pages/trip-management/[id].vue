@@ -65,7 +65,7 @@
       <TimelineDestinatonSection
         v-if="filteredItems.length"
         :items="filteredItems"
-        :trip="trip"
+        :trip="trip.value"
       />
       <p v-else class="text-on-surface-variant text-center mt-5">
         No items found for this category.
