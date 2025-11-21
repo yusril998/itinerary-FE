@@ -71,6 +71,7 @@
         ref="timelineRef"
         v-if="filteredItems.length"
         :items="filteredItems"
+        :trip="trip"
       />
       <p v-else class="text-on-surface-variant text-center mt-5">
         No items found for this category.
