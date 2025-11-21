@@ -96,12 +96,17 @@
           <button
             v-for="day in daysInMonth"
             :key="day"
-            class="mx-auto my-0.5 h-9 w-9 rounded-full hover:bg-primary/10"
-            :class="{
-              'bg-primary text-white': isSelected(day),
-              'ring-1 ring-primary': isToday(day),
-            }"
-            @click="selectDate(day)"
+            class="mx-auto my-0.5 h-9 w-9 rounded-full"
+            :class="[
+              isDisabled(day)
+                ? 'opacity-40 cursor-not-allowed'
+                : 'hover:bg-primary/10 cursor-pointer',
+
+              isSelected(day) ? 'bg-primary text-white' : '',
+              isToday(day) ? 'ring-1 ring-primary' : '',
+            ]"
+            :disabled="isDisabled(day)"
+            @click="!isDisabled(day) && selectDate(day)"
           >
             {{ day }}
           </button>
@@ -182,8 +187,9 @@ const props = defineProps({
   modelValue: { type: Date, default: null },
   placeholder: { type: String, default: "dd/mm/yyyy" },
   label: { type: String, default: "" },
-  id: { type: String, default: undefined }, // optional: custom id
+  id: { type: String, default: undefined },
   disabled: { type: Boolean, default: false },
+  minDate: { type: Date, default: null },
   error: {
     default: false,
     validator: (v) => typeof v === "boolean" || typeof v === "string",
@@ -343,6 +349,13 @@ function setToday() {
 function onClickOutside(e) {
   if (!root.value) return;
   if (!root.value.contains(e.target)) open.value = false;
+}
+
+function isDisabled(day) {
+  if (!props.minDate) return false;
+
+  const date = new Date(currentYear.value, currentMonth.value, day);
+  return date < props.minDate;
 }
 
 onMounted(() => document.addEventListener("mousedown", onClickOutside));

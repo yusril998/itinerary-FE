@@ -14,7 +14,10 @@
       <div
         class="bg-white w-[43vw] h-full sm:h-auto p-6 sm:p-8 shadow-lg relative overflow-y-auto rounded-l-[20px]"
       >
-        <div v-if="loading" class="text-center py-20 text-gray-500">
+        <div
+          v-if="loading"
+          class="text-center flex items-center justify-center text-gray-500 h-[80vh]"
+        >
           Loading...
         </div>
 

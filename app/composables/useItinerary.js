@@ -66,7 +66,7 @@ export const useItinerary = () => {
     isError.value = false;
     errorMessage.value = "";
 
-    const storedTrip = localStorage.getItem("tripPayload");
+    const storedTrip = localStorage.getItem("tripResponse");
     if (!storedTrip) {
       isError.value = true;
       errorMessage.value = "No trip data found in localStorage.";
@@ -87,7 +87,10 @@ export const useItinerary = () => {
       eat_in_a_day: trip.eat_in_a_day,
       destination_in_a_day: trip.destination_in_a_day,
       travel_vibe: trip.travel_vibe,
+      days: trip.days,
     };
+
+    console.log(payload);
 
     loading.value = true;
     try {
