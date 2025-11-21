@@ -1,7 +1,9 @@
 <template>
   <div>
     <div class="text-xl font-semibold mb-1">Whats your travel vibe?</div>
-    <div class="text-on-surface-variant mb-5">Select one or more</div>
+    <div class="text-on-surface-variant mb-5">
+      Feel free to choose one or more, or skip if none fit you.
+    </div>
 
     <div class="flex gap-3 flex-wrap">
       <span

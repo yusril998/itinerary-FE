@@ -95,7 +95,10 @@ import {
 import { useTripForm } from "~/composables/useTripForm";
 
 const showConfirmClose = ref(false);
-const props = defineProps({ modelValue: Boolean });
+const props = defineProps({
+  modelValue: Boolean,
+  stepTab: Number,
+});
 const emit = defineEmits([
   "update:modelValue",
   "openGenerate",
@@ -106,6 +109,11 @@ const emit = defineEmits([
 const isOpen = computed({
   get: () => props.modelValue,
   set: (val) => emit("update:modelValue", val),
+});
+
+const stepTab = computed({
+  get: () => props.stepTab,
+  set: (val) => emit("update:stepTab", val),
 });
 
 const toastStore = useToastStore();
@@ -120,13 +128,13 @@ const endDate = ref("");
 const eatInADay = ref("");
 const destinationInADay = ref("");
 const isSubmitting = ref(false);
-const stepTab = ref(1);
 const travelerList = ref(travelerListData);
 const destinationDayList = ref(destinationDayListData);
 const eatDaylist = ref(eatDayListData);
 const vibeOptions = ref(vibeOptionsData);
 const selectedVibes = ref([]);
 const firstOpen = ref(true);
+const initialBudget = ref("");
 const {
   filteredCities,
   filteredCitiesDest,
@@ -184,6 +192,12 @@ watch(
     }
   }
 );
+
+watch(stepTab, (val) => {
+  if (val === 2) {
+    initialBudget.value = budget.value;
+  }
+});
 
 const handleSearchStartingPoints = ({ query, country, lat, lon }) => {
   filterStartingPoints({ query, country, lat, lon });
@@ -329,6 +343,9 @@ const validateStep = (step) => {
 
     if (!budget.value || Number(budget.value) <= 0) {
       errors.value.budget = "Please enter budget";
+      isValid = false;
+    } else if (budget.value === initialBudget.value) {
+      errors.value.budget = "You need to increase the budget to proceed";
       isValid = false;
     }
   }
