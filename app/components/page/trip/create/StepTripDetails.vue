@@ -61,6 +61,7 @@
         v-model="localEndDate"
         label="End date"
         class="w-full"
+        :minDate="localStartDate ? new Date(localStartDate) : null"
         :error="errors.endDate"
       />
     </div>
