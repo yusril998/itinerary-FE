@@ -1,6 +1,6 @@
 <template>
   <header
-    class="flex items-center justify-between p-5 border-b border-[#E5E6E6] bg-white relative"
+    class="flex items-center justify-between p-5 md:border-b border-[#E5E6E6] bg-white relative"
   >
     <!-- Judul halaman -->
 
@@ -14,7 +14,7 @@
     </div>
 
     <h1
-      class="text-[14px] font-montserrat md:text-[20px] font-semibold capitalize flex items-center gap-3"
+      class="text-base font-montserrat md:text-[20px] font-semibold capitalize flex items-center gap-3"
     >
       <span iv v-if="backLink" class="flex-none">
         <NuxtLink :to="backLink">

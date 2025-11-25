@@ -1,7 +1,7 @@
 <template>
   <div
     @click="$router.push(`/trip-management/${id}`)"
-    class="relative overflow-hidden rounded-2xl w-full aspect-[3/2] group cursor-pointer"
+    class="relative overflow-hidden rounded-2xl w-full aspect-[4/2] md:aspect-[3/2] group cursor-pointer"
   >
     <div
       v-if="isLoading"
@@ -30,12 +30,12 @@
 
     <div
       v-show="!isLoading"
-      class="absolute bottom-0 left-0 right-0 p-4 text-white"
+      class="absolute bottom-0 left-0 right-0 p-3 md:p-4 text-white"
     >
-      <h3 class="font-semibold text-lg line-clamp-2">
+      <h3 class="font-semibold text-base md:text-lg line-clamp-2">
         {{ title }}
       </h3>
-      <p class="text-sm text-white/90 mt-1">
+      <p class="text-xs md:text-sm text-white/90 mt-1">
         {{ days }} {{ days === 1 ? "day" : "days" }} • {{ travelers }}
         {{ travelers === 1 ? "traveler" : "travelers" }} • Rp{{
           formatNumber(price)

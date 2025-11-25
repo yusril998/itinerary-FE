@@ -5,7 +5,7 @@
         <PageProfilePhotoSection />
       </div>
       <div
-        class="col-span-2 flex flex-col gap-5 rounded-3xl bg-white"
+        class="col-span-2 flex flex-col gap-5 rounded-3xl bg-white mb-5"
         data-aos="fade-up"
       >
         <div class="">
@@ -20,17 +20,17 @@
         </div>
         <hr class="text-outline mx-6" />
         <PageProfileSocialMediaSection />
+
+        <div class="flex justify-end p-5 pt-0">
+          <UiButton
+            @click="user.editUser"
+            :button-type="'primary'"
+            text="Save changes"
+            class="w-40"
+          />
+        </div>
       </div>
     </section>
-    <div
-      class="w-full min-h-[88px] bg-white my-5 flex items-center justify-end px-7 rounded-lg"
-    >
-      <UiButton
-        @click="user.editUser"
-        :button-type="'primary'"
-        text="Save changes"
-      />
-    </div>
 
     <GlobalModalLoading v-if="user.loading.value" />
   </ClientOnly>

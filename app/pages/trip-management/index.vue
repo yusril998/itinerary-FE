@@ -95,6 +95,7 @@ const handleBudgetTight = () => {
           :icon="PlusSignIcon"
           :icon-position="'left'"
           text="New Trip"
+          class="hidden md:flex"
         />
       </div>
     </div>
@@ -142,6 +143,15 @@ const handleBudgetTight = () => {
         />
       </EmptyState>
     </div>
+
+    <UiButton
+      @click="openModalCreate = true"
+      button-type="primary"
+      :icon="PlusSignIcon"
+      :icon-position="'left'"
+      text=""
+      class="flex md:hidden absolute w-12 h-12 rounded-full !px-0 bottom-32 right-5"
+    />
 
     <PageTripModalCreateItinerary
       v-show="openModalCreate"
