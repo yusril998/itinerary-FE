@@ -38,7 +38,7 @@
                 size="24"
                 class="text-on-surface-variant"
               />
-              {{ trip.who }} Traveler
+              {{ trip.who }} {{ trip.who === "1" ? "Traveler" : "Travelers" }}
             </span>
             <span
               class="text-base text-on-surface-variant flex gap-2 items-center"

@@ -8,7 +8,7 @@
         v-for="(item, index) in listMenu"
         :key="index"
         type="button"
-        class="inline-flex flex-col gap-1 items-center relative justify-center px-5 hover:bg-gray-50 dark:hover:bg-gray-800 group"
+        class="inline-flex flex-col gap-1 items-center relative justify-start pt-5 px-5 hover:bg-gray-50 dark:hover:bg-gray-800 group"
         :class="[
           item.url === $route.fullPath
             ? ' text-primary'
@@ -18,7 +18,7 @@
         <UiIcon :icon="item.icon" size="24" />
         <span
           v-if="item.url === $route.fullPath"
-          class="absolute text-center leading-tight bottom-4 text-xs-bold"
+          class="text-center leading-tight bottom-4 text-xs mt-1"
           >{{ item.name }}</span
         >
       </NuxtLink>
@@ -36,11 +36,11 @@ import {
 const listMenu = ref([
   { name: "Home", url: "/home", icon: Home12Icon },
   {
-    name: "Trip  ",
+    name: "Trip Management",
     url: "/trip-management",
     icon: Calendar04Icon,
   },
-  { name: "Calendar", url: "/calendar", icon: Globe02Icon },
+  { name: "Calendar", url: "/calendar", icon: Calendar04Icon },
   {
     name: "Profile",
     url: "/profile",
