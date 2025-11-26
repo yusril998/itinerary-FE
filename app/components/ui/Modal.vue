@@ -20,7 +20,7 @@
     >
       <!-- Header -->
       <div v-if="isHeader" class="flex justify-between items-center p-5">
-        <h3 class="text-2xl font-semibold text-on-surface">
+        <h3 class="text-base md:text-2xl font-semibold text-on-surface">
           {{ title }}
         </h3>
         <button

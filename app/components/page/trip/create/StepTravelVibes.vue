@@ -1,7 +1,9 @@
 <template>
   <div>
-    <div class="text-xl font-semibold mb-1">Whats your travel vibe?</div>
-    <div class="text-on-surface-variant mb-5">
+    <div class="text-lg md:text-xl font-semibold mb-1">
+      Whats your travel vibe?
+    </div>
+    <div class="text-on-surface-variant mb-5 text-xs md:text-base">
       Feel free to choose one or more, or skip if none fit you.
     </div>
 
@@ -10,7 +12,7 @@
         v-for="(vibe, i) in vibeOptions"
         :key="i"
         @click="toggle(vibe)"
-        class="p-[6px] rounded-full border flex gap-2 items-center pr-4 cursor-pointer transition-colors duration-200"
+        class="p-[5px] md:p-[6px] rounded-full border flex gap-2 items-center pr-4 cursor-pointer transition-colors duration-200 text-xs md:text-base"
         :class="[
           modelValue.includes(vibe)
             ? 'border-orange-500 bg-orange-50 text-orange-700'
@@ -18,7 +20,7 @@
         ]"
       >
         <div
-          class="w-8 h-8 rounded-full flex items-center justify-center"
+          class="w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center"
           :class="[
             modelValue.includes(vibe)
               ? 'bg-orange-500 text-white'
@@ -26,7 +28,7 @@
           ]"
         >
           <!-- Icon mapping -->
-          <UiIcon :icon="iconMap[vibe]" size="20" v-if="iconMap[vibe]" />
+          <UiIcon :icon="iconMap[vibe]" v-if="iconMap[vibe]" class="scale-80" />
         </div>
 
         {{ vibe }}

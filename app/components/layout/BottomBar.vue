@@ -30,7 +30,7 @@
 import {
   Home12Icon,
   Calendar04Icon,
-  Globe02Icon,
+  ShoppingBag01Icon,
   User02Icon,
 } from "@hugeicons/core-free-icons";
 const listMenu = ref([
@@ -38,7 +38,7 @@ const listMenu = ref([
   {
     name: "Trip Management",
     url: "/trip-management",
-    icon: Calendar04Icon,
+    icon: ShoppingBag01Icon,
   },
   { name: "Calendar", url: "/calendar", icon: Calendar04Icon },
   {

@@ -33,14 +33,14 @@
       v-model="localStartingPoint"
       :options="filteredStartingPoints"
       label="Starting Point"
-      placeholder="Select a starting point..."
+      placeholder="Where do you want to start your trip?"
       :searchable="true"
       :loading="isLoadingStartingPoints"
       :error="errors.startingPoint"
       @search="handleSearchStartingPoint"
     />
 
-    <div class="text-xs text-on-surface-variant mt-1 flex gap-1">
+    <div class="text-xxs md:text-xs text-on-surface-variant mt-1 flex gap-1">
       <UiIcon
         :icon="InformationCircleIcon"
         size="16"

@@ -121,3 +121,10 @@ select:focus {
 html {
   scroll-behavior: smooth;
 }
+
+/* Custom Shadow */
+@layer utilities {
+  .shadow-mobile {
+    @apply shadow-[0px_-4px_12px_rgba(0,0,0,0.08)] md:shadow-none;
+  }
+}
