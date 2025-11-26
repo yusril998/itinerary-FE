@@ -10,32 +10,36 @@
       w-[min(100vw-32px,700px)]
       md:w-[720px]
       lg:w-[840px]
-      max-h-[80vh]
+      max-h-[90vh]
       overflow-y-visible
       rounded-2xl
     `"
   >
     <div class="px-5 md:px-8 pb-6 sm:pb-8 font-semibold text-lg">
       <div v-for="(step, index) in steps" :key="index">
-        <div class="bg-success w-[2px] h-8 ml-6 my-2" v-if="index !== 0"></div>
-        <div class="flex gap-5 items-center transition-all duration-300">
+        <div
+          class="flex gap-3 md:gap-5 items-start transition-all duration-300"
+        >
           <div class="flex-none">
             <img
               :src="
-                index < activeStep ? '/icons/check.svg' : '/icons/check.svg'
+                index < activeStep
+                  ? '/icons/check.svg'
+                  : index == activeStep
+                  ? '/icons/loading-check.svg'
+                  : '/icons/uncheck.svg'
               "
               alt="Check icon"
-              width="48"
-              height="48"
-              class="w-12 h-12 transition-opacity duration-300"
-              :class="{
-                'opacity-100': index <= activeStep,
-                'opacity-50 grayscale': index >= activeStep,
-              }"
+              class="w-10 md:w-12 h-10 md:h-12 transition-opacity duration-300 mt-[2px]"
             />
+            <div
+              class="bg-success w-[2px] h-6 md:h-8 ml-5 md:ml-6 my-2"
+              v-if="index !== steps.length - 1"
+            ></div>
           </div>
           <div class="flex-grow">
             <div
+              class="text-base md:text-lg"
               :class="{
                 'text-success': index <= activeStep,
                 'text-on-surface-variant': index >= activeStep,
@@ -44,9 +48,9 @@
               {{ step.title }}
             </div>
             <div
-              class="text-base font-light transition-opacity duration-300"
+              class="text-sm md:text-base font-light transition-opacity duration-300"
               :class="{
-                'text-on-surface-variant': index >= activeStep,
+                'text-on-surface-variant opacity-80': index >= activeStep,
                 'text-success/80': index < activeStep,
               }"
             >

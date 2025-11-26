@@ -4,14 +4,14 @@
     <label
       v-if="label"
       :for="inputId"
-      class="mb-[6px] block text-s-bold text-on-surface font-semibold"
+      class="mb-[6px] block text-xs md:text-s-bold text-on-surface font-semibold"
     >
       {{ label }}
     </label>
 
     <!-- Trigger (read-only input) -->
     <div
-      class="flex items-center rounded-lg border border-outline h-[48px] px-5"
+      class="flex items-center rounded-lg border border-outline h-[48px] px-3 md:px-5"
       :class="
         props.disabled
           ? 'bg-gray-100 cursor-not-allowed opacity-60'
@@ -22,7 +22,7 @@
         :id="inputId"
         ref="inputEl"
         :placeholder="placeholder"
-        class="flex-1 outline-none bg-transparent cursor-pointer"
+        class="flex-1 outline-none bg-transparent cursor-pointer w-full text-sm md:text-base"
         :value="inputText"
         readonly
         @click="toggle"
@@ -60,7 +60,7 @@
     <div
       v-if="open"
       :id="panelId"
-      class="absolute mt-2 max-w-[250px] -top-0 -right-5 rounded-lg border bg-white shadow-lg p-3 z-10"
+      class="fixed md:absolute mt-2 max-w-[250px] md:-top-0 left-0 md:left-none right-0 md:-right-5 rounded-lg border bg-white shadow-lg p-3 z-10 mx-auto top-[20vh]"
       role="dialog"
       aria-modal="true"
     >

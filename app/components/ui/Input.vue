@@ -144,7 +144,7 @@ onMounted(() => {
   <label class="block w-full">
     <span
       v-if="label"
-      class="mb-[6px] block text-s-bold text-on-surface font-semibold"
+      class="mb-[6px] block text-xs md:text-s-bold text-on-surface font-semibold"
     >
       {{ label }}
     </span>

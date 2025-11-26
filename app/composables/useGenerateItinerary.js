@@ -24,14 +24,14 @@ export function useGenerateItinerary() {
     } catch (err) {
       console.error("Error generating itinerary:", err);
 
-      toastStore.handleShowToast({
-        isShow: true,
-        message:
-          err?.response?._data?.message ||
-          "Sorry we couldn’t create your itinerary. Please try again.",
-        type: "error",
-        timer: 4000,
-      });
+      // toastStore.handleShowToast({
+      //   isShow: true,
+      //   message:
+      //     err?.response?._data?.message ||
+      //     "Sorry we couldn’t create your itinerary. Please try again.",
+      //   type: "error",
+      //   timer: 4000,
+      // });
 
       throw err;
     }

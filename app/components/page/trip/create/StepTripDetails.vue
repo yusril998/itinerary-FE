@@ -1,6 +1,6 @@
 <template>
-  <div class="space-y-5">
-    <div class="grid grid-cols-2 gap-5">
+  <div class="space-y-2 md:space-y-5">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-5">
       <UiDropdown
         v-model="localSingle"
         :options="travelerList"
@@ -36,11 +36,12 @@
         inputmode="numeric"
         placeholder="0"
         :error="errors.budget"
+        class="mt-[5px]"
       />
     </div>
 
     <div
-      class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-end gap-3 md:gap-4"
+      class="grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-start gap-3 md:gap-4"
     >
       <UiInputDate
         v-model="localStartDate"
@@ -49,7 +50,7 @@
         :error="errors.startDate"
       />
 
-      <div class="hidden md:flex items-center justify-center self-center mt-8">
+      <div class="hidden md:flex items-center justify-center self-center mt-1">
         <UiIcon
           :icon="ArrowRight02Icon"
           size="24"

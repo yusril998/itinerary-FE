@@ -1,5 +1,5 @@
 <template>
-  <UiModal
+  <PageTripModal
     v-model="isOpen"
     :is-header="true"
     :is-footer="false"
@@ -8,12 +8,14 @@
     :auto-close="false"
     :width-class="`
       w-[min(100vw-32px,700px)]
-      md:w-[720px]
+      w-full md:w-[720px]
       lg:w-[840px]
-      max-h-[90vh]
+      max-h-[100vh] md:max-h-[90vh]
       overflow-y-visible
+      h-screen md:h-auto 
       rounded-2xl
     `"
+    :isFullMobile="true"
     @closeModal="handleCloseAttempt"
   >
     <PageTripCreateStepProgress :step="stepTab" :total="3" />
@@ -57,14 +59,6 @@
         :vibeOptions="vibeOptions"
       />
 
-      <div class="mt-2 flex md:hidden items-center justify-center">
-        <UiIcon
-          :icon="ArrowRight02Icon"
-          size="20"
-          class="text-on-surface-variant"
-        />
-      </div>
-
       <PageTripCreateStepNavigation
         :step="stepTab"
         :isSubmitting="isSubmitting"
@@ -73,7 +67,7 @@
         @submit="handleSubmit"
       />
     </div>
-  </UiModal>
+  </PageTripModal>
   <PageTripCreateConfirmCloseModal
     v-model="showConfirmClose"
     @confirm-close="confirmClose"

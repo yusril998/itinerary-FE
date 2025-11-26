@@ -1,7 +1,7 @@
 <template>
-  <section v-if="trip" class="grid grid-cols-2 gap-7 relative">
+  <section v-if="trip" class="grid grid-cols-1 md:grid-cols-2 gap-7 relative">
     <div>
-      <div class="mb-5 flex mt-1 gap-3">
+      <div class="mb-5 mt-1 gap-3 hidden md:flex">
         <UiButton
           :loading="isSubmitting"
           button-type="black"
@@ -21,13 +21,18 @@
           {{ loading ? "Saving..." : "Save Itinerary" }}
         </span>
       </div>
-      <div class="flex items-center justify-between mb-5">
+
+      <div class="w-full h-40 md:hidden inline">
+        <Map :locations="locations" />
+      </div>
+
+      <div class="md:flex items-center justify-between mb-5">
         <div class="space-y-2">
-          <h1 class="font-bold text-[28px] mb-4">{{ trip.trip_name }}</h1>
-          <div class="flex gap-6">
-            <span
-              class="text-base text-on-surface-variant flex gap-2 items-center"
-            >
+          <h1 class="font-bold text-xl md:text-[28px] mb-4">
+            {{ trip.trip_name }}
+          </h1>
+          <div class="md:flex gap-6 space-y-2 text-sm md:text-base">
+            <span class="text-on-surface-variant flex gap-2 items-center">
               <UiIcon
                 :icon="Calendar01Icon"
                 size="24"
@@ -35,9 +40,7 @@
               />
               {{ formatDateRange(trip.start_date, trip.end_date) }}
             </span>
-            <span
-              class="text-base text-on-surface-variant flex gap-2 items-center"
-            >
+            <span class="text-on-surface-variant flex gap-2 items-center">
               <UiIcon
                 :icon="LocationUser02Icon"
                 size="24"
@@ -45,9 +48,7 @@
               />
               {{ trip.who }} {{ trip.who === "1" ? "Traveler" : "Travelers" }}
             </span>
-            <span
-              class="text-base text-on-surface-variant flex gap-2 items-center"
-            >
+            <span class="text-on-surface-variant flex gap-2 items-center">
               <UiIcon
                 :icon="Money02Icon"
                 size="24"
@@ -94,7 +95,7 @@
       @add-itinerary="handleAddItinerary"
     />
 
-    <div class="fixed top-[86px] h-fit right-0">
+    <div class="fixed top-[86px] h-fit right-0 hidden md:inline">
       <Map :locations="locations" />
     </div>
 

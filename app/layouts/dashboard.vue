@@ -18,6 +18,7 @@
       </main>
 
       <!-- Bottom navbar untuk mobile -->
+      <div class="md:hidden inline h-28"></div>
       <div class="md:hidden fixed bottom-0 left-0 right-0">
         <LayoutBottomBar />
       </div>

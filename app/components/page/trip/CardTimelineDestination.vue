@@ -19,10 +19,10 @@
 
   <div
     v-else
-    class="p-5 border border-outline rounded-3xl flex justify-between items-start hover:bg-gray-50 transition cursor-pointer"
+    class="p-3 md:p-5 border border-outline rounded-3xl hover:bg-gray-50 transition cursor-pointer w-full"
     @click="$emit('click')"
   >
-    <div class="flex items-center gap-5">
+    <div class="flex items-start md:items-center gap-5">
       <div
         v-if="isLoadingImage"
         class="animate-pulse w-full h-full bg-gray-300"
@@ -32,7 +32,7 @@
         v-else
         :src="photo ? photo : resolvedThumbnail"
         alt="thumbnail"
-        class="size-[103px] rounded-[20px] object-cover"
+        class="size-[81px] md:size-[103px] rounded-[20px] object-cover"
       />
 
       <div>
@@ -54,19 +54,24 @@
             v-if="type === 'Attraction' || type === 'Cultural'"
           />
 
-          <h1 class="headline-s font-bold text-xl">{{ name }}</h1>
+          <h1 class="headline-s font-bold text-base md:text-xl">{{ name }}</h1>
         </div>
 
-        <div class="flex items-center gap-3 mb-5">
-          <div class="flex items-center gap-1 text-on-surface-variant">
+        <div class="md:flex items-center gap-3 mb-0 md:mb-5">
+          <div
+            class="flex items-center gap-1 text-inverse-surface md:text-on-surface-variant"
+          >
             <UiIcon :icon="Clock01Icon" size="20" class="" />
-            <span class="text-m-regular">
+            <span class="text-sm md:text-m-regular">
               {{ timeText }}
             </span>
           </div>
-          <div class="h-4 w-1 bg-outline" v-if="priceText > 0"></div>
           <div
-            class="flex items-center gap-1 text-on-surface-variant"
+            class="h-4 w-1 bg-outline text-sm md:text-base hidden md:inline"
+            v-if="priceText > 0"
+          ></div>
+          <div
+            class="flex items-center gap-1 text-inverse-surface md:text-on-surface-variant mt-1 md:mt-0"
             v-if="priceText > 0"
           >
             <UiIcon :icon="Money02Icon" size="20" />
@@ -76,7 +81,7 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-5">
+        <div class="items-center gap-5 hidden md:flex">
           <div
             class="flex items-center gap-1 text-primary cursor-pointer"
             @click.stop="$emit('edit')"
@@ -103,6 +108,29 @@
             </a>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-5 md:hidden mt-3">
+      <div
+        class="flex items-center gap-1 text-primary cursor-pointer"
+        @click.stop="$emit('edit')"
+      >
+        <UiIcon :icon="Edit02Icon" size="20" />
+        <h1 class="text-sm font-bold">Edit</h1>
+      </div>
+      <div
+        class="flex items-center gap-1 text-danger cursor-pointer"
+        @click.stop="$emit('delete')"
+      >
+        <UiIcon :icon="Delete01Icon" size="20" />
+        <h1 class="text-sm font-bold">Delete</h1>
+      </div>
+      <div class="text-sm font-semibold">
+        <a :href="googleMapsUrl" target="_blank" class="flex gap-2" @click.stop>
+          <span>Direction</span>
+          <UiIcon :icon="MapsIcon" size="20" />
+        </a>
       </div>
     </div>
   </div>

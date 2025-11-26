@@ -4,7 +4,10 @@
     class="w-full relative"
     :class="{ 'opacity-60 pointer-events-none': disabled }"
   >
-    <label v-if="label" class="text-s-bold text-on-surface font-semibold">
+    <label
+      v-if="label"
+      class="text-xs md:text-s-bold text-on-surface font-semibold"
+    >
       {{ label }}
     </label>
 
@@ -48,7 +51,7 @@
           <span class="text-s" v-if="selectedItems.length">{{
             selectedItems[0].label
           }}</span>
-          <span v-else class="text-neutral-400">{{ placeholder }}</span>
+          <span v-else class="text-neutral-400 text-sm">{{ placeholder }}</span>
         </template>
       </div>
 

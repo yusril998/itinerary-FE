@@ -90,7 +90,7 @@ watch(
       ref="scroller"
       class="overflow-x-auto scrollbar-none -mx-2 px-2 md:border-b border-gray-200 flex-inline inline-block"
     >
-      <div class="inline-flex gap-8 whitespace-nowrap">
+      <div class="inline-flex gap-4 md:gap-8 whitespace-nowrap">
         <button
           v-for="(tab, index) in props.tabs"
           :key="index"
