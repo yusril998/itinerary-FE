@@ -1,15 +1,27 @@
 <template>
   <div class="mb-4">
-    <div v-if="images.length === 6" class="flex flex-col gap-2">
-      <div class="flex gap-2 h-[160px]">
-        <img :src="images[0]" class="w-[25%] object-cover rounded-tl-[24px]" />
+    <div v-if="images.length === 6" class="flex flex-col gap-2 w-full">
+      <div class="flex gap-2 h-[160px] w-full">
+        <img
+          :src="images[0]"
+          class="w-[23%] md:w-[24%] object-cover rounded-tl-[24px]"
+        />
         <img :src="images[1]" class="w-[50%] object-cover" />
-        <img :src="images[2]" class="w-[25%] object-cover rounded-tr-[24px]" />
+        <img
+          :src="images[2]"
+          class="w-[23%] md:w-[24%] object-cover rounded-tr-[24px]"
+        />
       </div>
       <div class="flex gap-2 h-[160px]">
-        <img :src="images[3]" class="w-[45%] object-cover rounded-bl-[24px]" />
+        <img
+          :src="images[3]"
+          class="w-[43%] md:w-[44%] object-cover rounded-bl-[24px]"
+        />
         <img :src="images[4]" class="w-[30%] object-cover" />
-        <img :src="images[5]" class="w-[25%] object-cover rounded-br-[24px]" />
+        <img
+          :src="images[5]"
+          class="w-[23%] md:w-[24%] object-cover rounded-br-[24px]"
+        />
       </div>
     </div>
 

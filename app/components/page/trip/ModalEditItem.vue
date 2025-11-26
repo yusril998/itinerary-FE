@@ -3,19 +3,26 @@
     v-if="show"
     class="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
   >
-    <div class="bg-white w-[600px] rounded-[24px] shadow-xl p-8 relative">
+    <div
+      class="bg-white w-full md:w-[600px] md:rounded-[24px] shadow-xl p-5 md:p-8 relative h-screen md:h-auto"
+    >
       <button
-        class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary cursor-pointer absolute right-8 top-8"
+        class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary cursor-pointer absolute right-8 top-8 hidden md:inline"
         @click="$emit('close')"
         aria-label="Close dialog"
       >
         ✕
       </button>
-      <h2 class="text-lg font-bold mb-4">Edit Itinerary</h2>
+      <h2
+        class="text-base md:text-lg font-semibold md:font-bold mb-4 flex gap-3"
+      >
+        <UiIcon :icon="ArrowLeft01Icon" size="24" @click="$emit('close')" />
+        Edit Itinerary
+      </h2>
 
       <form @submit.prevent="handleSubmit">
         <div
-          class="p-5 border border-outline rounded-3xl flex justify-between items-start hover:bg-gray-50 transition cursor-pointer mb-4"
+          class="p-3 md:p-5 border border-outline rounded-3xl flex justify-between items-start hover:bg-gray-50 transition cursor-pointer mb-4"
           @click.stop="emit('open-add-itinerary', props.selectedId)"
         >
           <div class="flex items-center gap-5">
@@ -26,7 +33,7 @@
             />
 
             <div>
-              <div class="flex items-center gap-2 mb-2">
+              <div class="flex items-center gap-2 mb-1 md:mb-2">
                 <UiIcon
                   :icon="BedDoubleIcon"
                   size="20"
@@ -48,9 +55,15 @@
                   v-if="form.type === 'Attraction'"
                 />
 
-                <h1 class="headline-s font-bold text-lg">{{ form.name }}</h1>
+                <h1
+                  class="headline-s font-semibold md:font-bold text-base md:text-lg"
+                >
+                  {{ form.name }}
+                </h1>
               </div>
-              <div class="text-inverse-surface font-medium flex gap-2">
+              <div
+                class="text-inverse-surface font-medium text-xs md:text-base flex gap-2"
+              >
                 <UiIcon :icon="Location01Icon" size="20" />
                 {{ form.address }}
               </div>
@@ -92,22 +105,26 @@
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="text-sm font-semibold mb-1 block">Start Time</label>
+              <label class="text-xs md:text-sm font-semibold mb-1 block"
+                >Start Time</label
+              >
               <input
                 v-model="form.startTime"
                 type="time"
-                class="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+                class="text-sm md:text-base w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <p v-if="errors.startTime" class="text-red-500 text-xs mt-1">
                 {{ errors.startTime }}
               </p>
             </div>
             <div>
-              <label class="text-sm font-semibold mb-1 block">End Time</label>
+              <label class="text-xs md:text-sm font-semibold mb-1 block"
+                >End Time</label
+              >
               <input
                 v-model="form.endTime"
                 type="time"
-                class="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+                class="text-sm md:text-base w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <p v-if="errors.endTime" class="text-red-500 text-xs mt-1">
                 {{ errors.endTime }}
@@ -116,20 +133,24 @@
           </div>
 
           <div>
-            <label class="text-sm font-semibold mb-1 block">Notes</label>
+            <label class="text-xs md:text-sm font-semibold mb-1 block"
+              >Notes</label
+            >
             <textarea
               v-model="form.notes"
               rows="3"
               placeholder="Add more details..."
-              class="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+              class="text-sm md:text-base w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
             ></textarea>
           </div>
         </div>
 
-        <div class="flex justify-center gap-3 mt-6">
+        <div
+          class="flex justify-center mt-8 absolute md:relative bottom-0 left-0 right-0 shadow-mobile p-5 pt-3 md:p-0 gap-4 bg-white"
+        >
           <button
             type="submit"
-            class="px-8 py-4 text-white rounded-full text-sm cursor-pointer bg-on-surface"
+            class="px-8 py-4 text-white rounded-full text-sm cursor-pointer bg-on-surface w-full md:w-auto"
           >
             Save changes
           </button>
@@ -141,6 +162,7 @@
 
 <script setup>
 import { reactive, watch, ref, watchEffect } from "vue";
+import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import {
   Location01Icon,
   BedDoubleIcon,
@@ -158,7 +180,6 @@ const props = defineProps({
 const emit = defineEmits(["close", "save", "open-add-itinerary"]);
 const resolvedThumbnail = ref("");
 const itineraryActiveTab = useState("itineraryActiveTab");
-const itinerarySelectedId = useState("itinerarySelectedId");
 
 const form = reactive({
   name: "",

@@ -1,5 +1,5 @@
 <template>
-  <section v-if="trip" class="grid grid-cols-2 gap-7">
+  <section v-if="trip" class="grid grid-cols-1 md:grid-cols-2 gap-7 relative">
     <div>
       <div class="mb-5 flex items-center justify-start mt-1">
         <button
@@ -16,13 +16,17 @@
         </button>
       </div>
 
+      <div class="w-full h-40 md:hidden inline">
+        <Map :locations="mapLocations" />
+      </div>
+
       <div class="flex items-center justify-between mb-5">
         <div class="space-y-2">
-          <h1 class="font-bold text-[28px] mb-4">{{ trip.trip_name }}</h1>
-          <div class="flex gap-6">
-            <span
-              class="text-base text-on-surface-variant flex gap-2 items-center"
-            >
+          <h1 class="font-bold text-xl md:text-[28px] mb-4">
+            {{ trip.trip_name }}
+          </h1>
+          <div class="md:flex gap-6 space-y-2 text-sm md:text-base">
+            <span class="text-on-surface-variant flex gap-2 items-center">
               <UiIcon
                 :icon="Calendar01Icon"
                 size="24"
@@ -30,9 +34,7 @@
               />
               {{ formatDateRange(trip.start_date, trip.end_date) }}
             </span>
-            <span
-              class="text-base text-on-surface-variant flex gap-2 items-center"
-            >
+            <span class="text-on-surface-variant flex gap-2 items-center">
               <UiIcon
                 :icon="LocationUser02Icon"
                 size="24"
@@ -40,9 +42,7 @@
               />
               {{ trip.who }} {{ trip.who === "1" ? "Traveler" : "Travelers" }}
             </span>
-            <span
-              class="text-base text-on-surface-variant flex gap-2 items-center"
-            >
+            <span class="text-on-surface-variant flex gap-2 items-center">
               <UiIcon
                 :icon="Money02Icon"
                 size="24"

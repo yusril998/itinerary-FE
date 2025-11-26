@@ -6,13 +6,13 @@
       @click.self="close"
     >
       <button
-        class="text-black hover:text-gray-600 w-10 h-10 bg-white mt-5 mr-5 font-bold rounded-full cursor-pointer"
+        class="text-black hover:text-gray-600 w-10 h-10 bg-white mt-5 mr-5 font-bold rounded-full cursor-pointer hidden md:inline"
         @click="close"
       >
         ✕
       </button>
       <div
-        class="bg-white w-[43vw] h-full sm:h-auto p-6 sm:p-8 shadow-lg relative overflow-y-auto rounded-l-[20px]"
+        class="bg-white w-full md:w-[43vw] h-full sm:h-auto p-5 md:p-6 sm:p-8 shadow-lg relative overflow-y-auto md:rounded-l-[20px]"
       >
         <div
           v-if="loading"
@@ -24,7 +24,14 @@
         <div v-else-if="data">
           <div class="flex mb-8">
             <div class="flex-grow flex gap-3 items-center">
-              <div class="flex-grow text-2xl font-semibold">
+              <div
+                class="flex-grow text-base md:text-2xl font-semibold items-center flex gap-3"
+              >
+                <UiIcon
+                  :icon="ArrowLeft01Icon"
+                  size="24"
+                  @click="$emit('close')"
+                />
                 Detail Information
               </div>
             </div>
@@ -41,9 +48,13 @@
 
           <GalleryLayout :images="data.images" />
 
-          <h2 class="text-2xl font-semibold mb-4 mt-8">{{ item.name }}</h2>
+          <h2
+            class="text-xl md:text-2xl font-semibold mb-2 md:mb-4 mt-5 md:mt-8"
+          >
+            {{ item.name }}
+          </h2>
 
-          <div class="flex gap-4 items-center mb-6">
+          <div class="flex gap-4 items-center mb-6 text-sm md:text-base">
             <span class="flex gap-2">
               <UiIcon :icon="StarIcon" size="20" />
               <span class="font-medium">{{ detailData.rating }}</span>
@@ -77,13 +88,17 @@
           <UiTabs :tabs="tabs" v-model="activeTab" />
 
           <div v-if="activeTab === 0">
-            <p class="text-gray-700 leading-relaxed mt-5 mb-8">
+            <p
+              class="text-gray-700 leading-relaxed mt-5 mb-8 text-sm md:text-base"
+            >
               {{ detailData.description }}
             </p>
 
-            <div class="grid grid-cols-2 font-semibold gap-5 mb-8">
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 font-semibold gap-5 mb-8 text-sm md:text-base"
+            >
               <div class="flex gap-2" v-if="detailData.website">
-                <UiIcon :icon="Globe02Icon" size="20" class="mt-[1px]" />
+                <UiIcon :icon="Globe02Icon" size="20" class="mt-[1px] w-5" />
                 <div>
                   <div class="mb-1">Website</div>
                   <div class="font-light">{{ detailData.website }}</div>
@@ -124,10 +139,12 @@
 
           <hr class="border-gray-200" />
 
-          <div class="font-semibold text-xl mt-8">Location</div>
+          <div class="font-semibold text-base md:text-xl mt-8">Location</div>
           <div class="flex gap-2 mt-5 mb-5">
             <UiIcon :icon="Location01Icon" size="20" class="mt-[1px]" />
-            <span>{{ item.address }}</span>
+            <span class="text-sm md:text-base text-on-surface-variant">{{
+              item.address
+            }}</span>
           </div>
 
           <PageTripDetailMap
@@ -150,6 +167,7 @@
 
 <script setup>
 import GalleryLayout from "./GalleryLayout.vue";
+import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import { ref, watch } from "vue";
 import { useFetch } from "#app";
 import {
