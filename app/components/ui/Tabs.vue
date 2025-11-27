@@ -88,7 +88,7 @@ watch(
     <!-- SCROLLER -->
     <div
       ref="scroller"
-      class="overflow-x-auto scrollbar-none -mx-2 px-2 md:border-b border-gray-200 flex-inline inline-block"
+      class="overflow-x-auto scrollbar-none -mx-2 px-2 border-b border-gray-200 flex-inline inline-block"
     >
       <div class="inline-flex gap-4 md:gap-8 whitespace-nowrap">
         <button
@@ -96,7 +96,7 @@ watch(
           :key="index"
           :data-tab-index="index"
           @click="setActive(index)"
-          class="relative inline-flex items-center gap-2 text-gray-600 md:pb-1 transition-colors shrink-0 border md:border-none rounded-full px-2"
+          class="relative inline-flex items-center gap-2 text-gray-600 pb-1 transition-colors shrink-0 rounded-full px-2"
           :class="{
             'font-medium text-black border-primary': props.modelValue === index,
             'hover:text-black border-outline': props.modelValue !== index,
@@ -107,7 +107,7 @@ watch(
 
           <span
             v-if="props.modelValue === index"
-            class="absolute left-0 -bottom-[1px] w-full h-1 bg-primary rounded hidden md:inline"
+            class="absolute left-0 -bottom-[2px] w-full h-1 bg-primary"
           />
         </button>
       </div>

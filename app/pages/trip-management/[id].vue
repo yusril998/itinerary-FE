@@ -1,7 +1,15 @@
 <template>
-  <section v-if="trip" class="grid grid-cols-1 md:grid-cols-2 gap-7 relative">
+  <section v-if="trip" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+    <div class="absolute top-5 right-5">
+      <UiIcon
+        :icon="PencilEdit02Icon"
+        size="24"
+        class="text-on-surface-variant"
+        @click="handleUpdate"
+      />
+    </div>
     <div>
-      <div class="mb-5 flex items-center justify-start mt-1">
+      <div class="mb-5 hidden md:flex items-center justify-start mt-1">
         <button
           class="py-3 px-4 rounded-full border text-sm transition bg-black text-white"
           @click="handleUpdate"
@@ -16,13 +24,13 @@
         </button>
       </div>
 
-      <div class="w-full h-40 md:hidden inline">
+      <div class="w-full h-40 md:hidden block mt-3 mb-5">
         <Map :locations="mapLocations" />
       </div>
 
-      <div class="flex items-center justify-between mb-5">
+      <div class="flex items-center justify-between mb-3">
         <div class="space-y-2">
-          <h1 class="font-bold text-xl md:text-[28px] mb-4">
+          <h1 class="font-bold text-xl md:text-[28px] mb-3">
             {{ trip.trip_name }}
           </h1>
           <div class="md:flex gap-6 space-y-2 text-sm md:text-base">
@@ -96,6 +104,7 @@ import {
   Calendar01Icon,
   Money02Icon,
   LocationUser02Icon,
+  PencilEdit02Icon,
 } from "@hugeicons/core-free-icons";
 
 definePageMeta({

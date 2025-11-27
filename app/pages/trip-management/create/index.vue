@@ -1,5 +1,33 @@
 <template>
-  <section v-if="trip" class="grid grid-cols-1 md:grid-cols-2 gap-7 relative">
+  <section v-if="trip" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+    <div class="absolute top-5 right-5" ref="actionTriggerRef">
+      <UiIcon
+        :icon="MoreVerticalIcon"
+        size="24"
+        class="text-on-surface-variant"
+        @click="toggleActionMenu"
+      />
+
+      <div
+        ref="actionMenuRef"
+        v-if="showActionMenu"
+        class="mt-2 w-36 bg-white shadow-lg rounded-xl shadow-mobile overflow-hidden animate-fadeIn z-50 absolute right-0 text-sm"
+      >
+        <button
+          class="w-full text-left px-4 py-3 hover:bg-gray-100 text-sm flex items-center gap-2"
+          @click="handleRegenerate"
+        >
+          Regenerate
+        </button>
+
+        <button
+          class="w-full text-left px-4 py-3 hover:bg-gray-100 text-sm flex items-center gap-2"
+          @click="handleSave"
+        >
+          Save Itinerary
+        </button>
+      </div>
+    </div>
     <div>
       <div class="mb-5 mt-1 gap-3 hidden md:flex">
         <UiButton
@@ -103,6 +131,14 @@
       v-show="openModalGenerate"
       v-model="openModalGenerate"
       :isLoadingDone="isGenerateDone"
+      @budgetTight="handleBudgetTight"
+      @doneGenerate="handleGenerateDone"
+    />
+
+    <PageTripCreateModalBudgetTight
+      v-model="openBudgetTightModal"
+      @confirm-close="confirmClose"
+      @cancel-close="cancelClose"
     />
   </section>
 
@@ -112,7 +148,7 @@
 </template>
 
 <script setup>
-import { onMounted, ref, computed, watch } from "vue";
+import { onMounted, ref, computed, watch, onBeforeUnmount } from "vue";
 import Category from "../category.vue";
 import TimelineDestinatonSection from "../../../components/page/trip/TimelineDestinatonSection.vue";
 import Map from "~/components/page/trip/Map.vue";
@@ -121,6 +157,7 @@ import { useItinerary } from "@/composables/useItinerary";
 import { useRouter } from "vue-router";
 import { useToastStore } from "~/stores/toast";
 import { useGenerateItinerary } from "~/composables/useGenerateItinerary";
+const { tryGenerate } = useTripForm();
 
 import {
   Bookmark01Icon,
@@ -129,6 +166,7 @@ import {
   Money02Icon,
   LocationUser02Icon,
   PlusSignIcon,
+  MoreVerticalIcon,
 } from "@hugeicons/core-free-icons";
 
 definePageMeta({
@@ -152,6 +190,10 @@ const openModalAddItinerary = ref(false);
 const { generateTrip } = useGenerateItinerary();
 const itineraryActiveTab = useState("itineraryActiveTab", () => "");
 const timelineRef = ref(null);
+const showActionMenu = ref(false);
+const actionMenuRef = ref(null);
+const actionTriggerRef = ref(null);
+const openBudgetTightModal = ref(false);
 
 watch(
   trip,
@@ -184,44 +226,65 @@ const handleSave = async () => {
   }
 };
 
+const toggleActionMenu = () => {
+  showActionMenu.value = !showActionMenu.value;
+};
+
+const handleClickOutside = (event) => {
+  const menu = actionMenuRef.value;
+  const trigger = actionTriggerRef.value;
+
+  if (!menu || !trigger) return;
+
+  const clickedInsideMenu = menu.contains(event.target);
+  const clickedTrigger = trigger.contains(event.target);
+
+  if (!clickedInsideMenu && !clickedTrigger) {
+    showActionMenu.value = false;
+  }
+};
+
+const handleBudgetTight = () => {
+  openModalGenerate.value = false;
+  openBudgetTightModal.value = true;
+};
+
+const handleGenerateDone = () => {
+  isGenerateDone.value = true;
+};
+
+onMounted(() => {
+  document.addEventListener("click", handleClickOutside);
+});
+
+onBeforeUnmount(() => {
+  document.removeEventListener("click", handleClickOutside);
+});
+
 const handleRegenerate = async () => {
+  isSubmitting.value = true;
+  openModalGenerate.value = true;
+  isGenerateDone.value = false;
+
   const storedPayload = localStorage.getItem("tripPayload");
-  if (!storedPayload) {
-    toastStore.handleShowToast({
-      isShow: true,
-      message: "No trip payload found to regenerate",
-      type: "error",
-      timer: 3000,
-    });
-    return;
-  }
+  if (!storedPayload) return;
 
-  try {
-    isSubmitting.value = true;
-    openModalGenerate.value = true;
-    isGenerateDone.value = false;
+  const payload = JSON.parse(storedPayload);
 
-    const payload = JSON.parse(storedPayload);
-    const res = await generateTrip(payload);
-    const tripData = res?.data ?? res;
+  await tryGenerate(payload, isSubmitting, (eventName, value) => {
+    if (eventName === "budgetTight") {
+      handleBudgetTight(value);
+    }
 
-    trip.value = tripData;
-    isGenerateDone.value = true;
+    if (eventName === "doneGenerate") {
+      handleGenerateDone();
+    }
 
-    setTimeout(() => {
-      openModalGenerate.value = false;
-    }, 1200);
-  } catch (error) {
-    console.error(error);
-    toastStore.handleShowToast({
-      isShow: true,
-      message: "Failed to regenerate itinerary",
-      type: "error",
-      timer: 3000,
-    });
-  } finally {
-    isSubmitting.value = false;
-  }
+    if (eventName === "openGenerate") {
+      openModalGenerate.value = true;
+      isGenerateDone.value = false;
+    }
+  });
 };
 
 const handleAddItinerary = ({ recommendation, category }) => {
