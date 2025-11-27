@@ -141,7 +141,11 @@ export const useTripForm = () => {
         const enriched = await enrichTripWithPhotos(tripData);
 
         localStorage.setItem("tripResponse", JSON.stringify(enriched));
-        router.push("/trip-management/create");
+        if (router.currentRoute.value.path === "/trip-management/create") {
+          router.go(0);
+        } else {
+          router.push("/trip-management/create");
+        }
       } catch (err) {
         console.error(`Generate trip failed (attempt ${attempt}):`, err);
 

@@ -36,23 +36,25 @@
       />
 
       <div>
-        <div class="flex items-center gap-2 mb-2">
-          <UiIcon :icon="Hotel02Icon" size="20" v-if="type === 'Hotel'" />
-          <UiIcon
-            :icon="Airplane01Icon"
-            size="20"
-            v-if="type === 'Transport'"
-          />
-          <UiIcon
-            :icon="ServingFoodIcon"
-            size="20"
-            v-if="type === 'Food & Drink'"
-          />
-          <UiIcon
-            :icon="BeachIcon"
-            size="20"
-            v-if="type === 'Attraction' || type === 'Cultural'"
-          />
+        <div class="flex items-start gap-2 mb-2">
+          <div class="mt-1">
+            <UiIcon :icon="Hotel02Icon" size="20" v-if="type === 'Hotel'" />
+            <UiIcon
+              :icon="Airplane01Icon"
+              size="20"
+              v-if="type === 'Transport'"
+            />
+            <UiIcon
+              :icon="ServingFoodIcon"
+              size="20"
+              v-if="type === 'Food & Drink'"
+            />
+            <UiIcon
+              :icon="BeachIcon"
+              size="20"
+              v-if="type === 'Attraction' || type === 'Cultural'"
+            />
+          </div>
 
           <h1 class="headline-s font-bold text-base md:text-xl">{{ name }}</h1>
         </div>
