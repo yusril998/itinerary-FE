@@ -147,36 +147,16 @@ export const useTripForm = () => {
           router.push("/trip-management/create");
         }
       } catch (err) {
-        console.error(`Generate trip failed (attempt ${attempt}):`, err);
+        const code = err?.statusCode || err?.status;
+        const apiData = err?.data;
 
-        const msg = err?.response?._data?.messages || err?.messages;
-        if (msg === "the budget's abit tight") {
-          emit("budgetTight", msg);
+        console.log(apiData);
+
+        if (code === 400) {
+          emit("budgetTight", apiData);
           emit("doneGenerate");
           isSubmitting.value = false;
           return;
-        }
-
-        toastStore.handleShowToast({
-          isShow: true,
-          message: `Failed to generate itinerary (attempt ${attempt})`,
-          type: "error",
-          timer: 3000,
-        });
-
-        emit("doneGenerate");
-
-        if (attempt < 3) {
-          await new Promise((r) => setTimeout(r, 1000));
-          emit("openGenerate");
-          await attemptGenerate(attempt + 1);
-        } else {
-          toastStore.handleShowToast({
-            isShow: true,
-            message: "All retry attempts failed. Please try again later.",
-            type: "error",
-            timer: 4000,
-          });
         }
       } finally {
         isSubmitting.value = false;

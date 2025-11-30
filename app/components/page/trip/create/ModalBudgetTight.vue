@@ -16,9 +16,15 @@
       <p class="text-xl md:text-2xl font-semibold mb-3">
         That budget’s a bit tight!
       </p>
+
       <p class="text-on-surface-variant text-sm md:text-base">
-        This amount might not cover your trip. Let’s bump it up a little, so I
-        can plan something awesome for you!
+        <span class="normal-case"
+          >{{ reason || "This amount might not cover your trip" }}.
+        </span>
+        <span>{{
+          suggestion ||
+          "Let’s bump it up a little so I can plan something awesome!"
+        }}</span>
       </p>
 
       <div class="flex justify-center gap-3 mt-6">
@@ -36,6 +42,8 @@
 <script setup>
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
+  reason: { type: String, default: "" },
+  suggestion: { type: String, default: "" },
 });
 
 const emit = defineEmits([

@@ -1,9 +1,32 @@
 <template>
-  <div class="flex items-center" v-if="order !== 0">
+  <div class="flex items-center gap-4" v-if="order !== 0">
     <div
       class="py-4 border-l ml-8 pl-4 border-dashed border-gray-300 text-inverse-surface text-sm"
     >
       {{ distanceKm }} KM
+    </div>
+    <div class="flex items-center gap-2" v-if="vehicle !== '-'">
+      <UiIcon
+        :icon="Car01Icon"
+        size="20"
+        v-if="vehicle === 'mobil' || vehicle === 'car'"
+      />
+      <UiIcon
+        :icon="Motorbike01Icon"
+        size="20"
+        v-if="vehicle === 'motor' || vehicle === 'motorbike'"
+      />
+      <div class="text-base font-medium capitalize">{{ vehicle }}</div>
+    </div>
+    <span v-if="transportation_cost_estimate !== '0'">-</span>
+    <div
+      class="flex items-center gap-2"
+      v-if="transportation_cost_estimate !== '0'"
+    >
+      <UiIcon :icon="Money02Icon" size="20" />
+      <div class="text-base font-medium capitalize">
+        {{ formatNumber(transportation_cost_estimate) }}
+      </div>
     </div>
   </div>
   <div
@@ -72,18 +95,41 @@
             class="h-4 w-1 bg-outline text-sm md:text-base hidden md:inline"
             v-if="priceText > 0"
           ></div>
-          <div
-            class="flex items-center gap-1 text-inverse-surface md:text-on-surface-variant mt-1 md:mt-0"
-            v-if="priceText > 0"
-          >
-            <UiIcon :icon="Money02Icon" size="20" />
-            <span class="text-m-regular">
-              {{ formatNumber(priceText) }}
-            </span>
+
+          <div class="flex gap-3">
+            <div
+              class="flex items-center gap-1 text-inverse-surface md:text-on-surface-variant mt-1 md:mt-0"
+              v-if="priceText > 0"
+            >
+              <UiIcon :icon="Money02Icon" size="20" />
+              <span class="text-m-regular">
+                {{ formatNumber(priceText) }}
+              </span>
+            </div>
+            <div
+              class="flex items-center gap-1 text-inverse-surface md:text-on-surface-variant mt-1 md:mt-0"
+              v-if="transportationCost && transportationCost > 0"
+            >
+              <UiIcon :icon="Car01Icon" size="20" />
+              <span class="text-m-regular">
+                {{ formatNumber(transportationCost) }}
+              </span>
+            </div>
           </div>
         </div>
 
         <div class="items-center gap-5 hidden md:flex">
+          <div class="text-sm font-semibold">
+            <a
+              :href="googleMapsUrl"
+              target="_blank"
+              class="flex gap-2"
+              @click.stop
+            >
+              <UiIcon :icon="MapsIcon" size="20" />
+              <span>Direction</span>
+            </a>
+          </div>
           <div
             class="flex items-center gap-1 text-primary cursor-pointer"
             @click.stop="$emit('edit')"
@@ -97,17 +143,6 @@
           >
             <UiIcon :icon="Delete01Icon" size="20" />
             <h1 class="text-sm font-bold">Delete</h1>
-          </div>
-          <div class="text-sm font-semibold">
-            <a
-              :href="googleMapsUrl"
-              target="_blank"
-              class="flex gap-2"
-              @click.stop
-            >
-              <span>Direction</span>
-              <UiIcon :icon="MapsIcon" size="20" />
-            </a>
           </div>
         </div>
       </div>
@@ -141,7 +176,7 @@
 <script setup>
 import {
   BedDoubleIcon,
-  Beach02Icon,
+  Motorbike01Icon,
   Clock01Icon,
   Delete01Icon,
   Edit02Icon,
@@ -151,6 +186,7 @@ import {
   ServingFoodIcon,
   BeachIcon,
   Hotel02Icon,
+  Car01Icon,
 } from "@hugeicons/core-free-icons";
 import DropdownFlowbite from "../../ui/DropdownFlowbite.vue";
 import { ref, watchEffect } from "vue";
@@ -168,6 +204,8 @@ const props = defineProps({
   distanceKm: { type: Number, default: "" },
   googleMapsUrl: { type: String, default: "" },
   photo: { type: String, default: "" },
+  vehicle: { type: String, default: "" },
+  transportation_cost_estimate: { type: Number, default: "" },
 });
 
 const resolvedThumbnail = ref("");

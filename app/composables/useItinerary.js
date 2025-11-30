@@ -78,7 +78,7 @@ export const useItinerary = () => {
     const payload = {
       trip_name: trip.trip_name,
       who: trip.who || 1,
-      budget: trip.budget,
+      budget: trip.suggest_budget,
       departure: trip.departure,
       destination: trip.destination,
       start_date: trip.start_date,
@@ -89,8 +89,6 @@ export const useItinerary = () => {
       travel_vibe: trip.travel_vibe,
       days: trip.days,
     };
-
-    console.log(payload);
 
     loading.value = true;
     try {
