@@ -33,7 +33,7 @@
           <h1 class="font-bold text-xl md:text-[28px] mb-3">
             {{ trip.trip_name }}
           </h1>
-          <div class="md:flex gap-6 space-y-2 text-sm md:text-base">
+          <div class="md:flex gap-6 text-sm md:text-base">
             <span class="text-on-surface-variant flex gap-2 items-center">
               <UiIcon
                 :icon="Calendar01Icon"

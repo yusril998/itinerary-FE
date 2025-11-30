@@ -18,6 +18,8 @@
       :distance-km="item.distance_km"
       :google-maps-url="item.google_maps_url"
       :photo="item.photo"
+      :vehicle="item.vehicle"
+      :transportation_cost_estimate="item.transportation_cost_estimate"
       @click="openDetail(item)"
       @edit="openEdit(item)"
       @delete="requestDelete(item.uuid)"

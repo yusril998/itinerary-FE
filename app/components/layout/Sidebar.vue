@@ -51,6 +51,26 @@
           </span>
         </li>
       </ul>
+
+      <div class="bg-primary-surface rounded-[14px] p-4 mx-4 hidden">
+        <div
+          class="w-8 h-8 rounded-lg border border-primary flex items-center justify-center"
+        >
+          <UiIcon :icon="AiBrain02Icon" size="15" />
+        </div>
+        <div class="font-semibold text-sm mt-2">Let’s Build Your Plan!</div>
+        <div class="text-xs text-on-surface-variant mt-1">
+          Pick places, set the vibe, and shape your trip the fun way.
+        </div>
+        <UiButton
+          button-type="primary"
+          size="small"
+          :icon="SparklesIcon"
+          :icon-position="'left'"
+          text="Create Itinerary"
+          customClass="w-full mt-3"
+        />
+      </div>
     </div>
   </div>
 </template>
@@ -60,9 +80,11 @@ import { ref, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
   Home12Icon,
-  Calendar04Icon,
-  Globe02Icon,
+  Calendar03Icon,
   TrafficLightIcon,
+  ShoppingBag01Icon,
+  AiBrain02Icon,
+  SparklesIcon,
 } from "@hugeicons/core-free-icons";
 
 const isOpen = ref(true);
@@ -71,8 +93,8 @@ const router = useRouter();
 
 const listMenu = ref([
   { name: "Home", url: "/home", icon: Home12Icon },
-  { name: "Trip Management", url: "/trip-management", icon: Calendar04Icon },
-  { name: "Calendar", url: "/calendar", icon: Globe02Icon },
+  { name: "Trip Management", url: "/trip-management", icon: ShoppingBag01Icon },
+  { name: "Calendar", url: "/calendar", icon: Calendar03Icon },
   { name: "World Traffic", url: "/world-traffic", icon: TrafficLightIcon },
 ]);
 

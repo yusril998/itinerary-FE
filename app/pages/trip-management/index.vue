@@ -25,6 +25,8 @@ const page = ref(1);
 const limit = 8;
 const observerTarget = ref(null);
 const stepTab = ref(1);
+const budgetReason = ref("");
+const budgetSuggestion = ref("");
 
 const handleOpenGenerate = () => {
   isGenerateDone.value = false;
@@ -75,10 +77,12 @@ const cancelClose = () => {
   openBudgetTightModal.value = false;
 };
 
-const handleBudgetTight = () => {
+const handleBudgetTight = (apiData) => {
   openModalCreate.value = false;
   openModalGenerate.value = false;
   openBudgetTightModal.value = true;
+  budgetReason.value = apiData?.reason || "";
+  budgetSuggestion.value = apiData?.suggestion || "";
 };
 </script>
 
@@ -169,6 +173,8 @@ const handleBudgetTight = () => {
     />
 
     <PageTripCreateModalBudgetTight
+      :reason="budgetReason"
+      :suggestion="budgetSuggestion"
       v-model="openBudgetTightModal"
       @confirm-close="confirmClose"
       @cancel-close="cancelClose"
