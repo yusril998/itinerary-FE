@@ -144,7 +144,7 @@ const handleBudgetTight = (apiData) => {
           :icon="PlusSignIcon"
           :icon-position="'left'"
           text="New Trip"
-          custom-class="hidden md:block"
+          custom-class="hidden md:flex"
         />
       </EmptyState>
     </div>

@@ -87,7 +87,7 @@ watch(
 
     <div
       ref="scroller"
-      class="w-full max-w-full overflow-x-auto scrollbar-none border-b border-gray-200"
+      class="w-auto inline-flex max-w-full overflow-x-auto scrollbar-none border-b border-gray-200"
       style="-webkit-overflow-scrolling: touch"
     >
       <div class="inline-flex gap-4 md:gap-8 whitespace-nowrap px-2">
