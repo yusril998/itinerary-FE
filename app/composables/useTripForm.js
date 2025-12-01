@@ -65,10 +65,15 @@ export const useTripForm = () => {
         const [plat, plon] = (p.coordinates || "")
           .split(",")
           .map((x) => parseFloat(x.trim()));
+
+        const cleanAddress = (p.address || "")
+          .replace(/^\[/, "")
+          .replace(/\]$/, "");
+
         return {
           label: p.name || "Unnamed Place",
           value: p.name || "",
-          caption: Array.isArray(p.address) ? p.address.join(", ") : "",
+          caption: cleanAddress,
           meta: {
             address: Array.isArray(p.address) ? p.address.join(", ") : "",
             lat: plat || null,
