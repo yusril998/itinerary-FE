@@ -85,12 +85,12 @@ watch(
       class="pointer-events-none absolute right-0 top-0 h-full w-6 bg-gradient-to-l from-white to-transparent"
     />
 
-    <!-- SCROLLER -->
     <div
       ref="scroller"
-      class="overflow-x-auto scrollbar-none -mx-2 px-2 border-b border-gray-200 flex-inline inline-block"
+      class="w-full max-w-full overflow-x-auto scrollbar-none border-b border-gray-200"
+      style="-webkit-overflow-scrolling: touch"
     >
-      <div class="inline-flex gap-4 md:gap-8 whitespace-nowrap">
+      <div class="inline-flex gap-4 md:gap-8 whitespace-nowrap px-2">
         <button
           v-for="(tab, index) in props.tabs"
           :key="index"

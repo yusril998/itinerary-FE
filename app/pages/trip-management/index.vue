@@ -144,6 +144,7 @@ const handleBudgetTight = (apiData) => {
           :icon="PlusSignIcon"
           :icon-position="'left'"
           text="New Trip"
+          custom-class="hidden md:block"
         />
       </EmptyState>
     </div>
@@ -154,7 +155,7 @@ const handleBudgetTight = (apiData) => {
       :icon="PlusSignIcon"
       :icon-position="'left'"
       text=""
-      class="flex md:hidden absolute w-12 h-12 rounded-full !px-0 bottom-32 right-5"
+      class="flex md:hidden fixed w-12 h-12 rounded-full !px-0 bottom-32 right-5"
     />
 
     <PageTripModalCreateItinerary
