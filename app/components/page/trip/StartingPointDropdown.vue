@@ -6,7 +6,7 @@
   >
     <label
       v-if="label"
-      class="text-xs md:text-s-bold text-on-surface font-semibold"
+      class="text-xs md:text-sm text-on-surface font-semibold"
     >
       {{ label }}
     </label>

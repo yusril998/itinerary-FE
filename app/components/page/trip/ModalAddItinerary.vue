@@ -6,7 +6,7 @@
     :width-class="`
       w-full md:w-[720px] lg:w-[840px]
       max-h-screen 
-      h-screen
+      h-screen md:h-auto
       overflow-y-auto 
       rounded-2xl 
     `"
