@@ -11,7 +11,7 @@
 
     <!-- Modal Content -->
     <div
-      class="bg-white shadow-lg rounded-none md:rounded-xl"
+      class="bg-white shadow-lg rounded-none md:rounded-[24px]"
       :class="[widthClass]"
       :data-aos="animation"
       role="dialog"
@@ -21,10 +21,9 @@
       <!-- Header -->
       <div
         v-if="isHeader"
-        class="flex justify-start md:justify-between items-center p-5 gap-3"
+        class="flex justify-start md:justify-between items-center p-5 md:p-8 gap-3"
       >
         <div class="flex gap-3 items-center">
-          <UiIcon :icon="ArrowLeft01Icon" size="24" @click="handleCloseModal" />
           <h3 class="text-base md:text-2xl font-semibold text-on-surface">
             {{ title }}
           </h3>
