@@ -24,6 +24,12 @@
         class="flex justify-start md:justify-between items-center p-5 md:p-8 gap-3"
       >
         <div class="flex gap-3 items-center">
+          <UiIcon
+            :icon="ArrowLeft01Icon"
+            size="24"
+            @click="handleCloseModal"
+            class="inline md:hidden"
+          />
           <h3 class="text-base md:text-2xl font-semibold text-on-surface">
             {{ title }}
           </h3>

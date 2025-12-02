@@ -7,16 +7,21 @@
       class="bg-white w-full md:w-[600px] md:rounded-[24px] shadow-xl p-5 md:p-8 relative h-screen md:h-auto"
     >
       <button
-        class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary cursor-pointer absolute right-8 top-8 hidden md:inline"
+        class="text-[16px] p-2 w-8 h-8 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary cursor-pointer absolute right-8 top-8 hidden md:inline"
         @click="$emit('close')"
         aria-label="Close dialog"
       >
         ✕
       </button>
       <h2
-        class="text-base md:text-lg font-semibold md:font-bold mb-4 flex gap-3"
+        class="text-base md:text-xl font-semibold md:font-bold mb-4 flex gap-3"
       >
-        <UiIcon :icon="ArrowLeft01Icon" size="24" @click="$emit('close')" />
+        <UiIcon
+          :icon="ArrowLeft01Icon"
+          size="24"
+          @click="$emit('close')"
+          class="inline md:hidden"
+        />
         Edit Itinerary
       </h2>
 
