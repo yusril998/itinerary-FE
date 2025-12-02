@@ -178,8 +178,13 @@
             </li>
 
             <li
-              v-else-if="filteredOptions.length === 0"
-              class="px-3 py-3 text-sm text-neutral-500 gap-2 flex"
+              v-if="
+                !loading &&
+                query.trim() !== '' &&
+                filteredOptions.length === 0 &&
+                searchFinished
+              "
+              class="px-3 py-3 text-sm text-neutral-500"
             >
               {{ emptyText }}
             </li>
@@ -250,7 +255,7 @@ const listEl = ref(null);
 const query = ref("");
 const activeIndex = ref(0);
 const dropdownId = `dd-${Math.random().toString(36).slice(2)}`;
-
+const searchFinished = ref(false);
 const triggerRect = ref({ top: 0, left: 0, width: 0, bottom: 0 });
 const windowScrollY = ref(0);
 const windowScrollX = ref(0);
@@ -425,12 +430,22 @@ function onSearchKeydown(e) {
 
 watch(query, async (val) => {
   if (props.searchable) {
+    searchFinished.value = false;
     emit("search", val);
     if (!open.value && val.trim().length > 0) {
       openPanel();
     }
   }
 });
+
+watch(
+  () => props.loading,
+  (isLoading) => {
+    if (!isLoading) {
+      searchFinished.value = true;
+    }
+  }
+);
 
 watch(
   () => props.options,

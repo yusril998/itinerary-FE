@@ -7,26 +7,26 @@
       :error="errors.tripName"
     />
 
-    <PageTripDropdownCity
-      v-model="localDestination"
-      :options="filteredCitiesDest"
-      label="Destination"
-      placeholder="Search city..."
-      :searchable="true"
-      :error="errors.destination"
-      :loading="isLoadingCitiesDest"
-      @search="(q) => emit('search-destination', q)"
-    />
-
     <UiDropdown
       v-model="localDeparture"
       :options="filteredCities"
       label="From"
-      placeholder="You depart from?"
+      placeholder="Your depart from?"
       :searchable="true"
       :error="errors.departure"
       @search="(q) => emit('search-departure', q)"
       :loading="isLoadingCities"
+    />
+
+    <PageTripDropdownCity
+      v-model="localDestination"
+      :options="filteredCitiesDest"
+      label="Destination"
+      placeholder="Where do you want to go?"
+      :searchable="true"
+      :error="errors.destination"
+      :loading="isLoadingCitiesDest"
+      @search="(q) => emit('search-destination', q)"
     />
 
     <PageTripStartingPointDropdown
@@ -37,6 +37,7 @@
       :searchable="true"
       :loading="isLoadingStartingPoints"
       :error="errors.startingPoint"
+      :disabled="isStartingPointDisabled"
       @search="handleSearchStartingPoint"
     />
 
@@ -46,7 +47,8 @@
         size="16"
         class="text-on-surface-variant"
       />
-      Your house, the hotel where you’re staying, the station, the airport, etc.
+      Start from a place in your destination — your hotel, a station, the
+      airport, etc.
     </div>
   </div>
 </template>
@@ -93,6 +95,15 @@ const handleSearchStartingPoint = (query) => {
   });
 };
 
+const isStartingPointDisabled = computed(() => {
+  const dep = localDeparture.value;
+  const dest = localDestination.value;
+  const hasDeparture = dep && dep !== "";
+  const hasDestination = dest && dest.value;
+
+  return !(hasDeparture && hasDestination);
+});
+
 const localTripName = computed({
   get: () => props.tripName,
   set: (v) => emit("update:tripName", v),
@@ -111,5 +122,11 @@ const localDeparture = computed({
 const localStartingPoint = computed({
   get: () => props.startingPoint,
   set: (v) => emit("update:startingPoint", v),
+});
+
+watch(isStartingPointDisabled, (disabled) => {
+  if (disabled) {
+    emit("update:startingPoint", null);
+  }
 });
 </script>
