@@ -16,7 +16,7 @@ export function useGenerateItinerary() {
             Authorization: `Bearer ${accessToken.value}`,
             "Content-Type": "application/json",
           },
-          timeout: 100000,
+          timeout: 300000,
         }
       );
 
@@ -133,7 +133,7 @@ export function useGenerateItinerary() {
             Authorization: `Bearer ${accessToken.value}`,
             "Content-Type": "application/json",
           },
-          timeout: 60000,
+          timeout: 300000,
         }
       );
 
