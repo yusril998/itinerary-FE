@@ -4,7 +4,7 @@
     <label
       v-if="label"
       :for="inputId"
-      class="mb-[6px] block text-xs md:text-s-bold text-on-surface font-semibold"
+      class="mb-[6px] block text-xs md:text-sm text-on-surface font-semibold"
     >
       {{ label }}
     </label>

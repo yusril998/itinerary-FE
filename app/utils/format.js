@@ -1,3 +1,3 @@
 export const formatNumber = (num) => {
-  return Number(num).toLocaleString("id-ID");
+  return `Rp${Number(num).toLocaleString("id-ID")}`;
 };
