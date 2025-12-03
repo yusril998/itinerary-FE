@@ -1,6 +1,6 @@
 <template>
   <section v-if="trip" class="grid grid-cols-1 md:grid-cols-2 gap-7">
-    <div class="absolute top-5 right-5">
+    <div class="absolute top-5 right-5 inline md:hidden">
       <UiIcon
         :icon="PencilEdit02Icon"
         size="24"
