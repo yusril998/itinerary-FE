@@ -4,7 +4,9 @@
     <div :id="panelId" class="p-5 z-10 mx-auto" role="dialog" aria-modal="true">
       <!-- Header -->
       <div class="flex items-center justify-between mb-8">
-        <div class="flex items-center gap-1 font-semibold select-none text-xl">
+        <div
+          class="flex items-center gap-1 font-semibold select-none text-base md:text-xl"
+        >
           <button class="py-1 rounded hover:bg-black/5" @click="mode = 'month'">
             {{ months[currentMonth] }},
           </button>
