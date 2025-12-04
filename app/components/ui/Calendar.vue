@@ -1,7 +1,7 @@
 <template>
   <div ref="root" class="relative w-full">
     <!-- Panel -->
-    <div :id="panelId" class="p-5 z-10 mx-auto" role="dialog" aria-modal="true">
+    <div :id="panelId" class="p-4 z-10 mx-auto" role="dialog" aria-modal="true">
       <!-- Header -->
       <div class="flex items-center justify-between mb-8">
         <div
