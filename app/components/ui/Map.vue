@@ -1,91 +1,123 @@
 <template>
-  <div ref="mapRef" class="w-full h-[80vh] rounded-xl shadow"></div>
+  <div ref="mapRef" class="w-full rounded-[24px] shadow h-[450px]"></div>
 </template>
 
 <script setup>
-import { onMounted, ref, watch } from "vue";
-
-const GOOGLE_MAPS_API_KEY = useRuntimeConfig().public.GOOGLE_MAPS_API_KEY;
+import { ref, onMounted, onBeforeUnmount, watch } from "vue";
+import "leaflet/dist/leaflet.css";
 
 const props = defineProps({
-  locations: {
-    type: Array,
-    default: () => [],
-  },
+  lat: Number,
+  lon: Number,
+  title: String,
+  address: String,
+  category: String,
 });
 
 const mapRef = ref(null);
-let map;
+let map = null;
+let marker = null;
+let L;
 
-const loadGoogleMaps = () => {
-  return new Promise((resolve) => {
-    if (window.google && window.google.maps) {
-      resolve(window.google.maps);
-      return;
-    }
+const categoryIcons = {
+  Hotel: "/markers/accommodation-marker.png",
+  "Food & Drink": "/markers/food-marker.png",
+  Transport: "/markers/transport-marker.png",
+  Attraction: "/markers/attraction-marker.png",
+};
 
-    const script = document.createElement("script");
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}`;
-    script.async = true;
-    document.head.appendChild(script);
+const getCategoryIcon = (category) => {
+  const iconUrl = categoryIcons[category] || "/markers/default.png";
 
-    script.onload = () => {
-      resolve(window.google.maps);
-    };
+  return L.icon({
+    iconUrl,
+    iconSize: [36, 36],
+    iconAnchor: [18, 36],
+    popupAnchor: [0, -30],
   });
 };
 
-const renderMap = async () => {
-  if (!props.locations.length) {
-    console.warn("No locations provided to Map.vue");
-    return;
+const initMap = async () => {
+  if (!process.client) return;
+
+  const leaflet = await import("leaflet");
+  L = leaflet.default;
+
+  delete L.Icon.Default.prototype._getIconUrl;
+  L.Icon.Default.mergeOptions({
+    iconRetinaUrl: "",
+    iconUrl: "",
+    shadowUrl: "",
+  });
+
+  const defaultLat = -2.5489;
+  const defaultLon = 118.0149;
+
+  const lat = props.lat ?? defaultLat;
+  const lon = props.lon ?? defaultLon;
+  const zoom = props.lat && props.lon ? 13 : 5;
+
+  map = L.map(mapRef.value).setView([lat, lon], zoom);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors',
+  }).addTo(map);
+
+  if (props.lat && props.lon) {
+    marker = L.marker([props.lat, props.lon], {
+      icon: getCategoryIcon(props.category),
+    })
+      .addTo(map)
+      .bindPopup(`<strong>${props.title}</strong><br>${props.address || ""}`);
   }
-
-  const googleMaps = await loadGoogleMaps();
-
-  const center = {
-    lat: props.locations[0].lat,
-    lng: props.locations[0].lon,
-  };
-
-  map = new googleMaps.Map(mapRef.value, {
-    center,
-    zoom: 12,
-  });
-
-  const bounds = new googleMaps.LatLngBounds();
-
-  props.locations.forEach((loc) => {
-    const marker = new googleMaps.Marker({
-      position: { lat: loc.lat, lng: loc.lon },
-      map,
-      title: loc.title,
-    });
-
-    const infoWindow = new googleMaps.InfoWindow({
-      content: `
-        <div style="font-size:14px;">
-          <strong>${loc.title}</strong><br/>
-          <span>${loc.address}</span>
-        </div>
-      `,
-    });
-
-    marker.addListener("click", () => {
-      infoWindow.open(map, marker);
-    });
-
-    bounds.extend(marker.getPosition());
-  });
-
-  map.fitBounds(bounds);
 };
+
+onMounted(() => {
+  initMap();
+});
+
+onBeforeUnmount(() => {
+  if (map) {
+    map.remove();
+    map = null;
+  }
+});
 
 watch(
-  () => props.locations,
-  (val) => {
-    if (val.length) renderMap();
-  },
-  { immediate: true, deep: true }
+  () => [props.lat, props.lon, props.category],
+  async ([lat, lon]) => {
+    const defaultLat = -2.5489;
+    const defaultLon = 118.0149;
+
+    if (map) {
+      if (lat && lon) {
+        map.setView([lat, lon], 13);
+
+        if (marker) marker.remove();
+
+        marker = L.marker([lat, lon], {
+          icon: getCategoryIcon(props.category),
+        })
+          .addTo(map)
+          .bindPopup(
+            `<strong>${props.title}</strong><br>${props.address || ""}`
+          );
+      } else {
+        if (marker) marker.remove();
+        marker = null;
+
+        map.setView([defaultLat, defaultLon], 5);
+      }
+    } else {
+      await initMap();
+    }
+  }
 );
 </script>
+
+<style scoped>
+.leaflet-container {
+  z-index: 0;
+}
+</style>
