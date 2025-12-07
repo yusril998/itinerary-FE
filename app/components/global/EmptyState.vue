@@ -1,6 +1,7 @@
 <template>
   <section
-    class="flex flex-col items-center justify-center md:w-[500px] h-[500px]"
+    class="flex flex-col items-center justify-center"
+    :class="[width && `md:w-[${width}]`, height && `md:h-[${height}]`]"
   >
     <ClientOnly>
       <img
@@ -21,6 +22,14 @@ defineProps({
   text: {
     Type: String,
     default: "No travel plans yet. 🛫",
+  },
+  width: {
+    Type: String,
+    default: "500px",
+  },
+  height: {
+    Type: String,
+    default: "500px",
   },
 });
 

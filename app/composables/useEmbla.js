@@ -3,20 +3,20 @@ import { ref, onMounted, onBeforeUnmount } from "vue";
 
 export const useEmbla = (options = {}) => {
   const viewportRef = ref(null);
-  let embla = null;
+  const instance = ref(null);
 
   onMounted(() => {
     if (viewportRef.value) {
-      embla = EmblaCarousel(viewportRef.value, options);
+      instance.value = EmblaCarousel(viewportRef.value, options);
     }
   });
 
   onBeforeUnmount(() => {
-    embla?.destroy();
+    instance.value?.destroy();
   });
 
   return {
     viewportRef,
-    embla: () => embla,
+    embla: () => instance.value,
   };
 };
