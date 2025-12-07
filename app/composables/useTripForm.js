@@ -155,8 +155,6 @@ export const useTripForm = () => {
         const code = err?.statusCode || err?.status;
         const apiData = err?.data;
 
-        console.log(apiData);
-
         if (code === 400) {
           emit("budgetTight", apiData);
           emit("doneGenerate");

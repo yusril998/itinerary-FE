@@ -49,6 +49,7 @@ export const useItinerary = () => {
       const res = await $api.get(`/itineraries/${id}`);
       itinerary.value = res || null;
       isSuccess.value = true;
+      return res || null;
     } catch (e) {
       console.error("Fetch itinerary detail error:", e);
       isError.value = true;
@@ -56,6 +57,7 @@ export const useItinerary = () => {
         e?.response?.data?.message ||
         e?.message ||
         "Terjadi kesalahan saat mengambil detail itinerary.";
+      return null;
     } finally {
       loading.value = false;
     }

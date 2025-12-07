@@ -15,11 +15,10 @@ import { ref, onMounted, onBeforeUnmount, watch } from "vue";
 import "leaflet/dist/leaflet.css";
 
 const props = defineProps({
-  lat: Number,
-  lon: Number,
-  title: String,
-  address: String,
-  category: String,
+  markers: {
+    type: Array,
+    default: () => [],
+  },
 });
 
 const mapRef = ref(null);
@@ -81,6 +80,39 @@ const initMap = async () => {
   }
 };
 
+const renderMarkers = () => {
+  if (!map || !props.markers) return;
+
+  if (marker) {
+    marker.remove();
+    marker = null;
+  }
+
+  if (props.markers.length === 0) {
+    map.setView([-2.5489, 118.0149], 5);
+    return;
+  }
+
+  props.markers.forEach((m) => {
+    if (!m.lat || !m.lon) return;
+
+    L.marker([m.lat, m.lon], {
+      icon: getCategoryIcon(m.category),
+    })
+      .addTo(map)
+      .bindPopup(`<strong>${m.title}</strong><br>${m.address || ""}`);
+  });
+
+  const validMarkers = props.markers.filter((m) => m.lat && m.lon);
+
+  if (validMarkers.length > 0) {
+    const group = L.featureGroup(
+      validMarkers.map((m) => L.marker([m.lat, m.lon]))
+    );
+    map.fitBounds(group.getBounds(), { padding: [40, 40] });
+  }
+};
+
 onMounted(() => {
   initMap();
 });
@@ -121,6 +153,16 @@ watch(
       await initMap();
     }
   }
+);
+
+watch(
+  () => props.markers,
+  () => {
+    if (map) {
+      renderMarkers();
+    }
+  },
+  { deep: true }
 );
 </script>
 
