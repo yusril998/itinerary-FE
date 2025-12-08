@@ -1,12 +1,10 @@
 <template>
-  <section
-    class="flex flex-col items-center justify-center"
-    :class="[width && `md:w-[${width}]`, height && `md:h-[${height}]`]"
-  >
+  <section class="flex flex-col items-center justify-center">
     <ClientOnly>
       <img
         src="/images/trip/empty-state.webp"
-        class="w-[188px] md:w-[202px] object-cover"
+        class="object-cover"
+        :style="{ width, height }"
         alt="Empty State"
       />
     </ClientOnly>
@@ -25,11 +23,11 @@ defineProps({
   },
   width: {
     Type: String,
-    default: "500px",
+    default: "180px",
   },
   height: {
     Type: String,
-    default: "500px",
+    default: "180px",
   },
 });
 

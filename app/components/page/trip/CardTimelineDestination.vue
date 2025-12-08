@@ -87,7 +87,7 @@
             class="flex items-center gap-1 text-inverse-surface md:text-on-surface-variant"
           >
             <UiIcon :icon="Clock01Icon" size="20" class="" />
-            <span class="text-sm md:text-m-regular">
+            <span class="text-sm md:text-base">
               {{ timeText }}
             </span>
           </div>
@@ -102,7 +102,7 @@
               v-if="priceText > 0"
             >
               <UiIcon :icon="Money02Icon" size="20" />
-              <span class="text-m-regular">
+              <span class="text-sm md:text-base">
                 {{ formatNumber(priceText) }}
               </span>
             </div>
@@ -111,7 +111,7 @@
               v-if="transportationCost && transportationCost > 0"
             >
               <UiIcon :icon="Car01Icon" size="20" />
-              <span class="text-m-regular">
+              <span class="text-sm md:text-base">
                 {{ formatNumber(transportationCost) }}
               </span>
             </div>
