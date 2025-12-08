@@ -101,7 +101,7 @@ watch(
             <div class="w-full flex items-center justify-center">
               <EmptyState
                 text="No upcoming trip yet"
-                width="300px"
+                width="100px"
                 height="100px"
               />
             </div>
@@ -167,10 +167,10 @@ watch(
           </template>
 
           <template v-else-if="upcomingTrips.length === 0">
-            <div class="w-full flex items-center justify-center">
+            <div class="w-full flex items-center justify-center h-[300px]">
               <EmptyState
                 text="No upcoming trip yet"
-                width="300px"
+                width="100px"
                 height="100px"
               />
             </div>

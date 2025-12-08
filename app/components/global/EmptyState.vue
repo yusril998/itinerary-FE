@@ -23,11 +23,11 @@ defineProps({
   },
   width: {
     Type: String,
-    default: "500px",
+    default: "180px",
   },
   height: {
     Type: String,
-    default: "500px",
+    default: "180px",
   },
 });
 
