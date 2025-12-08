@@ -13,8 +13,9 @@ const { getUpcomingTrips, upcomingTrips } = useDashboard();
 const { getItineraryById } = useItinerary();
 
 const mapMarkers = ref([]);
-
-const itineraryDates = ref(new Set());
+const itineraryDates = ref({});
+const showDetailModal = ref(false);
+const selectedTrip = ref(null);
 
 onMounted(async () => {
   await getUpcomingTrips();
@@ -28,7 +29,6 @@ onMounted(async () => {
     if (!uuid) continue;
 
     const itinerary = await getItineraryById(uuid);
-    console.log("Itinerary:", itinerary);
 
     if (!itinerary || !itinerary.days) continue;
 
@@ -49,7 +49,8 @@ onMounted(async () => {
 
   mapMarkers.value = markers;
 
-  const set = new Set();
+  const mapCalendars = {};
+
   upcomingTrips.value.forEach((item) => {
     if (!item.start_date || !item.end_date) return;
 
@@ -58,25 +59,50 @@ onMounted(async () => {
 
     let cursor = new Date(start);
     while (cursor <= end) {
-      set.add(cursor.toISOString().split("T")[0]);
+      const key = cursor.toISOString().split("T")[0];
+
+      if (!mapCalendars[key]) mapCalendars[key] = [];
+
+      mapCalendars[key].push(item.uuid);
+
       cursor.setDate(cursor.getDate() + 1);
     }
   });
 
-  itineraryDates.value = set;
+  itineraryDates.value = mapCalendars;
 });
+
+async function onCalendarSelect(payload) {
+  const uuids = payload.uuids;
+
+  if (!uuids || uuids.length === 0) return;
+
+  const uuid = uuids[0];
+  const trip = upcomingTrips.value.find((t) => t.uuid === uuid);
+
+  selectedTrip.value = trip;
+  showDetailModal.value = true;
+}
 </script>
 
 <template>
   <section class="space-y-7">
     <div class="md:flex gap-7">
       <PageDashboardUpcomingTrip :upcomingTrips="upcomingTrips" />
-      <PageDashboardCalendar :itineraryDates="itineraryDates" />
+      <PageDashboardCalendar
+        :itineraryDates="itineraryDates"
+        @update:modelValue="onCalendarSelect"
+      />
     </div>
 
     <div class="md:flex gap-7">
       <PageDashboardMap :markers="mapMarkers" />
       <PageDashboardPopularDestination />
     </div>
+
+    <PageDashboardModalDetailItinerary
+      v-model="showDetailModal"
+      :trip="selectedTrip"
+    />
   </section>
 </template>

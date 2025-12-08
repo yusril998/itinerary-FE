@@ -3,14 +3,12 @@
     class="md:w-1/3 flex-none border border-outline rounded-xl md:rounded-[24px] mt-4 md:mt-0"
   >
     <div ref="root" class="relative w-full">
-      <!-- Panel -->
       <div
         :id="panelId"
         class="p-4 z-10 mx-auto"
         role="dialog"
         aria-modal="true"
       >
-        <!-- Header -->
         <div class="flex items-center justify-between mb-8">
           <div
             class="flex items-center gap-1 font-semibold select-none text-base md:text-xl"
@@ -45,7 +43,6 @@
           </div>
         </div>
 
-        <!-- Date grid -->
         <div v-if="mode === 'date'">
           <div class="grid grid-cols-7 text-center text-sm font-medium mb-1">
             <span v-for="d in days" :key="d">{{ d }}</span>
@@ -75,7 +72,6 @@
           </div>
         </div>
 
-        <!-- Month picker -->
         <div v-else-if="mode === 'month'" class="grid grid-cols-3 gap-1">
           <button
             v-for="(m, i) in monthsShort"
@@ -88,7 +84,6 @@
           </button>
         </div>
 
-        <!-- Year picker -->
         <div v-else class="select-none">
           <div class="flex items-center justify-between mb-2">
             <button
@@ -141,7 +136,7 @@ const props = defineProps({
     default: false,
     validator: (v) => typeof v === "boolean" || typeof v === "string",
   },
-  itineraryDates: { type: Set, default: () => new Set() },
+  itineraryDates: { type: Object, default: () => ({}) },
 });
 const emit = defineEmits(["update:modelValue"]);
 
@@ -208,8 +203,8 @@ const daysInMonth = computed(() =>
 
 function isItineraryDay(day) {
   const d = new Date(currentYear.value, currentMonth.value, day);
-  const key = d.toISOString().split("T")[0]; // yyyy-mm-dd
-  return props.itineraryDates.has(key);
+  const key = d.toISOString().split("T")[0];
+  return !!props.itineraryDates[key];
 }
 
 function formatDate(d) {
@@ -233,8 +228,15 @@ function toggle() {
 
 function selectDate(day) {
   const dt = new Date(currentYear.value, currentMonth.value, day);
-  selected.value = dt;
-  emit("update:modelValue", dt);
+  const key = dt.toISOString().split("T")[0];
+
+  const uuids = props.itineraryDates[key] || [];
+
+  emit("update:modelValue", {
+    date: dt,
+    uuids,
+  });
+
   open.value = false;
 }
 
