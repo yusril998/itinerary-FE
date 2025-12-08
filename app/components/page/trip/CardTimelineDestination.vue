@@ -117,8 +117,7 @@
             </div>
           </div>
         </div>
-
-        <div class="items-center gap-5 hidden md:flex">
+        <div class="items-center gap-5 hidden md:flex" v-if="!isViewOnly">
           <div class="text-sm font-semibold">
             <a
               :href="googleMapsUrl"
@@ -148,7 +147,7 @@
       </div>
     </div>
 
-    <div class="flex items-center gap-5 md:hidden mt-3">
+    <div class="flex items-center gap-5 md:hidden mt-3" v-if="!isViewOnly">
       <div
         class="flex items-center gap-1 text-primary cursor-pointer"
         @click.stop="$emit('edit')"
@@ -206,6 +205,7 @@ const props = defineProps({
   photo: { type: String, default: "" },
   vehicle: { type: String, default: "" },
   transportation_cost_estimate: { type: Number, default: "" },
+  isViewOnly: { type: Boolean, default: false },
 });
 
 const resolvedThumbnail = ref("");

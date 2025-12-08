@@ -16,10 +16,10 @@
     <h1
       class="text-base font-montserrat md:text-[20px] font-semibold capitalize flex items-center gap-3"
     >
-      <span iv v-if="backLink" class="flex-none">
-        <NuxtLink :to="backLink">
+      <span iv v-if="backLink" class="flex-none flex items-center">
+        <button @click="goBack" class="cursor-pointer">
           <UiIcon :icon="ArrowLeft01Icon" size="24" />
-        </NuxtLink>
+        </button>
       </span>
       {{ title }}
     </h1>
@@ -175,7 +175,7 @@
 import { ref, computed, watch } from "vue";
 import { useAuth } from "../../composables/useAuth";
 import { useUserStore } from "../../stores/user";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import {
   PlusSignIcon,
   Location01Icon,
@@ -189,6 +189,7 @@ import {
 const auth = useAuth();
 const user = useUserStore();
 const route = useRoute();
+const router = useRouter();
 
 const props = defineProps({
   isShowLogo: {
@@ -211,6 +212,10 @@ const title = computed(() => {
 const backLink = computed(() => {
   return route.meta?.backLink || "";
 });
+
+function goBack() {
+  router.back();
+}
 
 function logout() {
   auth.logout();

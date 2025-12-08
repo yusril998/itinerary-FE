@@ -1,112 +1,120 @@
 <template>
-  <div ref="root" class="relative w-full">
-    <!-- Panel -->
-    <div :id="panelId" class="p-5 z-10 mx-auto" role="dialog" aria-modal="true">
-      <!-- Header -->
-      <div class="flex items-center justify-between mb-8">
-        <div
-          class="flex items-center gap-1 font-semibold select-none text-base md:text-xl"
-        >
-          <button class="py-1 rounded hover:bg-black/5" @click="mode = 'month'">
-            {{ months[currentMonth] }},
-          </button>
-          <button class="py-1 rounded hover:bg-black/5" @click="mode = 'year'">
-            {{ currentYear }}
-          </button>
+  <div
+    class="md:w-1/3 flex-none border border-outline rounded-xl md:rounded-[24px] mt-4 md:mt-0"
+  >
+    <div ref="root" class="relative w-full">
+      <div
+        :id="panelId"
+        class="p-4 z-10 mx-auto"
+        role="dialog"
+        aria-modal="true"
+      >
+        <div class="flex items-center justify-between mb-8">
+          <div
+            class="flex items-center gap-1 font-semibold select-none text-base md:text-xl"
+          >
+            <button
+              class="py-1 rounded hover:bg-black/5"
+              @click="mode = 'month'"
+            >
+              {{ months[currentMonth] }},
+            </button>
+            <button
+              class="py-1 rounded hover:bg-black/5"
+              @click="mode = 'year'"
+            >
+              {{ currentYear }}
+            </button>
+          </div>
+
+          <div class="flex gap-3">
+            <div
+              class="w-8 h-8 rounded-full border border-outline flex items-center justify-center cursor-pointer"
+              @click="goPrev"
+            >
+              <UiIcon :icon="ArrowLeft01Icon" size="20" />
+            </div>
+            <div
+              class="w-8 h-8 rounded-full border border-outline flex items-center justify-center cursor-pointer"
+              @click="goNext"
+            >
+              <UiIcon :icon="ArrowRight01Icon" size="20" />
+            </div>
+          </div>
         </div>
 
-        <!-- <button class="p-1 rounded hover:bg-black/5" @click="goPrev">‹</button>
-        <button class="p-1 rounded hover:bg-black/5" @click="goNext">›</button> -->
-
-        <div class="flex gap-3">
-          <div
-            class="w-8 h-8 rounded-full border border-outline flex items-center justify-center cursor-pointer"
-            @click="goPrev"
-          >
-            <UiIcon :icon="ArrowLeft01Icon" size="20" />
+        <div v-if="mode === 'date'">
+          <div class="grid grid-cols-7 text-center text-sm font-medium mb-1">
+            <span v-for="d in days" :key="d">{{ d }}</span>
           </div>
           <div
-            class="w-8 h-8 rounded-full border border-outline flex items-center justify-center cursor-pointer"
-            @click="goNext"
+            class="grid grid-cols-7 text-center text-sm mt-2 border-t border-outline pt-2"
           >
-            <UiIcon :icon="ArrowRight01Icon" size="20" />
+            <span v-for="n in firstDayOffset" :key="'b' + n"></span>
+            <button
+              v-for="day in daysInMonth"
+              :key="day"
+              class="mx-auto my-0.5 h-9 w-9 rounded-full"
+              :class="[
+                isDisabled(day)
+                  ? 'opacity-40 cursor-not-allowed'
+                  : 'hover:bg-primary/10 cursor-pointer',
+
+                isSelected(day) ? 'bg-primary text-white' : '',
+                isToday(day) ? 'ring-1 ring-primary' : '',
+                isItineraryDay(day) ? 'bg-primary text-white' : '',
+              ]"
+              :disabled="isDisabled(day)"
+              @click="!isDisabled(day) && selectDate(day)"
+            >
+              {{ day }}
+            </button>
           </div>
         </div>
-      </div>
 
-      <!-- Date grid -->
-      <div v-if="mode === 'date'">
-        <div class="grid grid-cols-7 text-center text-sm font-medium mb-1">
-          <span v-for="d in days" :key="d">{{ d }}</span>
-        </div>
-        <div
-          class="grid grid-cols-7 text-center text-sm mt-2 border-t border-outline pt-2"
-        >
-          <span v-for="n in firstDayOffset" :key="'b' + n"></span>
+        <div v-else-if="mode === 'month'" class="grid grid-cols-3 gap-1">
           <button
-            v-for="day in daysInMonth"
-            :key="day"
-            class="mx-auto my-0.5 h-9 w-9 rounded-full"
-            :class="[
-              isDisabled(day)
-                ? 'opacity-40 cursor-not-allowed'
-                : 'hover:bg-primary/10 cursor-pointer',
-
-              isSelected(day) ? 'bg-primary text-white' : '',
-              isToday(day) ? 'ring-1 ring-primary' : '',
-            ]"
-            :disabled="isDisabled(day)"
-            @click="!isDisabled(day) && selectDate(day)"
-          >
-            {{ day }}
-          </button>
-        </div>
-      </div>
-
-      <!-- Month picker -->
-      <div v-else-if="mode === 'month'" class="grid grid-cols-3 gap-1">
-        <button
-          v-for="(m, i) in monthsShort"
-          :key="m"
-          class="py-2 rounded hover:bg-black/5"
-          :class="i === currentMonth ? 'bg-black/5' : ''"
-          @click="pickMonth(i)"
-        >
-          {{ m }}
-        </button>
-      </div>
-
-      <!-- Year picker -->
-      <div v-else class="select-none">
-        <div class="flex items-center justify-between mb-2">
-          <button
-            class="px-2 py-1 rounded hover:bg-black/5"
-            @click="yearBase -= 12"
-          >
-            ⟨
-          </button>
-          <span class="text-sm text-gray-600">
-            {{ yearBase }} – {{ yearBase + 11 }}
-          </span>
-          <button
-            class="px-2 py-1 rounded hover:bg-black/5"
-            @click="yearBase += 12"
-          >
-            ⟩
-          </button>
-        </div>
-        <div class="grid grid-cols-3 gap-1">
-          <button
-            v-for="i in 12"
-            :key="i"
+            v-for="(m, i) in monthsShort"
+            :key="m"
             class="py-2 rounded hover:bg-black/5"
-            :class="
-              yearBase + i - 1 === currentYear ? 'bg-black/5 font-medium' : ''
-            "
-            @click="pickYear(yearBase + i - 1)"
+            :class="i === currentMonth ? 'bg-black/5' : ''"
+            @click="pickMonth(i)"
           >
-            {{ yearBase + i - 1 }}
+            {{ m }}
           </button>
+        </div>
+
+        <div v-else class="select-none">
+          <div class="flex items-center justify-between mb-2">
+            <button
+              class="px-2 py-1 rounded hover:bg-black/5"
+              @click="yearBase -= 12"
+            >
+              ⟨
+            </button>
+            <span class="text-sm text-gray-600">
+              {{ yearBase }} – {{ yearBase + 11 }}
+            </span>
+            <button
+              class="px-2 py-1 rounded hover:bg-black/5"
+              @click="yearBase += 12"
+            >
+              ⟩
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-1">
+            <button
+              v-for="i in 12"
+              :key="i"
+              class="py-2 rounded hover:bg-black/5"
+              :class="
+                yearBase + i - 1 === currentYear ? 'bg-black/5 font-medium' : ''
+              "
+              @click="pickYear(yearBase + i - 1)"
+            >
+              {{ yearBase + i - 1 }}
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -128,6 +136,7 @@ const props = defineProps({
     default: false,
     validator: (v) => typeof v === "boolean" || typeof v === "string",
   },
+  itineraryDates: { type: Object, default: () => ({}) },
 });
 const emit = defineEmits(["update:modelValue"]);
 
@@ -192,6 +201,12 @@ const daysInMonth = computed(() =>
   new Date(currentYear.value, currentMonth.value + 1, 0).getDate()
 );
 
+function isItineraryDay(day) {
+  const d = new Date(currentYear.value, currentMonth.value, day);
+  const key = d.toISOString().split("T")[0];
+  return !!props.itineraryDates[key];
+}
+
 function formatDate(d) {
   const dd = String(d.getDate()).padStart(2, "0");
   const mm = String(d.getMonth() + 1).padStart(2, "0");
@@ -213,8 +228,15 @@ function toggle() {
 
 function selectDate(day) {
   const dt = new Date(currentYear.value, currentMonth.value, day);
-  selected.value = dt;
-  emit("update:modelValue", dt);
+  const key = dt.toISOString().split("T")[0];
+
+  const uuids = props.itineraryDates[key] || [];
+
+  emit("update:modelValue", {
+    date: dt,
+    uuids,
+  });
+
   open.value = false;
 }
 

@@ -20,6 +20,7 @@
       :photo="item.photo"
       :vehicle="item.vehicle"
       :transportation_cost_estimate="item.transportation_cost_estimate"
+      :isViewOnly="isViewOnly"
       @click="openDetail(item)"
       @edit="openEdit(item)"
       @delete="requestDelete(item.uuid)"
@@ -78,6 +79,10 @@ const props = defineProps({
   trip: {
     type: Object,
     required: true,
+  },
+  isViewOnly: {
+    type: Boolean,
+    required: false,
   },
 });
 
