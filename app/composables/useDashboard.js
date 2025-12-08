@@ -8,6 +8,7 @@ export const useDashboard = () => {
   const isError = ref(false);
   const errorMessage = ref("");
   const upcomingTrips = ref([]);
+  const ongoingTrips = ref([]);
   const pagination = ref({});
 
   const getUpcomingTrips = async (page = 1, limit = 10) => {
@@ -37,13 +38,28 @@ export const useDashboard = () => {
     }
   };
 
+  const getOnGoingTrips = async (page = 1, limit = 10) => {
+    try {
+      const res = await $api.get(
+        `/itineraries?page=${page}&limit=${limit}&tipe=ongoing`
+      );
+
+      ongoingTrips.value = res?.data || [];
+    } catch (e) {
+      console.error("Fetch ongoing trips error:", e);
+      ongoingTrips.value = [];
+    }
+  };
+
   return {
     loading,
     isSuccess,
     isError,
     errorMessage,
     upcomingTrips,
+    ongoingTrips,
     pagination,
     getUpcomingTrips,
+    getOnGoingTrips,
   };
 };

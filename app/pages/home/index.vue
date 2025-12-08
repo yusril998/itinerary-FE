@@ -8,23 +8,36 @@ definePageMeta({
 });
 
 useHead({ title: "YourPacker | Home" });
-
-const { getUpcomingTrips, upcomingTrips } = useDashboard();
+const { getUpcomingTrips, getOnGoingTrips, upcomingTrips, ongoingTrips } =
+  useDashboard();
 const { getItineraryById } = useItinerary();
 
 const mapMarkers = ref([]);
 const itineraryDates = ref({});
 const showDetailModal = ref(false);
 const selectedTrip = ref(null);
+const nearestOngoingTrip = ref(null);
 
 onMounted(async () => {
-  await getUpcomingTrips();
+  await Promise.all([getUpcomingTrips(), getOnGoingTrips()]);
 
-  const new3Itienerary = upcomingTrips.value.slice(0, 3);
+  if (ongoingTrips.value?.length) {
+    const today = new Date();
 
+    const sorted = ongoingTrips.value
+      .map((trip) => ({
+        ...trip,
+        diff: Math.abs(new Date(trip.start_date) - today),
+      }))
+      .sort((a, b) => a.diff - b.diff);
+
+    nearestOngoingTrip.value = sorted[0] || null;
+  }
+
+  const new3Itinerary = upcomingTrips.value.slice(0, 3);
   const markers = [];
 
-  for (const trip of new3Itienerary) {
+  for (const trip of new3Itinerary) {
     const uuid = trip.uuid;
     if (!uuid) continue;
 
@@ -60,9 +73,7 @@ onMounted(async () => {
     let cursor = new Date(start);
     while (cursor <= end) {
       const key = cursor.toISOString().split("T")[0];
-
       if (!mapCalendars[key]) mapCalendars[key] = [];
-
       mapCalendars[key].push(item.uuid);
 
       cursor.setDate(cursor.getDate() + 1);
@@ -97,7 +108,7 @@ async function onCalendarSelect(payload) {
 
     <div class="md:flex gap-7">
       <PageDashboardMap :markers="mapMarkers" />
-      <PageDashboardPopularDestination />
+      <PageDashboardOnGoingTrip :trip="nearestOngoingTrip" />
     </div>
 
     <PageDashboardModalDetailItinerary

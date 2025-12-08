@@ -88,7 +88,7 @@ watch(
       </div>
     </div>
 
-    <div class="md:hidden">
+    <div class="md:hidden overflow-hidden -mx-7 px-7">
       <div ref="mobileRef" class="embla">
         <div class="embla__container flex gap-3 pr-4">
           <template v-if="loading">

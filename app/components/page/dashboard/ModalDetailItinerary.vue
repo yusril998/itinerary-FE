@@ -99,41 +99,6 @@ const emit = defineEmits(["update:modelValue"]);
 
 const localShow = ref(props.modelValue);
 
-onMounted(async () => {
-  const id = props.trip.uuid;
-
-  try {
-    await getItineraryById(id);
-
-    if (itinerary.value) {
-      const formatted = itinerary.value;
-      formatted.start_date = formatted.start_date?.split("T")[0];
-      formatted.end_date = formatted.end_date?.split("T")[0];
-
-      tripDetail.value = formatted;
-
-      if (tripDetail.value.days.length) {
-        active.value = 0;
-      }
-    }
-  } catch (err) {
-    const storedTrip = localStorage.getItem("tripResponse");
-    if (storedTrip) {
-      tripDetail.value = JSON.parse(storedTrip);
-
-      if (tripDetail.value.days.length) {
-        active.value = 0;
-      }
-    }
-  }
-
-  if (tripDetail.value?.days?.length) {
-    tabs.value = tripDetail.value.days.map((d) => ({ label: d.day }));
-  }
-
-  loadingItinerary.value = false;
-});
-
 watch(
   () => props.trip,
   async (newVal) => {
