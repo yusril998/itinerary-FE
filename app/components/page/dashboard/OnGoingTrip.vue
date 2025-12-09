@@ -3,7 +3,7 @@
     <div
       class="text-base md:text-xl font-semibold w-full mb-3 md:mb-5 mt-5 md:mt-0"
     >
-      <span>On Going Trip</span>
+      <span>Ongoing Trip</span>
     </div>
 
     <div v-if="trip" class="pb-8">
@@ -32,7 +32,7 @@
 
     <div v-else class="text-on-surface-variant text-center px-8 pb-8 mt-4">
       <div class="w-full flex items-center justify-center h-[450px]">
-        <EmptyState text="No On Going Trip yet" width="120px" height="120px" />
+        <EmptyState text="No Ongoing Trip yet" width="120px" height="120px" />
       </div>
     </div>
   </div>
@@ -42,7 +42,6 @@
 import { ref, watch, computed } from "vue";
 import { useItinerary } from "@/composables/useItinerary";
 import TimelineDestinatonSection from "../trip/TimelineDestinatonSection.vue";
-import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 
 const { getItineraryById, itinerary } = useItinerary();
 

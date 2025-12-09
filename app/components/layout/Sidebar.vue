@@ -52,7 +52,10 @@
         </li>
       </ul>
 
-      <div class="bg-primary-surface rounded-[14px] p-4 mx-4 hidden">
+      <div
+        class="bg-primary-surface rounded-[14px] p-4 mx-4"
+        v-if="!isActive('/trip-management')"
+      >
         <div
           class="w-8 h-8 rounded-lg border border-primary flex items-center justify-center"
         >
@@ -69,6 +72,7 @@
           :icon-position="'left'"
           text="Create Itinerary"
           customClass="w-full mt-3"
+          @click="$router.push(`/trip-management?action=create`)"
         />
       </div>
     </div>

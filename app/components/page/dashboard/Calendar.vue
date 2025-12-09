@@ -124,6 +124,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { days, months, monthsShort } from "@/utils/dateConstants";
 
 const props = defineProps({
   modelValue: { type: Date, default: null },
@@ -163,36 +164,6 @@ const currentYear = ref(init.getFullYear());
 const selected = ref(props.modelValue ?? null);
 const mode = ref("date");
 const yearBase = ref(Math.floor(currentYear.value / 12) * 12);
-
-const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const months = [
-  "Januari",
-  "Februari",
-  "Maret",
-  "April",
-  "Mei",
-  "Juni",
-  "Juli",
-  "Agustus",
-  "September",
-  "Oktober",
-  "November",
-  "Desember",
-];
-const monthsShort = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "Mei",
-  "Jun",
-  "Jul",
-  "Agu",
-  "Sep",
-  "Okt",
-  "Nov",
-  "Des",
-];
 
 const firstDayOffset = computed(() =>
   new Date(currentYear.value, currentMonth.value, 1).getDay()
