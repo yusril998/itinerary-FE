@@ -25,12 +25,9 @@
     </h1>
 
     <!-- Dropdown Profil -->
-    <div
-      class="relative md:block hidden"
-      v-click-outside="{ handler: close, esc: true }"
-    >
+    <div class="relative" v-click-outside="{ handler: close, esc: true }">
       <button
-        class="flex items-center gap-3 px-3 rounded-lg border border-transparent hover:border-[#E5E6E6] hover:bg-gray-50 transition"
+        class="flex items-center gap-3 px-0 md:px-3 rounded-lg border border-transparent hover:border-[#E5E6E6] hover:bg-gray-50 transition"
         @click="toggle"
         :aria-expanded="open ? 'true' : 'false'"
         aria-haspopup="menu"
@@ -47,11 +44,11 @@
           alt="Profile"
           class="size-11 rounded-full object-cover"
         />
-        <span class="text-m font-medium text-gray-700">
+        <span class="text-m font-medium text-gray-700 hidden md:inline">
           {{ user?.user?.name }}
         </span>
         <svg
-          class="w-4 h-4 text-gray-500 transition-transform"
+          class="w-4 h-4 text-gray-500 transition-transform hidden md:inline"
           :class="{ 'rotate-180': open }"
           fill="none"
           stroke="currentColor"
