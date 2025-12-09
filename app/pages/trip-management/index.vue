@@ -4,6 +4,7 @@ import { PlusSignIcon } from "@hugeicons/core-free-icons";
 import EmptyState from "~/components/global/EmptyState.vue";
 import CardItinerary from "../../components/page/trip/CardItinerary.vue";
 import { useItinerary } from "~/composables/useItinerary";
+import { useRoute, useRouter } from "vue-router";
 
 definePageMeta({
   layout: "dashboard",
@@ -15,7 +16,8 @@ useHead({
 });
 
 const { itineraries, loading, pagination, getItineraries } = useItinerary();
-
+const route = useRoute();
+const router = useRouter();
 const openModalCreate = ref(false);
 const openModalGenerate = ref(false);
 const isGenerateDone = ref(false);
@@ -46,6 +48,11 @@ const tabList = [
 
 onMounted(async () => {
   await getItineraries(page.value, limit);
+
+  if (route.query.action === "create") {
+    openModalCreate.value = true;
+    router.replace({ query: { ...route.query, action: undefined } });
+  }
 
   const observer = new IntersectionObserver(
     async (entries) => {

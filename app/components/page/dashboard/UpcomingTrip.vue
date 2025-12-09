@@ -131,7 +131,9 @@ watch(
                 </div>
 
                 <div class="flex-grow">
-                  <div class="text-sm md:text-lg font-semibold mb-1">
+                  <div
+                    class="text-sm md:text-lg font-semibold mb-1 line-clamp-2"
+                  >
                     {{ trip.trip_name || "Untitled Trip" }}
                   </div>
 
@@ -139,9 +141,15 @@ watch(
                     class="md:flex text-on-surface-variant text-sm gap-2 items-center"
                   >
                     <div class="flex gap-2 items-center">
-                      <span>{{ trip.total_days }} days</span>
+                      <span
+                        >{{ trip.total_days }}
+                        {{ trip.total_days === 1 ? "Day" : "Days" }}</span
+                      >
                       <span class="text-base">•</span>
-                      <span>{{ trip.who }} travelers</span>
+                      <span>
+                        {{ trip.who }}
+                        {{ trip.who === 1 ? "Traveler" : "Travelers" }}
+                      </span>
                     </div>
 
                     <div class="flex gap-2 items-center">
@@ -198,7 +206,9 @@ watch(
               </div>
 
               <div class="p-0 md:p-3">
-                <div class="text-base md:text-lg font-semibold mb-1">
+                <div
+                  class="text-base md:text-lg font-semibold mb-1 line-clamp-2"
+                >
                   {{ trip.trip_name || "Untitled Trip" }}
                 </div>
 
@@ -206,9 +216,15 @@ watch(
                   class="md:flex text-on-surface-variant text-sm gap-2 items-center"
                 >
                   <div class="flex gap-2 items-center">
-                    <span>{{ trip.total_days }} days</span>
+                    <span
+                      >{{ trip.total_days }}
+                      {{ trip.total_days === 1 ? "Day" : "Days" }}</span
+                    >
                     <span class="text-base">•</span>
-                    <span>{{ trip.who }} travelers</span>
+                    <span
+                      >{{ trip.who }}
+                      {{ trip.who === 1 ? "Traveler" : "Travelers" }}</span
+                    >
                   </div>
 
                   <div class="flex gap-2 items-center">
