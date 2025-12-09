@@ -63,7 +63,9 @@ watch(
 <template>
   <div class="md:w-[calc(66.66vw-234px)]">
     <div class="flex justify-between items-center mb-5">
-      <h3 class="text-base md:text-xl font-semibold">Upcoming Trip</h3>
+      <h3 class="text-base md:text-xl font-semibold mt-4 md:mt-0">
+        Upcoming Trip
+      </h3>
 
       <div class="hidden md:flex gap-2">
         <button
