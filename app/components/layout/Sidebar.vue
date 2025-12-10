@@ -1,20 +1,39 @@
 <template>
   <div
     :class="[
-      'bg-white flex flex-col transition-all duration-300 border border-r border-outline h-screen',
+      'bg-white flex flex-col transition-all duration-300 border border-r border-outline h-screen relative',
       isOpen ? 'w-[240px]' : 'w-[80px]',
     ]"
   >
     <!-- Logo + Toggle -->
-    <div class="flex items-center justify-between p-6 mt-3 mb-6 relative">
+    <div
+      class="flex items-center justify-between mt-3 mb-6 relative"
+      :class="isOpen ? 'p-6' : 'p-4'"
+    >
       <img
-        src="/images/icons/logo.webp"
-        class="transition-all duration-300"
-        :class="[isOpen ? 'w-[175px] mx-auto' : 'w-[40px] mx-auto']"
+        :src="
+          isOpen ? '/images/icons/logo.webp' : '/images/icons/logo-small.webp'
+        "
+        class="transition-all duration-300 object-contain mx-auto"
+        :class="[
+          isOpen ? 'max-w-[175px]' : 'max-w-[40px]',
+          isOpen ? 'opacity-1000 scale-100' : 'opacity-100 scale-90',
+        ]"
         alt="Logo"
         @click="$router.push('/')"
       />
     </div>
+
+    <button
+      class="absolute -right-4 top-16 z-50 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200 transition bg-white border border-outline cursor-pointer"
+      @click="isOpen = !isOpen"
+    >
+      <UiIcon
+        :icon="isOpen ? ArrowLeft01Icon : ArrowRight01Icon"
+        size="20"
+        class="transition-transform duration-300"
+      />
+    </button>
 
     <!-- Title -->
 
@@ -53,8 +72,9 @@
       </ul>
 
       <div
-        class="bg-primary-surface rounded-[14px] p-4 mx-4"
-        v-if="!isActive('/trip-management')"
+        class="bg-primary-surface rounded-[14px] p-4 mx-4 transition-all absolute bottom-5"
+        v-show="!delayedOpen"
+        :class="isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-95'"
       >
         <div
           class="w-8 h-8 rounded-lg border border-primary flex items-center justify-center"
@@ -75,6 +95,18 @@
           @click="$router.push(`/trip-management?action=create`)"
         />
       </div>
+
+      <div
+        class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mx-auto cursor-pointer transition-all duration-300"
+        v-show="!delayedOpen"
+        :class="!isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-90'"
+      >
+        <UiIcon
+          :icon="SparklesIcon"
+          size="20"
+          class="transition-transform duration-300"
+        />
+      </div>
     </div>
   </div>
 </template>
@@ -89,9 +121,12 @@ import {
   ShoppingBag01Icon,
   AiBrain02Icon,
   SparklesIcon,
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
 } from "@hugeicons/core-free-icons";
 
 const isOpen = ref(true);
+const delayedOpen = ref(true);
 const route = useRoute();
 const router = useRouter();
 
@@ -108,4 +143,10 @@ const isActive = (url) => {
   const base = url.replace(/\/+$/, "") || "/";
   return cur === base || cur.startsWith(base + "/");
 };
+
+watch(isOpen, (val) => {
+  setTimeout(() => {
+    delayedOpen.value = val;
+  }, 500);
+});
 </script>
