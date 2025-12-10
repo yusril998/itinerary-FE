@@ -1,11 +1,15 @@
 <template>
   <div class="relative">
     <!-- Bagian Atas -->
-    <div class="w-full bg-secondary-surface h-[140px] rounded-t-3xl"></div>
+    <div
+      class="w-full bg-secondary-surface h-28 md:h-[140px] rounded-t-3xl"
+    ></div>
 
     <!-- Konten -->
     <div class="w-full bg-white max-h-[760px] rounded-b-3xl">
-      <div class="py-[150px] flex flex-col items-center justify-center">
+      <div
+        class="pt-16 md:pt-32 flex flex-col items-center justify-center pb-4 md:pb-32"
+      >
         <h1 class="heading-xs font-semibold text-on-surface mb-1">Photo</h1>
         <p class="text-s-regular text-on-surface-variant mb-8">
           150x150px JPEG, PNG Image
@@ -29,13 +33,13 @@
       v-if="previewUrl"
       @error="handleImageError"
       :src="previewUrl"
-      class="size-[200px] bg-neutral-100 rounded-full object-cover absolute left-1/2 -translate-x-1/2 top-10 border-4 border-white shadow-lg"
+      class="size-[120px] md:size-[200px] bg-neutral-100 rounded-full object-cover absolute left-1/2 -translate-x-1/2 top-10 border-4 border-white shadow-lg"
       alt="preview"
     />
     <img
       v-else
       src="/images/auth/auth-image.webp"
-      class="size-[200px] rounded-full object-cover absolute left-1/2 -translate-x-1/2 top-10 border-4 border-white shadow-lg"
+      class="size-[120px] md:size-[200px] rounded-full object-cover absolute left-1/2 -translate-x-1/2 top-10 border-4 border-white shadow-lg"
       alt="default"
     />
 

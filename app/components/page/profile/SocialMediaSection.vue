@@ -1,9 +1,9 @@
 <template>
-  <section class="bg-white w-full rounded-3xl overflow-y-visible p-6">
+  <section class="bg-white w-full rounded-3xl overflow-y-visible p-0 md:p-6">
     <div class="flex items-center justify-between mb-7">
       <h1 class="heading-xs font-semibold">Social Media</h1>
     </div>
-    <div class="grid grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <UiInput
         label="Instagram"
         v-model="socialMedia.instagram"

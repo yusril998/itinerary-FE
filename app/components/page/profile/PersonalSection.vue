@@ -1,16 +1,17 @@
 <template>
   <section class="bg-white w-full rounded-3xl overflow-y-visible">
-    <div class="p-6">
+    <div class="p-0 md:p-6 pt-4">
       <div class="flex items-center justify-between mb-7">
         <h1 class="heading-xs font-semibold">Personal Information</h1>
       </div>
-      <div class="grid grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <UiInput
           label="First Name"
           v-model="firstname"
           :error="errors.firstname"
           placeholder="First name"
         />
+
         <UiInput
           label="Last Name"
           :error="errors.lastname"
@@ -50,13 +51,12 @@
           class="w-full"
           :error="errors.dob"
         />
-        <div class="col-span-2">
-          <UiInput
-            label="Address"
-            v-model="address"
-            placeholder="Enter your address"
-          />
-        </div>
+
+        <UiInput
+          label="Address"
+          v-model="address"
+          placeholder="Enter your address"
+        />
       </div>
     </div>
   </section>

@@ -1,6 +1,6 @@
 <template>
   <ClientOnly>
-    <section class="grid grid-cols-3 gap-5 min-h-screen">
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5 min-h-screen">
       <div class="col-span-1 relative" data-aos="fade-up">
         <PageProfilePhotoSection />
       </div>
@@ -10,7 +10,7 @@
       >
         <div class="">
           <div
-            class="flex p-6 border-b border-b-outline items-center justify-between"
+            class="flex p-0 md:p-6 pb-4 border-b border-b-outline items-center justify-between"
           >
             <div class="text-heading-s font-montserrat font-semibold">
               Profile Information
@@ -18,10 +18,10 @@
           </div>
           <PageProfilePersonalSection />
         </div>
-        <hr class="text-outline mx-6" />
+        <hr class="text-outline mx-0 md:mx-6" />
         <PageProfileSocialMediaSection />
 
-        <div class="flex justify-end p-5 pt-0">
+        <div class="flex justify-center md:justify-end p-5 pt-0">
           <UiButton
             @click="user.editUser"
             :button-type="'primary'"
