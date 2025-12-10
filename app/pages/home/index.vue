@@ -10,7 +10,7 @@ definePageMeta({
 useHead({ title: "YourPacker | Home" });
 const { getUpcomingTrips, getOnGoingTrips, upcomingTrips, ongoingTrips } =
   useDashboard();
-const { getItineraryById } = useItinerary();
+const { itineraries, getItineraryById, getItineraries } = useItinerary();
 
 const mapMarkers = ref([]);
 const itineraryDates = ref({});
@@ -19,7 +19,11 @@ const selectedTrip = ref(null);
 const nearestOngoingTrip = ref(null);
 
 onMounted(async () => {
-  await Promise.all([getUpcomingTrips(), getOnGoingTrips()]);
+  await Promise.all([
+    getUpcomingTrips(1, 100),
+    getOnGoingTrips(1, 100),
+    getItineraries(1, 100),
+  ]);
 
   if (ongoingTrips.value?.length) {
     const today = new Date();
@@ -64,15 +68,15 @@ onMounted(async () => {
 
   const mapCalendars = {};
 
-  upcomingTrips.value.forEach((item) => {
+  itineraries.value.forEach((item) => {
     if (!item.start_date || !item.end_date) return;
 
-    const start = new Date(item.start_date);
-    const end = new Date(item.end_date);
+    const start = parseLocalDate(item.start_date);
+    const end = parseLocalDate(item.end_date);
 
     let cursor = new Date(start);
     while (cursor <= end) {
-      const key = cursor.toISOString().split("T")[0];
+      const key = cursor.toLocaleDateString("en-CA");
       if (!mapCalendars[key]) mapCalendars[key] = [];
       mapCalendars[key].push(item.uuid);
 
@@ -82,6 +86,11 @@ onMounted(async () => {
 
   itineraryDates.value = mapCalendars;
 });
+
+function parseLocalDate(str) {
+  const [year, month, day] = str.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
 
 async function onCalendarSelect(payload) {
   const uuids = payload.uuids;

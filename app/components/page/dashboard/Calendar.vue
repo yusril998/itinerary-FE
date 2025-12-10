@@ -174,7 +174,7 @@ const daysInMonth = computed(() =>
 
 function isItineraryDay(day) {
   const d = new Date(currentYear.value, currentMonth.value, day);
-  const key = d.toISOString().split("T")[0];
+  const key = d.toLocaleDateString("en-CA");
   return !!props.itineraryDates[key];
 }
 
@@ -199,7 +199,7 @@ function toggle() {
 
 function selectDate(day) {
   const dt = new Date(currentYear.value, currentMonth.value, day);
-  const key = dt.toISOString().split("T")[0];
+  const key = dt.toLocaleDateString("en-CA");
 
   const uuids = props.itineraryDates[key] || [];
 
