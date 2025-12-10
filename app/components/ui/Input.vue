@@ -141,7 +141,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <label class="block w-full">
+  <div class="w-full">
     <span
       v-if="label"
       class="mb-[6px] md:mb-[2px] block text-xs md:text-sm text-on-surface font-semibold"
@@ -237,5 +237,5 @@ onMounted(() => {
       />
       <p class="text-xs text-danger">{{ error }}</p>
     </div>
-  </label>
+  </div>
 </template>
