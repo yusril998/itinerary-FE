@@ -37,7 +37,7 @@ const baseClass =
 
 const sizeClasses = {
   small: "h-[36px] px-4 text-xs font-semibold",
-  large: "h-[48px] px-5 text-s font-semibold",
+  large: "h-8 md:h-12 px-5 text-xs md:text-base font-semibold",
 };
 
 const typeClasses = {
