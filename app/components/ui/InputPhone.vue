@@ -116,7 +116,7 @@ function selectCountry(c) {
   <div class="w-full relative" v-click-outside="() => (open = false)">
     <span
       v-if="label"
-      class="mb-[3px] block text-s-bold text-on-surface font-semibold"
+      class="mb-[6px] md:mb-[2px] block text-xs md:text-sm text-on-surface font-semibold"
     >
       {{ label }}
     </span>

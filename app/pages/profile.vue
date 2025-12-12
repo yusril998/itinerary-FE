@@ -12,7 +12,7 @@
           <div
             class="flex p-0 md:p-6 pb-4 border-b border-b-outline items-center justify-between"
           >
-            <div class="text-heading-s font-montserrat font-semibold">
+            <div class="text-base md:text-xl font-montserrat font-semibold">
               Profile Information
             </div>
           </div>
@@ -50,10 +50,11 @@ onMounted(() => {
 definePageMeta({
   layout: "dashboard",
   requiresAuth: true,
+  headerTitle: "My Account",
 });
 
 useHead({
-  title: "YourPacker | Profile",
+  title: "YourPacker | My Account",
 });
 </script>
 

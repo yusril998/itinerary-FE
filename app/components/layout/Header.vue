@@ -25,7 +25,11 @@
     </h1>
 
     <!-- Dropdown Profil -->
-    <div class="relative" v-click-outside="{ handler: close, esc: true }">
+    <div
+      v-if="!hideProfileDropdown"
+      class="relative"
+      v-click-outside="{ handler: close, esc: true }"
+    >
       <button
         class="flex items-center gap-3 px-0 md:px-3 rounded-lg border border-transparent hover:border-[#E5E6E6] hover:bg-gray-50 transition"
         @click="toggle"
@@ -187,6 +191,7 @@ const auth = useAuth();
 const user = useUserStore();
 const route = useRoute();
 const router = useRouter();
+const isMobile = ref(false);
 
 const props = defineProps({
   isShowLogo: {
@@ -223,6 +228,22 @@ watch(
   () => route.fullPath,
   () => close()
 );
+
+onMounted(() => {
+  const checkMobile = () => {
+    isMobile.value = window.innerWidth < 768;
+  };
+  checkMobile();
+  window.addEventListener("resize", checkMobile);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("resize", checkMobile);
+});
+
+const hideProfileDropdown = computed(() => {
+  return route.path === "/profile" && isMobile.value;
+});
 </script>
 
 <style scoped></style>

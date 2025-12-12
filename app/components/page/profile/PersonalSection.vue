@@ -2,7 +2,7 @@
   <section class="bg-white w-full rounded-3xl overflow-y-visible">
     <div class="p-0 md:p-6 pt-4">
       <div class="flex items-center justify-between mb-7">
-        <h1 class="heading-xs font-semibold">Personal Information</h1>
+        <h1 class="text-sm md:text-lg font-semibold">Personal Information</h1>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <UiInput
