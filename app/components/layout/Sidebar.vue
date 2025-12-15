@@ -73,7 +73,7 @@
 
       <div
         class="bg-primary-surface rounded-[14px] p-4 mx-4 transition-all absolute bottom-5"
-        v-show="!delayedOpen"
+        v-show="delayedOpen && !isActive('/trip-management')"
         :class="isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-95'"
       >
         <div
@@ -137,9 +137,8 @@ const listMenu = ref([
   // { name: "World Traffic", url: "/world-traffic", icon: TrafficLightIcon },
 ]);
 
-// aktif jika path sekarang diawali dengan item.url (parent match)
 const isActive = (url) => {
-  const cur = route.path.replace(/\/+$/, "") || "/"; // buang trailing slash
+  const cur = route.path.replace(/\/+$/, "") || "/";
   const base = url.replace(/\/+$/, "") || "/";
   return cur === base || cur.startsWith(base + "/");
 };
