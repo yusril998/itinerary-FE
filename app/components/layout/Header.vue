@@ -203,6 +203,9 @@ const props = defineProps({
 const open = ref(false);
 const toggle = () => (open.value = !open.value);
 const close = () => (open.value = false);
+const checkMobile = () => {
+  isMobile.value = window.innerWidth < 768;
+};
 
 const startCase = (s = "") =>
   s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -230,9 +233,6 @@ watch(
 );
 
 onMounted(() => {
-  const checkMobile = () => {
-    isMobile.value = window.innerWidth < 768;
-  };
   checkMobile();
   window.addEventListener("resize", checkMobile);
 });

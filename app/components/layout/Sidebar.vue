@@ -134,7 +134,7 @@ const listMenu = ref([
   { name: "Home", url: "/home", icon: Home12Icon },
   { name: "Trip Management", url: "/trip-management", icon: ShoppingBag01Icon },
   { name: "Calendar", url: "/calendar", icon: Calendar03Icon },
-  { name: "World Traffic", url: "/world-traffic", icon: TrafficLightIcon },
+  // { name: "World Traffic", url: "/world-traffic", icon: TrafficLightIcon },
 ]);
 
 // aktif jika path sekarang diawali dengan item.url (parent match)
