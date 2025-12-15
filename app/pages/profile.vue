@@ -39,7 +39,6 @@
 <script setup>
 import { onMounted } from "vue";
 import { useUser } from "../composables/useUser";
-import { Edit02Icon } from "@hugeicons/core-free-icons";
 
 const user = useUser();
 
