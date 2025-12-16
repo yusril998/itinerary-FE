@@ -109,7 +109,7 @@
 
           <div class="mx-[16px]">
             <NuxtLink
-              to="/profile"
+              to="/trip-management"
               class="flex items-center gap-3 mb-4"
               @click="close"
             >
@@ -117,7 +117,7 @@
               <h1 class="text-s font-montserrat">New trip</h1>
             </NuxtLink>
             <NuxtLink
-              to="/profile"
+              to="/home"
               class="flex items-center gap-3 mb-4"
               @click="close"
             >
@@ -138,7 +138,7 @@
 
           <div class="mx-[16px]">
             <NuxtLink
-              to="/profile"
+              to="/privacy-policy"
               class="flex items-center gap-3 mb-4"
               @click="close"
             >
@@ -146,7 +146,7 @@
               <h1 class="text-s font-montserrat">Privacy policy</h1>
             </NuxtLink>
             <NuxtLink
-              to="/profile"
+              to="/terms-and-condition"
               class="flex items-center gap-3 mb-4"
               @click="close"
             >
