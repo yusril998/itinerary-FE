@@ -46,15 +46,12 @@ const tabList = [
   // { label: "History" },
 ];
 
+let observer;
+
 onMounted(async () => {
   await getItineraries(page.value, limit);
 
-  if (route.query.action === "create") {
-    openModalCreate.value = true;
-    router.replace({ query: { ...route.query, action: undefined } });
-  }
-
-  const observer = new IntersectionObserver(
+  observer = new IntersectionObserver(
     async (entries) => {
       const entry = entries[0];
       if (entry.isIntersecting && !loading.value) {
@@ -64,14 +61,21 @@ onMounted(async () => {
         }
       }
     },
-    { threshold: 1.0 }
+    {
+      root: null,
+      threshold: 0.1,
+    }
   );
 
-  if (observerTarget.value) observer.observe(observerTarget.value);
+  if (observerTarget.value) {
+    observer.observe(observerTarget.value);
+  }
+});
 
-  onBeforeUnmount(() => {
-    if (observerTarget.value) observer.unobserve(observerTarget.value);
-  });
+onBeforeUnmount(() => {
+  if (observer && observerTarget.value) {
+    observer.unobserve(observerTarget.value);
+  }
 });
 
 const confirmClose = () => {
