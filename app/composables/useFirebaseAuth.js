@@ -49,7 +49,7 @@ export const useFirebaseAuth = () => {
       });
 
       userStore.setUser(res.user);
-      router.push("/profile");
+      router.push("/home");
       error.value = "";
       return res;
     } catch (err) {

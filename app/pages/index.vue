@@ -1,12 +1,14 @@
 <template>
   <ClientOnly>
     <PageHomeHeroSection image="/images/home/hero-image.webp" :strength="600" />
-    <PageHomeHowItWorks />
-    <PageHomeDifferentSection />
-    <PageHomeOrganizeSection />
-    <PageHomePopularSection />
-    <PageHomeFaqSection />
-    <PageHomeReviewSection />
+    <div class="max-w-[1440px] mx-auto">
+      <PageHomeHowItWorks />
+      <PageHomeDifferentSection />
+      <PageHomeOrganizeSection />
+      <PageHomePopularSection />
+      <PageHomeFaqSection />
+      <PageHomeReviewSection />
+    </div>
     <PageHomeBannerSection />
     <LayoutFooter />
   </ClientOnly>

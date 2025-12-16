@@ -1,8 +1,6 @@
 <template>
-  <section class=" ">
-    <div
-      class="relative rounded-2xl sm:rounded-3xl overflow-hidden w-full h-[260px] md:h-[420px]"
-    >
+  <section class="">
+    <div class="relative overflow-hidden w-full h-[260px] md:h-[420px]">
       <!-- BG -->
       <img
         src="/images/home/hero-image.webp"

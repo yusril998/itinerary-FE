@@ -50,9 +50,8 @@
             </div>
 
             <UiButton
-              :button-type="openIndex === i ? 'black-outline' : 'black'"
+              :button-type="openIndex === i ? 'black' : 'black-outline'"
               :text="openIndex === i ? 'View less' : 'View more'"
-              icon-position="right"
               :aria-expanded="openIndex === i ? 'true' : 'false'"
               :aria-controls="`faq-panel-${i}`"
               @click="toggle(i)"
@@ -66,7 +65,7 @@
               v-show="openIndex === i"
               :id="`faq-panel-${i}`"
               role="region"
-              class="mt-2.5 sm:mt-3 text-on-surface-variant text-s md:text-m overflow-hidden"
+              class="mt-2.5 sm:mt-3 text-on-surface-variant text-s md:text-m overflow-hidden pr-40"
             >
               {{ item.a }}
             </div>
@@ -92,7 +91,7 @@ import { ref } from "vue";
 const faqs = ref([
   {
     q: "Is there a free trial available?",
-    a: "Yes. You can try the product free for 14 days. No credit card required. Cancel anytime within the trial period.",
+    a: "Yes! You can try YourPacker for free with access to all core features. No credit card required, just sign up and start planning your trip effortlessly.",
   },
   {
     q: "Can I change my plan later?",

@@ -172,14 +172,24 @@ export function useAuth() {
     }
   };
 
-  const login = async (emailArg, passwordArg) => {
-    if (!validateLogin()) {
-      const err = { type: "validation", errors: toRaw(errors) };
-      throw err;
+  let isFetchingMe = false;
+
+  const fetchMe = async () => {
+    if (isFetchingMe) return;
+    isFetchingMe = true;
+
+    try {
+      const res = await $api.get("/auth/me");
+      userStore.setUser(res.data);
+    } finally {
+      isFetchingMe = false;
     }
+  };
+
+  const login = async () => {
+    if (!validateLogin()) return;
 
     loading.value = true;
-    errorMsg.value = null;
 
     try {
       const res = await $api.post("/auth/login", {
@@ -191,7 +201,6 @@ export function useAuth() {
         access_token: res.access_token.access_token,
         expires_at: res.access_token.expires_at,
       });
-      userStore.setUser(res.user);
 
       toastStore.handleShowToast({
         isShow: true,
@@ -199,14 +208,8 @@ export function useAuth() {
         timer: 3000,
         type: "success",
       });
-      router.push("/profile");
 
-      // if (res.user.is_verified) {
-      //   router.push("/profile");
-      // } else {
-      //   router.push("/auth/verify-your-account");
-      // }
-      return true;
+      router.push("/home");
     } catch (e) {
       errorMsg.value = "Invalid email or password";
     } finally {
@@ -221,7 +224,7 @@ export function useAuth() {
     router.push("/");
   };
 
-  const isLoggedIn = computed(() => !!user.value && !!token.value);
+  const isLoggedIn = computed(() => !!userStore.user);
 
   return {
     ...toRefs({ loading }),
