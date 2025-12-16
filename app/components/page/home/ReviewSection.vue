@@ -82,7 +82,7 @@
           class="bg-surface-tint rounded-2xl p-4 relative"
         >
           <!-- (ISI KARTU SAMA seperti punyamu) -->
-          <div class="absolute top-3 right-3 text-black/20">
+          <div class="absolute top-6 right-6 text-black/20">
             <img src="/images/icons/quote.png" alt="" class="size-8" />
           </div>
 
@@ -156,7 +156,7 @@
           class="shrink-0 bg-surface-tint rounded-2xl p-5 lg:p-6 relative"
           :style="{ width: cardWidth + 'px' }"
         >
-          <div class="absolute top-3 right-3 text-black/20">
+          <div class="absolute top-6 right-6 text-black/20">
             <img
               src="/images/icons/quote.png"
               alt=""
@@ -224,35 +224,35 @@ const items = ref([
   {
     name: "Daniel Carter",
     role: "Solo Traveler",
-    text: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    text: "Planning a family trip used to be stressful. YourPacker made it fun and effortless, everyone got something they loved, and I didn’t have to juggle 10 different websites.",
     rating: 5,
     avatar: "",
   },
   {
     name: "Emma Wilson",
     role: "Travel Blogger",
-    text: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
+    text: "I used to spend hours comparing hotels and activities. Now, I just tell YourPacker where I’m going, and it does the work for me. It’s like having a personal travel assistant 24/7.",
     rating: 5,
     avatar: "",
   },
   {
     name: "Isabella Torres",
     role: "Adventure Photographer",
-    text: "Consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
+    text: "I’ve tested a few trip planners before, but YourPacker stands out with its clean design, instant AI suggestions, and flexibility. Highly recommended for frequent travelers.",
     rating: 5,
     avatar: "",
   },
   {
     name: "Ravi Sharma",
     role: "Backpacker",
-    text: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.",
+    text: "Planning a family trip used to be stressful. YourPacker made it fun and effortless, everyone got something they loved, and I didn’t have to juggle 10 different websites.",
     rating: 5,
     avatar: "",
   },
   {
     name: "Aiko Tanaka",
     role: "Hobby Traveler",
-    text: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.",
+    text: "I used to spend hours comparing hotels and activities. Now, I just tell YourPacker where I’m going, and it does the work for me. It’s like having a personal travel assistant 24/7.",
     rating: 5,
     avatar: "",
   },

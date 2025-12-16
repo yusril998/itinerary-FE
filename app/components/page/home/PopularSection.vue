@@ -66,8 +66,7 @@
               {{ d.title }}
             </h3>
             <p class="mt-1 text-white/85 text-xs sm:text-sm">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor.
+              {{ d.description }}
             </p>
           </div>
         </div>
@@ -107,8 +106,7 @@
               {{ d.title }}
             </h3>
             <p class="mt-1 text-white/85 text-xs sm:text-sm">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor.
+              {{ d.description }}
             </p>
           </div>
         </div>
@@ -118,18 +116,58 @@
 </template>
 
 <script setup>
-const IMG = "/images/home/popular-image.webp";
+const IMG1 = "/images/home/popular-image-1.webp";
+const IMG2 = "/images/home/popular-image-2.webp";
+const IMG3 = "/images/home/popular-image-3.webp";
+const IMG4 = "/images/home/popular-image-4.webp";
+const IMG5 = "/images/home/popular-image-5.webp";
+const IMG6 = "/images/home/popular-image-6.webp";
 
 const row1 = [
-  { title: "Tokyo, Japan", img: IMG, span: "lg:col-span-1" },
-  { title: "Bali, Indonesia", img: IMG, span: "lg:col-span-2" },
-  { title: "Bangkok, Thailand", img: IMG, span: "lg:col-span-1" },
+  {
+    title: "Tokyo, Japan",
+    img: IMG1,
+    span: "lg:col-span-1",
+    description:
+      "Experience vibrant city life, rich traditions, and unforgettable",
+  },
+  {
+    title: "Bali, Indonesia",
+    img: IMG2,
+    span: "lg:col-span-2",
+    description:
+      "Discover serene beaches, spiritual temples, lush landscapes, and unique cultural experiences in Bali.",
+  },
+  {
+    title: "Bangkok, Thailand",
+    img: IMG3,
+    span: "lg:col-span-1",
+    description:
+      "Enjoy flavorful street food, lively markets, and sacred temples.",
+  },
 ];
 
 const row2 = [
-  { title: "Queenstown, New Zealand", img: IMG, span: "lg:col-span-5" },
-  { title: "Istanbul, Türkiye", img: IMG, span: "lg:col-span-4" },
-  { title: "Paris, France", img: IMG, span: "lg:col-span-3" },
+  {
+    title: "Queenstown, New Zealand",
+    img: IMG4,
+    span: "lg:col-span-5",
+    description:
+      "Explore thrilling outdoor activities, breathtaking scenery, and charming towns.",
+  },
+  {
+    title: "Istanbul, Türkiye",
+    img: IMG5,
+    span: "lg:col-span-4",
+    description:
+      "Immerse in historic architecture, vibrant bazaars, and rich flavors.",
+  },
+  {
+    title: "Paris, France",
+    img: IMG6,
+    span: "lg:col-span-3",
+    description: "Experience romantic streets, iconic landmarks, and artistic ",
+  },
 ];
 </script>
 

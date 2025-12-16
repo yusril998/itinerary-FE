@@ -33,8 +33,7 @@
             {{ item.title }}
           </h1>
           <span class="text-s md:text-m font-normal text-on-surface-variant">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor.
+            {{ item.subtitle }}
           </span>
         </div>
       </div>
@@ -56,38 +55,32 @@ const list = ref([
   {
     name: UserRoadsideIcon,
     title: "Tours",
-    subtitle:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    subtitle: "Discover local insights and hidden gems wherever you go.",
   },
   {
     name: HealtcareIcon,
     title: "Experiences",
-    subtitle:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    subtitle: "Book the experiences you love and create unforgettable moments.",
   },
   {
     name: BedDoubleIcon,
     title: "Hotels",
-    subtitle:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    subtitle: "Enjoy top-rated hotels worldwide without breaking the bank.",
   },
   {
     name: Dish02Icon,
     title: "Restaurants",
-    subtitle:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    subtitle: "Reserve a spot at the most sought-after dining places.",
   },
   {
     name: Car01Icon,
     title: "Car Rental",
-    subtitle:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    subtitle: "Find great offers on all kinds of rides and start your journey.",
   },
   {
     name: AirplaneTakeOff01Icon,
     title: "Flights",
-    subtitle:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    subtitle: "Check live flight prices to any destination you’re dreaming of.",
   },
 ]);
 </script>

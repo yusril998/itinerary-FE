@@ -29,15 +29,14 @@ export default defineNuxtPlugin(() => {
       }
     },
 
-    onResponseError({ response }) {
+    onResponseError({ request, response }) {
+      if (response?.status === 401 && request?.includes("/auth/me")) {
+        return;
+      }
+
       if (response?.status === 401) {
         const token = useCookie("access_token");
         token.value = null;
-
-        try {
-          const authStore = useAuthStore?.();
-          authStore?.logout?.();
-        } catch (_) {}
 
         if (process.client) {
           navigateTo("/auth");

@@ -155,7 +155,7 @@
         <!-- Image -->
         <div class="order-1">
           <img
-            src="/images/home/hero-image-3.webp"
+            src="/images/home/hero-image-4.webp"
             alt="Interactive itinerary & maps"
             class="w-full max-w-[580px] h-auto mx-auto lg:mx-0"
             loading="lazy"

@@ -1,7 +1,7 @@
 <template>
   <section
     ref="root"
-    class="relative mx-3 md:mx-5 mt-4 mb-[60px] md:mb-[100px] overflow-hidden text-white rounded-2xl sm:rounded-3xl flex flex-col justify-between min-h-[70svh] md:min-h-[80svh] xl:h-[867px]"
+    class="relative mx-3 md:mx-5 mt-5 mb-[60px] md:mb-[100px] overflow-hidden text-white rounded-2xl sm:rounded-3xl flex flex-col justify-between h-[calc(100vh-40px)]"
   >
     <!-- BG parallax -->
     <div
