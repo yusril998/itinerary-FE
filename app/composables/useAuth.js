@@ -172,18 +172,29 @@ export function useAuth() {
     }
   };
 
-  let isFetchingMe = false;
-
-  const fetchMe = async () => {
-    if (isFetchingMe) return;
-    isFetchingMe = true;
-
-    try {
-      const res = await $api.get("/auth/me");
-      userStore.setUser(res.data);
-    } finally {
-      isFetchingMe = false;
-    }
+  const mapUserResponse = (user) => {
+    return {
+      user_id: user.id,
+      firebase_uid: user.firebase_uid,
+      name: user.name,
+      email: user.email,
+      phone_number: user.phone_number,
+      is_verified: user.is_verified,
+      profile: {
+        id: user.data_profile?.id ?? null,
+        photo: user.data_profile?.photo ?? "",
+        banner: user.data_profile?.banner ?? "",
+        job_title: user.data_profile?.job_title ?? "",
+        birthday: user.data_profile?.birthday ?? null,
+        gender: user.data_profile?.gender ?? "",
+        address: user.data_profile?.address ?? "",
+        facebook: user.data_profile?.facebook ?? "",
+        instagram: user.data_profile?.instagram ?? "",
+        youtube: user.data_profile?.youtube ?? "",
+        tiktok: user.data_profile?.tiktok ?? "",
+        created_at: user.data_profile?.created_at ?? null,
+      },
+    };
   };
 
   const login = async () => {
@@ -201,6 +212,9 @@ export function useAuth() {
         access_token: res.access_token.access_token,
         expires_at: res.access_token.expires_at,
       });
+
+      const mappedUser = mapUserResponse(res.user);
+      userStore.setUser(mappedUser);
 
       toastStore.handleShowToast({
         isShow: true,
