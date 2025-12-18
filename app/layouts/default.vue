@@ -1,9 +1,3 @@
-<script setup>
-import { useAuthInit } from "@/composables/useAuthInit";
-
-useAuthInit();
-</script>
-
 <template>
   <div class="min-h-dvh flex flex-col bg-white text-neutral-900">
     <!-- Header -->
