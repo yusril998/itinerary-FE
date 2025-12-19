@@ -6,25 +6,24 @@
       typeClasses[props.buttonType],
       customClass,
     ]"
-    :disabled="buttonType === 'disable'"
-    @click="emit('doAction')"
+    :disabled="props.loading || props.buttonType === 'disable'"
   >
-    <!-- Icon kiri -->
-    <UiIcon
-      v-if="resolvedIcon && props.iconPosition === 'left'"
-      :icon="resolvedIcon"
-      size="20"
-    />
+    <span v-if="props.loading" class="loader"></span>
 
-    {{ props.text }}
-    <slot />
-
-    <!-- Icon kanan -->
-    <UiIcon
-      v-if="resolvedIcon && props.iconPosition === 'right'"
-      :icon="resolvedIcon"
-      size="20"
-    />
+    <template v-else>
+      <UiIcon
+        v-if="resolvedIcon && props.iconPosition === 'left'"
+        :icon="resolvedIcon"
+        size="20"
+      />
+      {{ props.text }}
+      <slot />
+      <UiIcon
+        v-if="resolvedIcon && props.iconPosition === 'right'"
+        :icon="resolvedIcon"
+        size="20"
+      />
+    </template>
   </button>
 </template>
 
@@ -93,6 +92,10 @@ const props = defineProps({
     default: undefined,
     validator: (val) => ["left", "right", undefined].includes(val),
   },
+  loading: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const emit = defineEmits(["doAction"]);
@@ -104,3 +107,20 @@ const resolvedIcon = computed(() => {
   return undefined;
 });
 </script>
+
+<style scoped>
+.loader {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #666;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>

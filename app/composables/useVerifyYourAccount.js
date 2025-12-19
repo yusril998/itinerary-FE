@@ -55,9 +55,9 @@ export function useVerifyYourAccount() {
         error?.response?.status ?? error?.status ?? error?.statusCode ?? null;
 
       if (status === 401) {
-        errorMsg.value = "Email atau kode OTP salah.";
+        errorMsg.value = "Email or OTP code invalid.";
       } else {
-        errorMsg.value = "kode OTP salah.";
+        errorMsg.value = "Invalid OTP code.";
         // errorMsg.value =
         //   error?.response?.data?.meta?.message ||
         //   error?.message ||
