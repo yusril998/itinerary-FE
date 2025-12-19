@@ -137,22 +137,20 @@
           <hr class="mb-4 text-outline" />
 
           <div class="mx-[16px]">
-            <NuxtLink
-              to="/privacy-policy"
-              class="flex items-center gap-3 mb-4"
-              @click="close"
+            <div
+              @click="showPrivacyPolicy = true"
+              class="flex items-center gap-3 mb-4 cursor-pointer"
             >
               <UiIcon :icon="Shield02Icon" size="22" />
               <h1 class="text-s font-montserrat">Privacy policy</h1>
-            </NuxtLink>
-            <NuxtLink
-              to="/terms-and-condition"
-              class="flex items-center gap-3 mb-4"
-              @click="close"
+            </div>
+            <div
+              @click="showTermsOfService = true"
+              class="flex items-center gap-3 mb-4 cursor-pointer"
             >
               <UiIcon :icon="File01Icon" size="22" />
               <h1 class="text-s font-montserrat">Term & condition</h1>
-            </NuxtLink>
+            </div>
           </div>
 
           <hr class="mb-4 text-outline" />
@@ -168,6 +166,9 @@
           </div>
         </div>
       </transition>
+
+      <PagePrivacyPolicy v-model="showPrivacyPolicy" />
+      <PageTermsOfService v-model="showTermsOfService" />
     </div>
   </header>
 </template>
@@ -192,6 +193,8 @@ const user = useUserStore();
 const route = useRoute();
 const router = useRouter();
 const isMobile = ref(false);
+const showPrivacyPolicy = ref(false);
+const showTermsOfService = ref(false);
 
 const props = defineProps({
   isShowLogo: {
