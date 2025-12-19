@@ -30,7 +30,6 @@ export function useAuth() {
 
   const errors = reactive({
     firstname: "",
-    lastname: "",
     email: "",
     password: "",
     confirmPassword: "",
@@ -71,10 +70,9 @@ export function useAuth() {
     const ln = String(lastname.value || "").trim();
     const em = String(email.value || "").trim();
     const pw = String(password.value || "");
-    const cpw = String(confirmPassword.value || ""); // <— NEW
+    const cpw = String(confirmPassword.value || "");
 
     if (!fn) errors.firstname = "First name is required";
-    if (!ln) errors.lastname = "Last name is required";
     if (!em) {
       errors.email = "Email is required";
     } else if (!isEmail(em)) {
@@ -198,6 +196,7 @@ export function useAuth() {
   };
 
   const login = async () => {
+    if (loading.value) return;
     if (!validateLogin()) return;
 
     loading.value = true;

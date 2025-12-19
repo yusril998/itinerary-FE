@@ -1,31 +1,36 @@
 <template>
-  <div
-    class="size-[100px] bg-surface-tint rounded-full flex items-center justify-center mb-7"
+  <form
+    class="flex flex-col items-center w-full"
+    @submit.prevent="handleSubmit"
   >
-    <UiIcon :icon="MailValidation02Icon" size="60" />
-  </div>
+    <div
+      class="size-[100px] bg-surface-tint rounded-full flex items-center justify-center mb-7"
+    >
+      <UiIcon :icon="MailValidation02Icon" size="60" />
+    </div>
 
-  <h1 class="text-[28px] font-semibold mb-3">Verify Your Account</h1>
-  <p class="text-on-surface-variant text-m mb-7 text-center">
-    Enter code we’ve sent to your inbox {{ displayEmail }}
-  </p>
+    <h1 class="text-[28px] font-semibold mb-3">Verify Your Account</h1>
 
-  <UiOtpInput v-model="otpCode" />
+    <p class="text-on-surface-variant text-m mb-7 text-center">
+      Enter code we’ve sent to your inbox {{ displayEmail }}
+    </p>
 
-  <div class="my-7 grid grid-cols-1 w-full px-5 mb-2">
-    <UiButton
-      :buttonType="isButtonDisabled ? 'disable' : 'primary'"
-      text="Verify"
-      inputClass="w-full"
-      @doAction="handleSubmit"
-      :loading="loading"
-    />
-  </div>
+    <UiOtpInput v-model="otpCode" />
 
-  <!-- Tampilkan pesan error jika ada -->
-  <p v-if="errorMsg" class="text-red-500 text-sm text-center my-2">
-    {{ errorMsg }}
-  </p>
+    <div class="my-7 grid grid-cols-1 w-full px-5 mb-2">
+      <UiButton
+        type="submit"
+        :buttonType="isButtonDisabled ? 'disable' : 'primary'"
+        text="Verify"
+        inputClass="w-full"
+        :loading="loading"
+      />
+    </div>
+
+    <p v-if="errorMsg" class="text-red-500 text-sm text-center my-2">
+      {{ errorMsg }}
+    </p>
+  </form>
 </template>
 
 <script setup>

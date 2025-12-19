@@ -17,7 +17,7 @@
         Didn’t get the code?
         <button
           :disabled="formattedTime !== '0:00'"
-          class="font-semibold text-primary disabled:text-neutral-600 cursor-pointer"
+          class="font-semibold text-primary disabled:text-neutral-600 cursor-pointer disabled:cursor-text"
           @click="handleResend"
         >
           Resend code

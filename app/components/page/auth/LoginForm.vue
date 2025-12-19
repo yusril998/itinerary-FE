@@ -49,7 +49,12 @@
         Forgot Password?
       </div>
       <div class="grid grid-cols-1 gap-8">
-        <UiButton @click="login" buttonType="primary" text="Login" />
+        <UiButton
+          type="submit"
+          text="Login"
+          :loading="loading"
+          :buttonType="loading ? 'disable' : 'primary'"
+        />
         <div class="relative text-center my-1">
           <span
             class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-px bg-gray-200"
@@ -95,7 +100,7 @@ import { useRouter } from "vue-router";
 import { useAuth } from "../../../composables/useAuth";
 import { useFirebaseAuth } from "../../../composables/useFirebaseAuth";
 
-const { email, password, login, errors, errorMsg } = useAuth();
+const { email, password, login, errors, errorMsg, loading } = useAuth();
 const firebaseAuth = useFirebaseAuth();
 
 const router = useRouter();
