@@ -9,9 +9,11 @@
       >
         Organize it All in One Place
       </h1>
-      <p class="text-m-regular text-on-surface-variant text-center">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore.
+      <p
+        class="text-on-surface-variant text-[14px] font-montserrat sm:text-[16px] lg:text-[18px] text-center"
+      >
+        Powered by AI to plan, optimize, and personalize your travel
+        effortlessly.
       </p>
     </div>
 

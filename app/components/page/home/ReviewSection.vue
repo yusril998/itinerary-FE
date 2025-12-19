@@ -10,7 +10,7 @@
         What Travelers Says About YourPacker
       </h1>
       <p
-        class="text-s font-montserrat md:text-m text-on-surface-variant max-w-[492px] text-center px-2"
+        class="text-on-surface-variant text-[14px] font-montserrat sm:text-[16px] lg:text-[18px] max-w-[560px] text-center px-2"
       >
         Hear from real users who’ve transformed the way they travel with our AI.
       </p>

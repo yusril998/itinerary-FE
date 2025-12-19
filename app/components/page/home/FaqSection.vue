@@ -9,7 +9,9 @@
       >
         Frequently Asked Questions
       </h1>
-      <p class="text-s font-montserrat text-on-surface-variant">
+      <p
+        class="text-on-surface-variant text-[14px] font-montserrat sm:text-[16px] lg:text-[18px]"
+      >
         Everything you need to know about the itinerary product and features.
       </p>
     </div>
@@ -65,7 +67,7 @@
               v-show="openIndex === i"
               :id="`faq-panel-${i}`"
               role="region"
-              class="mt-2.5 sm:mt-3 text-on-surface-variant text-s md:text-m overflow-hidden pr-40"
+              class="mt-2.5 sm:mt-3 text-on-surface-variant text-s md:text-m overflow-hidden md:pr-40"
             >
               {{ item.a }}
             </div>

@@ -22,7 +22,7 @@
 
     <!-- Top bar -->
     <div
-      class="relative z-10 w-full max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-[60px] pt-[18px] sm:pt-[26px] lg:pt-[30px] flex items-center justify-between gap-3"
+      class="relative z-10 w-full mx-auto px-4 sm:px-6 lg:px-[60px] pt-[18px] sm:pt-[26px] lg:pt-[30px] flex items-center justify-between gap-3"
       data-aos="fade-down"
       data-aos-duration="700"
       data-aos-once="true"
