@@ -1,77 +1,119 @@
 <template>
-  <footer
-    class="pt-[60px] lg:pt-20 px-6 lg:px-20 h-[550px] flex md:flex-row flex-col items-start justify-between"
-  >
-    <div class="lg:max-w-[330px] flex-1 h-full">
-      <img
-        src="/images/icons/logo-2.webp"
-        class="w-[125px] md:w-[203px] object-cover mb-5"
-        alt=""
-      />
-      <h1
-        class="text-m font-normal text-on-surface-variant font-montserrat mb-10"
-      >
-        YourPacker gives you the itinerary you need to plan every trip with
-        ease.
-      </h1>
-      <p class="text-m font-bold mb-3">Subscribe to join our newsletter.</p>
+  <footer class="pt-[60px] lg:pt-20 px-6 lg:px-20">
+    <div
+      class="flex md:flex-row flex-col items-start justify-between pb-12 md:pb-20 border-b border-outline"
+    >
+      <div class="lg:max-w-[330px] flex-1 h-full">
+        <img
+          src="/images/icons/logo-2.webp"
+          class="w-[125px] md:w-[203px] object-cover mb-5"
+          alt=""
+        />
+        <h1
+          class="text-m font-normal text-on-surface-variant font-montserrat mb-10"
+        >
+          YourPacker gives you the itinerary you need to plan every trip with
+          ease.
+        </h1>
+        <p class="text-m font-bold mb-3">Subscribe to join our newsletter.</p>
 
-      <div class="w-full mb-5">
-        <UiInput placeholder="Enter your email" leftIcon="hugeicons:mail-01" />
+        <div class="w-full mb-5">
+          <UiInput
+            placeholder="Enter your email"
+            leftIcon="hugeicons:mail-01"
+          />
+        </div>
+        <div class="flex items-center justify-between">
+          <UiButton :button-type="'black'" text="Subscribe" />
+          <div class="flex items-center gap-4">
+            <Icon name="logos:facebook" class="text-[24px]" />
+            <Icon name="skill-icons:instagram" class="text-[24px]" />
+            <Icon name="streamline-flex:tiktok-solid" class="text-[24px]" />
+          </div>
+        </div>
       </div>
-      <div class="flex items-center justify-between">
-        <UiButton :button-type="'black'" text="Subscribe" />
-        <div class="flex items-center gap-4">
-          <Icon name="logos:facebook" class="text-[24px]" />
-          <Icon name="skill-icons:instagram" class="text-[24px]" />
-          <Icon name="streamline-flex:tiktok-solid" class="text-[24px]" />
+      <div
+        class="grid grid-cols-2 lg:flex w-full lg:w-auto lg:items-start gap-7 lg:mt-0 mt-10 lg:gap-[50px] xl:gap-[100px]"
+      >
+        <div class="space-y-4">
+          <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
+            Company
+          </h1>
+          <div class="space-y-3">
+            <p class="text-s lg:text-m text-on-surface-variant">Home</p>
+            <p class="text-s lg:text-m text-on-surface-variant">About Us</p>
+            <p class="text-s lg:text-m text-on-surface-variant">Features</p>
+            <p class="text-s lg:text-m text-on-surface-variant">FAQ’s</p>
+          </div>
+        </div>
+        <div class="space-y-4 hidden md:inline">
+          <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
+            Contact Us
+          </h1>
+          <div class="space-y-3">
+            <p class="text-s lg:text-m text-on-surface-variant">Email</p>
+            <p class="text-s lg:text-m text-on-surface-variant">Phone</p>
+            <p class="text-s lg:text-m text-on-surface-variant">Whatsapp</p>
+          </div>
+        </div>
+        <div class="space-y-4 inline md:hidden">
+          <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
+            Top Countries
+          </h1>
+          <div class="space-y-3">
+            <p class="text-s lg:text-m text-on-surface-variant">Spain</p>
+            <p class="text-s lg:text-m text-on-surface-variant">Italy</p>
+            <p class="text-s lg:text-m text-on-surface-variant">Japan</p>
+            <p class="text-s lg:text-m text-on-surface-variant">Indonesia</p>
+            <p class="text-s lg:text-m text-on-surface-variant">
+              All Countries
+            </p>
+          </div>
+        </div>
+        <div class="space-y-4 hidden md:inline">
+          <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
+            Top Countries
+          </h1>
+          <div class="space-y-3">
+            <p class="text-s lg:text-m text-on-surface-variant">Spain</p>
+            <p class="text-s lg:text-m text-on-surface-variant">Italy</p>
+            <p class="text-s lg:text-m text-on-surface-variant">Japan</p>
+            <p class="text-s lg:text-m text-on-surface-variant">Indonesia</p>
+            <p class="text-s lg:text-m text-on-surface-variant">
+              All Countries
+            </p>
+          </div>
+        </div>
+        <div class="space-y-4 inline md:hidden">
+          <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
+            Contact Us
+          </h1>
+          <div class="space-y-3">
+            <p class="text-s lg:text-m text-on-surface-variant">Email</p>
+            <p class="text-s lg:text-m text-on-surface-variant">Phone</p>
+            <p class="text-s lg:text-m text-on-surface-variant">Whatsapp</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
+            Download the App
+          </h1>
+          <div class="flex lg:items-center justify-center flex-col gap-3">
+            <img src="/images/icons/appstore.png" class="w-[148px]" alt="" />
+            <img src="/images/icons/google.png" class="w-[148px]" alt="" />
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="grid grid-cols-2 lg:flex w-full lg:w-auto lg:items-start gap-7 lg:mt-0 mt-10 lg:gap-[50px] xl:gap-[100px]"
+      class="py-6 md:py-8 md:flex justify-between text-on-surface-variant text-sm md:text-base text-center"
     >
-      <div class="space-y-4">
-        <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
-          Company
-        </h1>
-        <div class="space-y-3">
-          <p class="text-s lg:text-m text-on-surface-variant">Home</p>
-          <p class="text-s lg:text-m text-on-surface-variant">About Us</p>
-          <p class="text-s lg:text-m text-on-surface-variant">Features</p>
-          <p class="text-s lg:text-m text-on-surface-variant">FAQ’s</p>
-        </div>
+      <div class="mb-5 md:mb-0">
+        Copyright © 2025 YourPacker. All right reserved
       </div>
-      <div class="space-y-4">
-        <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
-          Contact Us
-        </h1>
-        <div class="space-y-3">
-          <p class="text-s lg:text-m text-on-surface-variant">Email</p>
-          <p class="text-s lg:text-m text-on-surface-variant">Phone</p>
-          <p class="text-s lg:text-m text-on-surface-variant">Whatsapp</p>
-        </div>
-      </div>
-      <div class="space-y-4">
-        <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
-          Top Countries
-        </h1>
-        <div class="space-y-3">
-          <p class="text-s lg:text-m text-on-surface-variant">Spain</p>
-          <p class="text-s lg:text-m text-on-surface-variant">Italy</p>
-          <p class="text-s lg:text-m text-on-surface-variant">Japan</p>
-          <p class="text-s lg:text-m text-on-surface-variant">Indonesia</p>
-          <p class="text-s lg:text-m text-on-surface-variant">All Countries</p>
-        </div>
-      </div>
-      <div class="space-y-4">
-        <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
-          Download the App
-        </h1>
-        <div class="flex lg:items-center justify-center flex-col gap-3">
-          <img src="/images/icons/appstore.png" class="w-[148px]" alt="" />
-          <img src="/images/icons/google.png" class="w-[148px]" alt="" />
-        </div>
+      <div class="flex gap-10 justify-center md:justify-end">
+        <div>Privacy Policy</div>
+        <div>Term & Conditions</div>
       </div>
     </div>
   </footer>
