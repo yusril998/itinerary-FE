@@ -112,13 +112,25 @@
         Copyright © 2025 YourPacker. All right reserved
       </div>
       <div class="flex gap-10 justify-center md:justify-end">
-        <div>Privacy Policy</div>
-        <div>Term & Conditions</div>
+        <div @click="showPrivacyPolicy = true" class="cursor-pointer">
+          Privacy Policy
+        </div>
+        <div @click="showTermsOfService = true" class="cursor-pointer">
+          Term & Conditions
+        </div>
       </div>
     </div>
+
+    <PagePrivacyPolicy v-model="showPrivacyPolicy" />
+    <PageTermsOfService v-model="showTermsOfService" />
   </footer>
 </template>
 
-<script setup></script>
+<script setup>
+import { ref } from "vue";
+
+const showPrivacyPolicy = ref(false);
+const showTermsOfService = ref(false);
+</script>
 
 <style lang="scss" scoped></style>
