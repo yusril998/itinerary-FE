@@ -29,18 +29,23 @@
     </div>
 
     <!-- Foto Preview -->
-    <img
+    <NuxtImg
       v-if="previewUrl"
-      @error="handleImageError"
       :src="previewUrl"
+      @error="handleImageError"
       class="size-[85px] md:size-[200px] bg-neutral-100 rounded-full object-cover absolute left-1/2 -translate-x-1/2 top-10 border-4 border-white shadow-lg"
-      alt="preview"
+      alt="Preview"
+      width="200"
+      height="200"
     />
-    <img
+
+    <NuxtImg
       v-else
       src="/images/auth/auth-image.webp"
       class="size-[85px] md:size-[200px] rounded-full object-cover absolute left-1/2 -translate-x-1/2 top-10 border-4 border-white shadow-lg"
-      alt="default"
+      alt="Default avatar"
+      width="200"
+      height="200"
     />
 
     <!-- Input File Hidden -->

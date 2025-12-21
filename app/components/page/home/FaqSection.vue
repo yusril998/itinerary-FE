@@ -24,12 +24,11 @@
         class="lg:w-[400px] rounded-2xl lg:rounded-3xl overflow-hidden self-stretch"
       >
         <div class="relative aspect-[4/3] lg:aspect-auto lg:h-full">
-          <img
+          <NuxtImg
             src="/images/home/hero-image.webp"
-            class="absolute inset-0 w-full h-full object-cover"
             alt="FAQ Illustration"
+            class="absolute inset-0 w-full h-full object-cover"
             loading="lazy"
-            decoding="async"
           />
         </div>
       </div>

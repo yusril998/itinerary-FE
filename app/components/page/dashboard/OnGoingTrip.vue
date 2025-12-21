@@ -32,7 +32,7 @@
 
     <div v-else class="text-on-surface-variant text-center px-8 pb-8 mt-4">
       <div class="w-full flex items-center justify-center h-[450px]">
-        <EmptyState text="No Ongoing Trip yet" width="120px" height="120px" />
+        <EmptyState text="No Ongoing Trip yet" width="100px" height="100px" />
       </div>
     </div>
   </div>

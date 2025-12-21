@@ -1,9 +1,11 @@
 <template>
   <div class="mb-5 md:mb-8">
-    <img
+    <NuxtImg
       src="/images/icons/logo.webp"
       class="w-[170px] md:hidden block mb-6"
-      alt=""
+      alt="Logo"
+      width="170"
+      height="auto"
     />
     <h1
       class="font-semibold text-[24px] md:text-[28px] font-sora mb-[3px] md:mb-4"
@@ -65,13 +67,25 @@
           @click="firebaseAuth.loginWithGoogle()"
           class="w-full h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center cursor-pointer"
         >
-          <img src="/images/icons/google.webp" alt="" class="size-5" />
+          <NuxtImg
+            src="/images/icons/google.webp"
+            alt="Google"
+            class="size-5"
+            width="20"
+            height="20"
+          />
           Google
         </div>
         <!-- <div
             class="max-w-[182px] h-[48px] border border-outline rounded-full text-s-bold flex gap-2 items-center justify-center cursor-pointer"
           >
-            <img src="/images/icons/facebook.webp" alt="" class="size-5" />
+            <NuxtImg
+              src="/images/icons/facebook.webp"
+              alt="Facebook"
+              class="size-5"
+              width="20"
+              height="20"
+            />
             Facebook
           </div> -->
       </div>

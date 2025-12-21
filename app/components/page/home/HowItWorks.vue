@@ -13,16 +13,15 @@
       >
         <!-- Image -->
         <div class="order-1">
-          <img
+          <NuxtImg
             src="/images/home/hero-image-2.webp"
             alt="Illustration of AI-assisted travel planning"
             class="w-full max-w-[580px] h-auto mx-auto lg:mx-0"
+            width="580"
+            height="auto"
+            sizes="(max-width:1024px) 100vw, 580px"
             loading="lazy"
-            decoding="async"
           />
-          <!-- Jika pakai Nuxt Image:
-          <NuxtImg src="/images/home/hero-image-2.webp" alt="..." width="580" height="auto" sizes="(max-width:1024px) 100vw, 580px" class="w-full max-w-[580px] h-auto mx-auto lg:mx-0" />
-          -->
         </div>
 
         <!-- Text -->
@@ -39,12 +38,13 @@
               <div
                 class="size-10 md:size-[48px] rounded-full bg-primary flex items-center justify-center shrink-0"
               >
-                <img
+                <NuxtImg
                   src="/images/icons/heart.webp"
+                  alt="Personal connection"
                   class="w-6 h-6"
-                  alt=""
+                  width="24"
+                  height="24"
                   loading="lazy"
-                  decoding="async"
                 />
               </div>
               <p class="text-s lg:text-m font-montserrat">
@@ -58,12 +58,13 @@
               <div
                 class="size-10 md:size-[48px] rounded-full bg-primary flex items-center justify-center shrink-0"
               >
-                <img
+                <NuxtImg
                   src="/images/icons/chat.webp"
+                  alt="AI consultation"
                   class="w-6 h-6"
-                  alt=""
+                  width="24"
+                  height="24"
                   loading="lazy"
-                  decoding="async"
                 />
               </div>
               <p class="text-s lg:text-m font-montserrat">
@@ -77,7 +78,7 @@
     </div>
   </section>
 
-  <!-- SECTION 2 (dibalik urutan di desktop) -->
+  <!-- SECTION 2 -->
   <section class="px-5 py-[60px] sm:py-20 lg:px-20 lg:py-[100px] w-full">
     <div class="mx-auto max-w-screen-xl">
       <div
@@ -97,12 +98,13 @@
               <div
                 class="size-10 md:size-[48px] rounded-full bg-primary flex items-center justify-center shrink-0"
               >
-                <img
+                <NuxtImg
                   src="/images/icons/user.webp"
+                  alt="Traveler profile"
                   class="w-6 h-6"
-                  alt=""
+                  width="24"
+                  height="24"
                   loading="lazy"
-                  decoding="async"
                 />
               </div>
               <p class="text-s md:text-m font-normal">
@@ -116,12 +118,13 @@
               <div
                 class="size-10 md:size-[48px] rounded-full bg-primary flex items-center justify-center shrink-0"
               >
-                <img
+                <NuxtImg
                   src="/images/icons/puzzle.webp"
+                  alt="Smart planning"
                   class="w-6 h-6"
-                  alt=""
+                  width="24"
+                  height="24"
                   loading="lazy"
-                  decoding="async"
                 />
               </div>
               <p class="text-s md:text-m font-normal">
@@ -134,12 +137,14 @@
 
         <!-- Image -->
         <div class="order-1 lg:order-2">
-          <img
+          <NuxtImg
             src="/images/home/hero-image-3.webp"
             alt="Quick trip setup illustration"
             class="w-full max-w-[580px] h-auto mx-auto lg:mx-0"
+            width="580"
+            height="auto"
+            sizes="(max-width:1024px) 100vw, 580px"
             loading="lazy"
-            decoding="async"
           />
         </div>
       </div>
@@ -154,12 +159,14 @@
       >
         <!-- Image -->
         <div class="order-1">
-          <img
+          <NuxtImg
             src="/images/home/hero-image-4.webp"
             alt="Interactive itinerary & maps"
             class="w-full max-w-[580px] h-auto mx-auto lg:mx-0"
+            width="580"
+            height="auto"
+            sizes="(max-width:1024px) 100vw, 580px"
             loading="lazy"
-            decoding="async"
           />
         </div>
 
@@ -177,12 +184,13 @@
               <div
                 class="size-10 md:size-[48px] rounded-full bg-primary flex items-center justify-center shrink-0"
               >
-                <img
+                <NuxtImg
                   src="/images/icons/list.webp"
+                  alt="Interactive itinerary"
                   class="w-6 h-6"
-                  alt=""
+                  width="24"
+                  height="24"
                   loading="lazy"
-                  decoding="async"
                 />
               </div>
               <p class="text-s md:text-m font-normal">
@@ -196,12 +204,13 @@
               <div
                 class="size-10 md:size-[48px] rounded-full bg-primary flex items-center justify-center shrink-0"
               >
-                <img
+                <NuxtImg
                   src="/images/icons/cursor.webp"
+                  alt="Interactive maps"
                   class="w-6 h-6"
-                  alt=""
+                  width="24"
+                  height="24"
                   loading="lazy"
-                  decoding="async"
                 />
               </div>
               <p class="text-s md:text-m font-normal">
@@ -216,15 +225,3 @@
     </div>
   </section>
 </template>
-
-<script setup>
-// Tidak perlu icon Hugeicons di sini karena pakai <img> untuk bulatan.
-// Jika butuh, tinggal import seperti biasa:
-// import { FavouriteIcon } from "@hugeicons/core-free-icons";
-</script>
-
-<style scoped>
-/* Optional: kalau text-s md:text-m font-normal belum ada, bisa fallback:
-.text-s md:text-m font-normal { font-size: 1rem; line-height: 1.6; }
-*/
-</style>

@@ -55,13 +55,14 @@ watch(isOpen, (val) => emit("update:modelValue", val));
       <div
         class="w-[90px] h-[90px] rounded-full bg-surface-tint flex items-center justify-center"
       >
-        <img
+        <NuxtImg
           src="/icons/warning-error.png"
           class="size-[60px]"
-          alt="logo warning"
+          alt="Warning icon"
+          width="60"
+          height="60"
         />
       </div>
-
       <!-- Title & Description -->
       <div class="flex flex-col gap-[10px] items-center text-center">
         <h1 class="text-heading-m font-montserrat font-semibold">

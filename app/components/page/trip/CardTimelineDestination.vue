@@ -51,11 +51,13 @@
         class="animate-pulse w-full h-full bg-gray-300"
       ></div>
 
-      <img
+      <NuxtImg
         v-else
         :src="photo ? photo : resolvedThumbnail"
-        alt="thumbnail"
+        alt="Thumbnail"
         class="size-[81px] md:size-[103px] rounded-[20px] object-cover"
+        width="103"
+        height="103"
       />
 
       <div>
