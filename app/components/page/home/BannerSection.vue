@@ -2,10 +2,11 @@
   <section class="">
     <div class="relative overflow-hidden w-full h-[260px] md:h-[420px]">
       <!-- BG -->
-      <img
+      <NuxtImg
         src="/images/home/hero-image.webp"
         alt="YourPacker CTA"
         class="absolute inset-0 w-full h-full object-cover object-center md:object-bottom"
+        loading="lazy"
       />
 
       <!-- Overlay: sedikit lebih gelap di mobile biar teks kontras -->
@@ -24,6 +25,7 @@
           <button
             class="group inline-flex items-center justify-center gap-2 w-max sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 mt-5 sm:mt-7 rounded-full bg-white text-black font-medium shadow-lg hover:-translate-y-0.5 transition"
             aria-label="Start your AI journey"
+            @click="$router.push('/trip-management')"
           >
             <UiIcon :icon="SparklesIcon" />
             <span class="text-sm sm:text-base">Get started</span>

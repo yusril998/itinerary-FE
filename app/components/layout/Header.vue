@@ -1,14 +1,15 @@
 <template>
   <header
-    class="flex items-center justify-between p-5 md:border-b border-[#E5E6E6] bg-white relative"
+    class="flex items-center justify-between p-5 md:border-b border-[#E5E6E6] bg-white"
   >
-    <!-- Judul halaman -->
-
+    <!-- Logo -->
     <div class="flex items-center justify-between relative" v-if="isShowLogo">
-      <img
+      <NuxtImg
         src="/images/icons/logo.webp"
-        class="transition-all duration-300 w-[175px]"
+        class="transition-all duration-300 w-[175px] cursor-pointer"
         alt="Logo"
+        width="175"
+        height="auto"
         @click="$router.push('/')"
       />
     </div>
@@ -16,7 +17,7 @@
     <h1
       class="text-base font-montserrat md:text-[20px] font-semibold capitalize flex items-center gap-3"
     >
-      <span iv v-if="backLink" class="flex-none flex items-center">
+      <span v-if="backLink" class="flex-none flex items-center">
         <button @click="goBack" class="cursor-pointer">
           <UiIcon :icon="ArrowLeft01Icon" size="24" />
         </button>
@@ -36,21 +37,28 @@
         :aria-expanded="open ? 'true' : 'false'"
         aria-haspopup="menu"
       >
-        <img
+        <!-- Avatar kecil -->
+        <NuxtImg
           v-if="user?.user?.profile?.photo"
-          :src="user?.user?.profile?.photo"
+          :src="user.user.profile.photo"
           alt="Profile"
           class="size-11 rounded-full object-cover"
+          width="44"
+          height="44"
         />
-        <img
+        <NuxtImg
           v-else
           src="/images/auth/auth-image.webp"
           alt="Profile"
           class="size-11 rounded-full object-cover"
+          width="44"
+          height="44"
         />
+
         <span class="text-m font-medium text-gray-700 hidden md:inline">
           {{ user?.user?.name }}
         </span>
+
         <svg
           class="w-4 h-4 text-gray-500 transition-transform hidden md:inline"
           :class="{ 'rotate-180': open }"
@@ -85,18 +93,24 @@
           <div
             class="p-4 mb-4 bg-surface-tint rounded-[16px] flex items-center justify-center gap-5"
           >
-            <img
+            <!-- Avatar besar -->
+            <NuxtImg
               v-if="user?.user?.profile?.photo"
-              :src="user?.user?.profile?.photo"
+              :src="user.user.profile.photo"
               alt="Profile"
               class="size-[60px] rounded-full object-cover"
+              width="60"
+              height="60"
             />
-            <img
+            <NuxtImg
               v-else
               src="/images/auth/auth-image.webp"
               alt="Profile"
               class="size-[60px] rounded-full object-cover"
+              width="60"
+              height="60"
             />
+
             <div class="space-y-1">
               <h1 class="text-heading-xs fontmontserrat font-semibold">
                 {{ user?.user?.name }}
@@ -116,6 +130,7 @@
               <UiIcon :icon="PlusSignIcon" size="22" />
               <h1 class="text-s font-montserrat">New trip</h1>
             </NuxtLink>
+
             <NuxtLink
               to="/home"
               class="flex items-center gap-3 mb-4"
@@ -124,6 +139,7 @@
               <UiIcon :icon="Location01Icon" size="22" />
               <h1 class="text-s font-montserrat">My trip</h1>
             </NuxtLink>
+
             <NuxtLink
               to="/profile"
               class="flex items-center gap-3 mb-4"
@@ -144,6 +160,7 @@
               <UiIcon :icon="Shield02Icon" size="22" />
               <h1 class="text-s font-montserrat">Privacy policy</h1>
             </div>
+
             <div
               @click="showTermsOfService = true"
               class="flex items-center gap-3 mb-4 cursor-pointer"

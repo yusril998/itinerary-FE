@@ -4,10 +4,12 @@
       class="flex md:flex-row flex-col items-start justify-between pb-12 md:pb-20 border-b border-outline"
     >
       <div class="lg:max-w-[330px] flex-1 h-full">
-        <img
+        <NuxtImg
           src="/images/icons/logo-2.webp"
-          class="w-[125px] md:w-[203px] object-cover mb-5"
-          alt=""
+          class="w-[125px] md:w-[203px] h-auto mb-5"
+          alt="YourPacker Logo"
+          width="203"
+          loading="lazy"
         />
         <h1
           class="text-m font-normal text-on-surface-variant font-montserrat mb-10"
@@ -99,8 +101,23 @@
             Download the App
           </h1>
           <div class="flex lg:items-center justify-center flex-col gap-3">
-            <img src="/images/icons/appstore.png" class="w-[148px]" alt="" />
-            <img src="/images/icons/google.png" class="w-[148px]" alt="" />
+            <NuxtImg
+              src="/images/icons/appstore.png"
+              class="w-[148px]"
+              alt="Download on the App Store"
+              width="148"
+              height="44"
+              loading="lazy"
+            />
+
+            <NuxtImg
+              src="/images/icons/google.png"
+              class="w-[148px]"
+              alt="Get it on Google Play"
+              width="148"
+              height="44"
+              loading="lazy"
+            />
           </div>
         </div>
       </div>

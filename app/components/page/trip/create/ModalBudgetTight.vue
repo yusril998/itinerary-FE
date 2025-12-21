@@ -10,9 +10,14 @@
       <div
         class="w-[100px] h-[100px] rounded-full bg-surface-tint mx-auto flex items-center justify-center"
       >
-        <img :src="'/icons/limit-budget.svg'" alt="Warning" />
+        <NuxtImg
+          src="/icons/limit-budget.svg"
+          alt="Limit budget"
+          width="48"
+          height="48"
+          loading="lazy"
+        />
       </div>
-
       <p class="text-xl md:text-2xl font-semibold mb-3">
         That budget’s a bit tight!
       </p>

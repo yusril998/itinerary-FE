@@ -8,10 +8,10 @@
       </div>
 
       <NuxtLink to="/">
-        <img
+        <NuxtImg
           src="/images/auth/auth-image.webp"
           class="w-[620px] md:block hidden object-contain max-h-[769px]"
-          alt=""
+          alt="Auth illustration"
         />
       </NuxtLink>
     </div>

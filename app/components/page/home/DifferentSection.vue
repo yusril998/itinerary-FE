@@ -10,18 +10,14 @@
       <div class="flex md:flex-row flex-col-reverse gap-5">
         <!-- Image -->
         <div class="order-1">
-          <img
+          <NuxtImg
             src="/images/home/hero-image.webp"
             alt="Travel planning hero illustration"
             class="w-full max-w-[480px] lg:max-w-[400px] lg:min-w-[400px] h-full lg:h-[472px] object-cover rounded-2xl lg:rounded-3xl mx-auto lg:mx-0"
+            width="480"
+            height="472"
             loading="lazy"
-            decoding="async"
           />
-          <!-- Jika pakai Nuxt Image:
-          <NuxtImg src="/images/home/hero-image.webp" alt="..." width="400" height="472"
-                   sizes="(max-width:1024px) 80vw, 400px"
-                   class="w-full max-w-[480px] lg:max-w-[400px] h-auto lg:h-[472px] object-cover rounded-2xl lg:rounded-3xl mx-auto lg:mx-0" />
-          -->
         </div>
 
         <!-- List cards -->

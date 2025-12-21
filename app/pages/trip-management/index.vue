@@ -95,6 +95,16 @@ const handleBudgetTight = (apiData) => {
   budgetReason.value = apiData?.reason || "";
   budgetSuggestion.value = apiData?.suggestion || "";
 };
+
+watch(
+  () => route.query.action,
+  (action) => {
+    if (action === "create") {
+      openModalCreate.value = true;
+    }
+  },
+  { immediate: true }
+);
 </script>
 
 <template>

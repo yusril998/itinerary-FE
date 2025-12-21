@@ -36,10 +36,11 @@
           class="relative rounded-2xl lg:rounded-3xl overflow-hidden group cursor-pointer h-[240px] sm:h-[300px] lg:h-[390px]"
         >
           <!-- image -->
-          <img
+          <NuxtImg
             :src="d.img"
             :alt="d.title"
             class="absolute inset-0 w-full h-full object-cover object-center lg:object-bottom transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
           />
           <!-- gradient -->
           <div
@@ -79,10 +80,11 @@
         <div
           class="relative rounded-2xl lg:rounded-3xl overflow-hidden group cursor-pointer h-[240px] sm:h-[300px] lg:h-[390px]"
         >
-          <img
+          <NuxtImg
             :src="d.img"
             :alt="d.title"
             class="absolute inset-0 w-full h-full object-cover object-center lg:object-bottom transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
           />
           <div
             class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/30 to-transparent"

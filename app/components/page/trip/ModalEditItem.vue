@@ -31,10 +31,13 @@
           @click.stop="emit('open-add-itinerary', props.selectedId)"
         >
           <div class="flex items-center gap-5">
-            <img
+            <NuxtImg
               :src="resolvedThumbnail"
-              alt="thumbnail"
+              alt="Thumbnail"
               class="size-[62px] rounded-[12px] object-cover"
+              width="62"
+              height="62"
+              loading="lazy"
             />
 
             <div>

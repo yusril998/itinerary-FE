@@ -17,10 +17,12 @@
 
       <div class="flex">
         <div>
-          <img
+          <NuxtImg
             src="/images/icons/logo-2.webp"
             class="w-[125px] md:w-[170px] object-cover mb-5"
-            alt=""
+            alt="Logo"
+            width="170"
+            height="auto"
           />
         </div>
       </div>

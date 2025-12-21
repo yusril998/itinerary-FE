@@ -81,9 +81,14 @@
           :key="`m-${i}-${t.name}`"
           class="bg-surface-tint rounded-2xl p-4 relative"
         >
-          <!-- (ISI KARTU SAMA seperti punyamu) -->
           <div class="absolute top-6 right-6 text-black/20">
-            <img src="/images/icons/quote.png" alt="" class="size-8" />
+            <NuxtImg
+              src="/images/icons/quote.png"
+              alt="Quote icon"
+              class="size-8"
+              width="32"
+              height="32"
+            />
           </div>
 
           <div class="flex flex-col justify-between h-full">
@@ -92,11 +97,13 @@
                 <div
                   class="shrink-0 size-[52px] rounded-full overflow-hidden ring-1 ring-black/10"
                 >
-                  <img
+                  <NuxtImg
                     v-if="t.avatar"
                     :src="t.avatar"
                     :alt="t.name"
                     class="w-full h-full object-cover"
+                    width="100"
+                    height="100"
                   />
                   <div
                     v-else
@@ -157,10 +164,12 @@
           :style="{ width: cardWidth + 'px' }"
         >
           <div class="absolute top-6 right-6 text-black/20">
-            <img
+            <NuxtImg
               src="/images/icons/quote.png"
-              alt=""
+              alt="Quote icon"
               class="size-9 lg:size-10"
+              width="40"
+              height="40"
             />
           </div>
 
@@ -170,11 +179,13 @@
                 <div
                   class="shrink-0 size-[60px] rounded-full overflow-hidden ring-1 ring-black/10"
                 >
-                  <img
+                  <NuxtImg
                     v-if="t.avatar"
                     :src="t.avatar"
                     :alt="t.name"
                     class="w-full h-full object-cover"
+                    width="100"
+                    height="100"
                   />
                   <div
                     v-else

@@ -21,16 +21,19 @@
           class="flex gap-3 md:gap-5 items-start transition-all duration-300"
         >
           <div class="flex-none">
-            <img
+            <NuxtImg
               :src="
                 index < activeStep
                   ? '/icons/check.svg'
-                  : index == activeStep
+                  : index === activeStep
                   ? '/icons/loading-check.svg'
                   : '/icons/uncheck.svg'
               "
               alt="Check icon"
               class="w-10 md:w-12 h-10 md:h-12 transition-opacity duration-300 mt-[2px]"
+              width="48"
+              height="48"
+              loading="lazy"
             />
             <div
               class="bg-success w-[2px] h-6 md:h-8 ml-5 md:ml-6 my-2"

@@ -5,10 +5,14 @@
 
       <div class="h-[calc(100%-86px)] flex items-center justify-center">
         <div class="text-center">
-          <img
+          <NuxtImg
             src="/images/auth/404.webp"
             class="w-[293px] md:block hidden object-contain max-h-[195px] mb-8 mx-auto"
-            alt=""
+            alt="404 Not Found"
+            width="293"
+            height="195"
+            loading="lazy"
+            format="webp"
           />
           <div class="text-[28px] font-semibold mb-4">404 Not Found</div>
           <div class="text-lg text-on-surface-variant">

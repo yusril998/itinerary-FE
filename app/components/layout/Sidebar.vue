@@ -10,22 +10,24 @@
       class="flex items-center justify-between mt-3 mb-6 relative"
       :class="isOpen ? 'p-6' : 'p-4'"
     >
-      <img
+      <NuxtImg
         :src="
           isOpen ? '/images/icons/logo.webp' : '/images/icons/logo-small.webp'
         "
-        class="transition-all duration-300 object-contain mx-auto"
+        class="transition-all duration-300 object-contain mx-auto cursor-pointer"
         :class="[
           isOpen ? 'max-w-[175px]' : 'max-w-[40px]',
-          isOpen ? 'opacity-1000 scale-100' : 'opacity-100 scale-90',
+          isOpen ? 'opacity-100 scale-100' : 'opacity-100 scale-90',
         ]"
         alt="Logo"
+        width="175"
+        height="auto"
         @click="$router.push('/')"
       />
     </div>
 
     <button
-      class="absolute -right-4 top-16 z-50 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200 transition bg-white border border-outline cursor-pointer"
+      class="absolute -right-4 top-16 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200 transition bg-white border border-outline cursor-pointer"
       @click="isOpen = !isOpen"
     >
       <UiIcon
@@ -98,7 +100,7 @@
 
       <div
         class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mx-auto cursor-pointer transition-all duration-300"
-        v-show="!delayedOpen"
+        v-show="!delayedOpen && !isActive('/trip-management')"
         :class="!isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-90'"
       >
         <UiIcon

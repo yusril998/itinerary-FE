@@ -132,10 +132,13 @@ function selectCountry(c) {
         class="flex items-center gap-2 cursor-pointer px-2 relative"
         @click="toggleDropdown"
       >
-        <img
+        <NuxtImg
           :src="`https://flagcdn.com/w20/${selectedCountry.code.toLowerCase()}.png`"
+          alt="Flag"
           class="h-4 w-6 object-cover rounded-sm"
-          alt="flag"
+          width="24"
+          height="16"
+          loading="lazy"
         />
         <span>{{ selectedCountry.dial }}</span>
         <svg
@@ -178,10 +181,13 @@ function selectCountry(c) {
         @click="selectCountry(c)"
         class="flex items-center gap-2 px-2 py-1 cursor-pointer hover:bg-neutral-100"
       >
-        <img
+        <NuxtImg
           :src="`https://flagcdn.com/w20/${c.code.toLowerCase()}.png`"
+          alt="Flag"
           class="h-4 w-6 object-cover rounded-sm"
-          alt="flag"
+          width="24"
+          height="16"
+          loading="lazy"
         />
         <span>{{ c.dial }}</span>
       </li>

@@ -18,9 +18,14 @@
       <div
         class="w-[100px] h-[100px] rounded-full bg-surface-tint mx-auto flex items-center justify-center"
       >
-        <img :src="'/icons/warning.svg'" alt="Warning" />
+        <NuxtImg
+          src="/icons/warning.svg"
+          alt="Warning"
+          width="48"
+          height="48"
+          loading="lazy"
+        />
       </div>
-
       <p class="text-2xl font-semibold mb-3">Are You Sure?</p>
       <p class="text-on-surface-variant text-base">
         If you cancel the itinerary creation process, the data you entered will

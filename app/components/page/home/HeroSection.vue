@@ -27,10 +27,12 @@
       data-aos-duration="700"
       data-aos-once="true"
     >
-      <img
+      <NuxtImg
         src="/images/icons/logo-2.webp"
         class="w-[125px] md:w-[203px] object-cover"
-        alt=""
+        alt="Logo"
+        width="203"
+        height="auto"
       />
 
       <!-- Actions -->

@@ -57,10 +57,12 @@
           ]"
         >
           <div class="flex-none">
-            <img
+            <NuxtImg
               :src="thumbnails[item.uuid] || fallbackImage"
-              alt="thumbnail"
+              alt="Thumbnail"
               class="size-[81px] md:size-[94px] rounded-[20px] object-cover"
+              width="94"
+              height="94"
             />
           </div>
 
