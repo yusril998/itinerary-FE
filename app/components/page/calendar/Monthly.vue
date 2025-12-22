@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from "vue";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { tripColors } from "@/datas/tripColors";
 
 const currentMonth = ref(new Date());
 
@@ -10,6 +11,29 @@ const props = defineProps({
     default: () => [],
   },
 });
+
+const getItineraryColor = (uuid) => {
+  let hash = 0;
+
+  for (let i = 0; i < uuid.length; i++) {
+    hash = uuid.charCodeAt(i) + ((hash << 5) - hash);
+  }
+
+  const index = Math.abs(hash) % tripColors.length;
+  return tripColors[index];
+};
+
+const formatLocalDate = (date) => {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+};
+
+const parseLocalDate = (dateStr) => {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return new Date(y, m - 1, d);
+};
 
 const itineraryByDate = computed(() => {
   const map = {};
@@ -37,11 +61,12 @@ const isToday = (date) => {
 
 const expandItineraryDates = (itinerary) => {
   const dates = [];
-  let current = new Date(itinerary.start_date);
-  const end = new Date(itinerary.end_date);
+
+  let current = parseLocalDate(itinerary.start_date);
+  const end = parseLocalDate(itinerary.end_date);
 
   while (current <= end) {
-    dates.push(current.toISOString().slice(0, 10));
+    dates.push(formatLocalDate(current));
     current.setDate(current.getDate() + 1);
   }
 
@@ -92,6 +117,13 @@ const goNextMonth = () => {
     currentMonth.value.getMonth() + 1,
     1
   );
+};
+
+const onSeeAllActivities = (date) => {
+  const key = formatLocalDate(date);
+  const trips = itineraryByDate.value[key] || [];
+
+  console.log("See all activities for:", key, trips);
 };
 </script>
 
@@ -144,7 +176,9 @@ const goNextMonth = () => {
           <div
             class="text-sm font-medium mb-1 absolute bottom-0 right-3 text-on-surface"
             :class="[
-              isToday(d.date) ? 'text-primary font-bold' : '',
+              isToday(d.date)
+                ? 'text-white font-bold bg-on-surface py-1 px-2 rounded'
+                : '',
               d.isCurrentMonth ? '' : 'text-surface',
             ]"
           >
@@ -153,12 +187,26 @@ const goNextMonth = () => {
 
           <div class="space-y-1">
             <div
-              v-for="it in itineraryByDate[d.date.toISOString().slice(0, 10)]"
+              v-for="it in (
+                itineraryByDate[formatLocalDate(d.date)] || []
+              ).slice(0, 3)"
               :key="it.uuid"
-              class="text-xs px-2 py-1 rounded bg-primary/10 text-primary truncate"
+              class="text-xs px-3 py-2 rounded-lg truncate font-medium border"
+              :class="[
+                getItineraryColor(it.uuid).bg,
+                getItineraryColor(it.uuid).border,
+              ]"
             >
               {{ it.trip_name }}
             </div>
+
+            <button
+              v-if="(itineraryByDate[formatLocalDate(d.date)] || []).length > 3"
+              class="text-xs px-3 py-2 rounded-lg truncate font-medium border border-outline w-full text-inverse-surface text-left cursor-pointer"
+              @click="onSeeAllActivities(d.date)"
+            >
+              See all activities
+            </button>
           </div>
         </div>
       </div>
