@@ -8,6 +8,13 @@ import {
 
 const DEFAULT_ITINERARY_HOUR = 8;
 
+const formatLocalDate = (date) => {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+};
+
 const getWeekDates = (baseDate) => {
   const day = baseDate.getDay();
   const diffToMonday = day === 0 ? -6 : 1 - day;
@@ -29,9 +36,14 @@ const getWeekDates = (baseDate) => {
 
 const currentWeekDate = ref(new Date());
 const weekDates = ref(getWeekDates(currentWeekDate.value));
-
+const pad = (n) => String(n).padStart(2, "0");
 const now = ref({ hour: null, minute: null });
 const nowPosition = ref(0);
+const parseHour = (time) => {
+  return parseInt(time.split(":")[0]);
+};
+
+const HOUR_HEIGHT = 80;
 
 const props = defineProps({
   itineraries: {
@@ -40,13 +52,26 @@ const props = defineProps({
   },
 });
 
-const getItinerariesForDate = (date) => {
-  const target = date.toISOString().slice(0, 10);
-
-  return props.itineraries.filter(
-    (it) => target >= it.start_date && target <= it.end_date
-  );
+const randomTimeBetween = (minHour, maxHour) => {
+  const hour = Math.floor(Math.random() * (maxHour - minHour + 1)) + minHour;
+  return `${pad(hour)}:00`;
 };
+
+const normalizedItineraries = computed(() => {
+  return props.itineraries.map((it) => {
+    if (it.start_time && it.end_time) return it;
+
+    const startHour = Math.floor(Math.random() * 4) + 8;
+    const duration = Math.floor(Math.random() * 3) + 1;
+    const endHour = Math.min(startHour + duration, 12);
+
+    return {
+      ...it,
+      start_time: `${pad(startHour)}:00`,
+      end_time: `${pad(endHour)}:00`,
+    };
+  });
+});
 
 const hours = Array.from({ length: 19 }, (_, i) => {
   const hour = i + 6;
@@ -93,13 +118,17 @@ const weekLabel = computed(() => {
 });
 
 const getItinerariesForCell = (date, hourLabel) => {
-  const targetDate = date.toISOString().slice(0, 10);
-  const hour = parseInt(hourLabel.split(":")[0]);
+  const targetDate = formatLocalDate(date);
+  const cellHour = parseInt(hourLabel.split(":")[0]);
 
-  if (hour !== DEFAULT_ITINERARY_HOUR) return [];
+  return normalizedItineraries.value.filter((it) => {
+    const startHour = parseHour(it.start_time);
 
-  return props.itineraries.filter((it) => {
-    return targetDate >= it.start_date && targetDate <= it.end_date;
+    return (
+      targetDate >= it.start_date &&
+      targetDate <= it.end_date &&
+      startHour === cellHour
+    );
   });
 };
 
@@ -138,7 +167,7 @@ const goNextWeek = () => {
       </button>
     </div>
 
-    <div class="min-w-max border border-outline rounded-xl overflow-auto">
+    <div class="w-full border border-outline rounded-xl overflow-x-auto">
       <div class="grid grid-cols-8 sticky top-0 border-b border-outline z-10">
         <div class="p-3 text-center">
           <UiIcon :icon="Clock01Icon" size="20" />
@@ -173,7 +202,7 @@ const goNextWeek = () => {
           <div
             v-for="(_, indexHour) in Array.from({ length: 7 * hours.length })"
             :key="indexHour"
-            class="relative h-20 border-b border-l border-outline"
+            class="relative min-h-20 border-b border-l border-outline min-w-0 overflow-hidden"
           >
             <div
               v-if="isCurrentHour(hours[Math.floor(indexHour / 7)])"
@@ -193,9 +222,12 @@ const goNextWeek = () => {
                   hours[Math.floor(indexHour / 7)]
                 )"
                 :key="it.uuid"
-                class="text-[10px] px-2 py-1 rounded bg-primary/10 text-primary truncate"
+                class="text-sm px-3 py-3 rounded bg-surface-tint mx-2 border-t-4 border-primary overflow-hidden text-ellipsis"
               >
-                {{ it.trip_name }}
+                <div class="font-semibold">{{ it.trip_name }}</div>
+                <div class="mt-1 text-on-surface-variant">
+                  {{ it.start_time }} - {{ it.end_time }}
+                </div>
               </div>
             </div>
           </div>
