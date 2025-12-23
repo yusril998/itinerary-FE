@@ -145,7 +145,7 @@ const goNextWeek = () => {
 
 <template>
   <div>
-    <div class="flex items-center justify-end gap-2 mb-4">
+    <div class="flex items-center justify-between md:justify-end gap-2 mb-4">
       <button
         class="p-2 rounded-md border border-outline hover:bg-surface-variant cursor-pointer"
         @click="goPrevWeek"
@@ -154,7 +154,7 @@ const goNextWeek = () => {
       </button>
 
       <div
-        class="px-3 py-2 rounded-md border border-outline text-xs font-medium text-inverse-surface"
+        class="px-3 py-2 rounded-md border border-primary md:border-outline text-xs font-medium text-on-surface md:text-inverse-surface"
       >
         {{ weekLabel }}
       </div>
@@ -167,22 +167,23 @@ const goNextWeek = () => {
       </button>
     </div>
 
-    <div class="w-full border border-outline rounded-xl overflow-x-auto">
+    <div class="w-full md:border border-outline rounded-xl overflow-x-auto">
       <div class="grid grid-cols-8 sticky top-0 border-b border-outline z-10">
         <div class="p-3 text-center">
-          <UiIcon :icon="Clock01Icon" size="20" />
+          <UiIcon :icon="Clock01Icon" size="20" class="hidden md:inline" />
         </div>
 
         <div
           v-for="(d, index) in weekDates"
           :key="index"
-          class="p-3 text-center"
+          class="p-0 md:p-3 text-center py-2"
         >
           <div
-            class="text-sm"
+            class="text-xs md:text-sm flex flex-col md:flex-row md:gap-1"
             :class="isToday(d) ? 'font-bold text-primary' : ''"
           >
-            {{ d.date }} {{ d.day }}
+            <span>{{ d.date }}</span>
+            <span>{{ d.day }}</span>
           </div>
         </div>
       </div>
@@ -192,9 +193,9 @@ const goNextWeek = () => {
           <div
             v-for="(h, hi) in hours"
             :key="hi"
-            class="h-20 flex justify-center text-sm"
+            class="min-h-12 md:min-h-20 flex justify-center text-xs md:text-sm text-on-surface-variant md:text-on-surface items-end"
           >
-            <span v-if="hi > 0" class="-mt-4">{{ h }}</span>
+            <span class="mt-4 md:-mb-2">{{ h }}</span>
           </div>
         </div>
 
@@ -202,7 +203,7 @@ const goNextWeek = () => {
           <div
             v-for="(_, indexHour) in Array.from({ length: 7 * hours.length })"
             :key="indexHour"
-            class="relative min-h-20 border-b border-l border-outline min-w-0 overflow-hidden"
+            class="relative min-h-12 md:min-h-20 border-b border-l border-outline min-w-0"
           >
             <div
               v-if="isCurrentHour(hours[Math.floor(indexHour / 7)])"
@@ -211,7 +212,7 @@ const goNextWeek = () => {
             >
               <div
                 v-if="indexHour % 7 === 0"
-                class="absolute bg-blue-500 h-3 w-3 rounded-full -left-[7px] -top-[5px]"
+                class="absolute bg-blue-500 h-3 w-3 rounded-full -left-[7px] -top-[5px] z-10"
               ></div>
             </div>
 
@@ -222,7 +223,7 @@ const goNextWeek = () => {
                   hours[Math.floor(indexHour / 7)]
                 )"
                 :key="it.uuid"
-                class="text-sm px-3 py-3 rounded bg-surface-tint mx-2 border-t-4 border-primary overflow-hidden text-ellipsis"
+                class="text-xs md:text-sm p-1 md:p-3 rounded bg-surface-tint md:mx-2 border-t-4 border-primary overflow-hidden text-ellipsis"
               >
                 <div class="font-semibold">{{ it.trip_name }}</div>
                 <div class="mt-1 text-on-surface-variant">

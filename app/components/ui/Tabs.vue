@@ -4,6 +4,7 @@ import { ref, onMounted, onBeforeUnmount, watch, nextTick } from "vue";
 const props = defineProps({
   modelValue: { type: Number, required: true },
   tabs: { type: Array, required: true },
+  isMobileFull: { type: Boolean, default: false },
 });
 const emit = defineEmits(["update:modelValue"]);
 
@@ -88,18 +89,23 @@ watch(
     <div
       ref="scroller"
       class="w-auto inline-flex max-w-full overflow-x-auto scrollbar-none border-b border-gray-200"
+      :class="isMobileFull && 'w-full md:w-auto'"
       style="-webkit-overflow-scrolling: touch"
     >
-      <div class="inline-flex gap-4 md:gap-8 whitespace-nowrap px-2">
+      <div
+        class="inline-flex gap-4 md:gap-8 whitespace-nowrap px-2"
+        :class="isMobileFull && 'w-full md:w-auto'"
+      >
         <button
           v-for="(tab, index) in props.tabs"
           :key="index"
           :data-tab-index="index"
           @click="setActive(index)"
-          class="relative inline-flex items-center gap-2 text-gray-600 pb-1 transition-colors shrink-0 rounded-full px-2"
+          class="relative inline-flex items-center gap-2 text-gray-600 pb-1 transition-colors shrink-0 rounded-full px-2 flex-1 justify-center"
           :class="{
             'font-medium text-black border-primary': props.modelValue === index,
             'hover:text-black border-outline': props.modelValue !== index,
+            'justify-center': props.isMobileFull === true,
           }"
         >
           <component v-if="tab.icon" :is="tab.icon" class="w-4 h-4" />
