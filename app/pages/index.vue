@@ -1,17 +1,18 @@
 <template>
-  <ClientOnly>
-    <PageHomeHeroSection image="/images/home/hero-image.webp" :strength="600" />
-    <div class="max-w-[1440px] mx-auto">
-      <PageHomeHowItWorks />
-      <PageHomeDifferentSection />
-      <PageHomeOrganizeSection />
-      <PageHomePopularSection />
-      <PageHomeFaqSection />
-      <PageHomeReviewSection />
-    </div>
-    <PageHomeBannerSection />
-    <LayoutFooter />
-  </ClientOnly>
+  <PageHomeHeroSection image="/images/home/hero-image.webp" :strength="600" />
+
+  <div class="max-w-[1440px] mx-auto">
+    <PageHomeHowItWorks />
+    <PageHomeDifferentSection />
+    <PageHomeOrganizeSection />
+
+    <LazyPageHomePopularSection />
+    <LazyPageHomeFaqSection />
+    <LazyPageHomeReviewSection />
+  </div>
+
+  <LazyPageHomeBannerSection />
+  <LazyLayoutFooter />
 </template>
 
 <script setup>
@@ -23,6 +24,7 @@ definePageMeta({
 
 useHead({
   title: "YourPacker | Travel PlanningMade Easy With AI",
+  link: [{ rel: "preload", as: "image", href: "/images/home/hero-image.webp" }],
 });
 </script>
 

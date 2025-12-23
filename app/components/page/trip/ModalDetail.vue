@@ -228,6 +228,7 @@ watch(
     try {
       const { data: result, error } = await useFetch(`/api/location`, {
         query: { name: val },
+        key: "get-location",
       });
       if (!error.value) {
         data.value = result.value;

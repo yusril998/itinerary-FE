@@ -54,6 +54,9 @@ export default defineNuxtConfig({
   routeRules: {
     "/": { prerender: true },
     "/app/**": { ssr: false },
+    "/api/**": {
+      cors: true,
+    },
   },
 
   // **Head global configuration untuk OG dan favicon**
