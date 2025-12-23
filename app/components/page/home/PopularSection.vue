@@ -35,6 +35,7 @@
       <div v-for="(d, i) in row1" :key="'r1-' + i" :class="[d.span]">
         <div
           class="relative rounded-2xl lg:rounded-3xl overflow-hidden group cursor-pointer h-[240px] sm:h-[300px] lg:h-[390px]"
+          @click="showComingSoon = true"
         >
           <!-- image -->
           <NuxtImg
