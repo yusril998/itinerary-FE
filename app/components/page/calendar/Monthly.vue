@@ -4,6 +4,7 @@ import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { tripColors } from "@/datas/tripColors";
 
 const currentMonth = ref(new Date());
+const selectedDate = ref(null);
 
 const props = defineProps({
   itineraries: {
@@ -11,6 +12,15 @@ const props = defineProps({
     default: () => [],
   },
 });
+
+const selectDate = (date) => {
+  const key = formatLocalDate(date);
+  selectedDate.value = selectedDate.value === key ? null : key;
+};
+
+const getTripsByDate = (date) => {
+  return itineraryByDate.value[formatLocalDate(date)] || [];
+};
 
 const getItineraryColor = (uuid) => {
   let hash = 0;
@@ -129,7 +139,7 @@ const onSeeAllActivities = (date) => {
 
 <template>
   <div>
-    <div class="flex items-center justify-end gap-2 mb-4">
+    <div class="flex items-center justify-between md:justify-end gap-2 mb-4">
       <button
         class="p-2 rounded-md border border-outline hover:bg-surface-variant cursor-pointer"
         @click="goPrevMonth"
@@ -138,7 +148,7 @@ const onSeeAllActivities = (date) => {
       </button>
 
       <div
-        class="px-3 py-2 rounded-md border border-outline text-xs font-medium text-inverse-surface"
+        class="px-3 py-2 rounded-md border border-primary md:border-outline text-xs font-medium text-inverse-surface"
       >
         {{ monthLabel }}
       </div>
@@ -151,7 +161,7 @@ const onSeeAllActivities = (date) => {
       </button>
     </div>
 
-    <div class="border border-outline rounded-xl overflow-hidden">
+    <div class="md:border border-outline rounded-xl overflow-hidden">
       <div class="grid grid-cols-7 border-b border-outline">
         <div
           v-for="day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']"
@@ -166,7 +176,7 @@ const onSeeAllActivities = (date) => {
         <div
           v-for="(d, index) in monthDays"
           :key="index"
-          class="border-r border-b border-outline h-12 md:h-[180px] p-2 relative"
+          class="md:border-r md:border-b border-outline h-12 md:h-[180px] p-2 relative"
           :class="[
             d.isCurrentMonth
               ? 'bg-background'
@@ -174,15 +184,33 @@ const onSeeAllActivities = (date) => {
           ]"
         >
           <div
-            class="text-sm font-medium mb-1 absolute bottom-0 right-3 text-on-surface"
-            :class="[
-              isToday(d.date)
-                ? 'text-white font-bold bg-on-surface py-1 px-2 rounded'
-                : '',
-              d.isCurrentMonth ? '' : 'text-surface',
-            ]"
+            class="absolute inset-0 bottom-0 p-0 md:p-2 h-full items-center md:items-end text-sm font-medium flex flex-col gap-0.5 cursor-pointer justify-center md:justify-end"
+            @click="selectDate(d.date)"
           >
-            {{ d.day }}
+            <div
+              :class="[
+                isToday(d.date) ? 'text-primary font-bold' : 'text-on-surface',
+                d.isCurrentMonth ? '' : 'text-surface',
+              ]"
+            >
+              {{ d.day }}
+            </div>
+          </div>
+          <div
+            v-if="getTripsByDate(d.date).length"
+            class="flex items-center gap-0.5 md:hidden absolute bottom-1"
+          >
+            <span
+              v-for="i in Math.min(getTripsByDate(d.date).length, 3)"
+              :key="i"
+              class="w-2 h-0.5 rounded-full bg-primary"
+            />
+            <span
+              v-if="getTripsByDate(d.date).length > 3"
+              class="text-[8px] text-on-surface font-medium ml-0.5 absolute -right-2 bottom-0"
+            >
+              {{ getTripsByDate(d.date).length - 3 }}+
+            </span>
           </div>
 
           <div class="space-y-1">
@@ -191,7 +219,7 @@ const onSeeAllActivities = (date) => {
                 itineraryByDate[formatLocalDate(d.date)] || []
               ).slice(0, 3)"
               :key="it.uuid"
-              class="text-xs px-3 py-2 rounded-lg truncate font-medium border"
+              class="text-xs px-3 py-2 rounded-lg truncate font-medium borde hidden md:block"
               :class="[
                 getItineraryColor(it.uuid).bg,
                 getItineraryColor(it.uuid).border,
@@ -202,12 +230,31 @@ const onSeeAllActivities = (date) => {
 
             <button
               v-if="(itineraryByDate[formatLocalDate(d.date)] || []).length > 3"
-              class="text-xs px-3 py-2 rounded-lg truncate font-medium border border-outline w-full text-inverse-surface text-left cursor-pointer"
+              class="text-xs px-3 py-2 rounded-lg truncate font-medium border border-outline w-full text-inverse-surface text-left cursor-pointer hidden md:inline"
               @click="onSeeAllActivities(d.date)"
             >
               See all activities
             </button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      v-if="selectedDate"
+      class="md:hidden mt-4 border-t border-outline pt-4 space-y-2"
+    >
+      <div
+        v-for="it in itineraryByDate[selectedDate]"
+        :key="it.uuid"
+        class="border border-outline rounded-lg"
+      >
+        <div
+          class="p-3 rounded text-xs font-medium"
+          :class="[getItineraryColor(it.uuid).borderTop]"
+        >
+          {{ it.trip_name }}
+          <div class="text-on-surface-variant text-xs mt-1">09:00 - 11:00</div>
         </div>
       </div>
     </div>

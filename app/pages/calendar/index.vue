@@ -24,7 +24,7 @@ onMounted(() => {
 
 <template>
   <section>
-    <UiTabs :tabs="tabList" v-model="tabActive" />
+    <UiTabs :tabs="tabList" v-model="tabActive" :isMobileFull="true" />
 
     <div v-if="tabActive === 0" class="mt-6">
       <PageCalendarWeekly :itineraries="itineraries" />
