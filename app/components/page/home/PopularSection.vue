@@ -23,6 +23,7 @@
           :text="'Explore more'"
           icon-position="right"
           class="w-max sm:w-auto"
+          @click="showComingSoon = true"
         />
       </div>
     </div>
@@ -76,7 +77,12 @@
 
     <!-- ROW 2: grid 12 kolom di desktop (4 | 3 | 2) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
-      <div v-for="(d, i) in row2" :key="'r2-' + i" :class="[d.span]">
+      <div
+        v-for="(d, i) in row2"
+        :key="'r2-' + i"
+        :class="[d.span]"
+        @click="showComingSoon = true"
+      >
         <div
           class="relative rounded-2xl lg:rounded-3xl overflow-hidden group cursor-pointer h-[240px] sm:h-[300px] lg:h-[390px]"
         >
@@ -114,6 +120,7 @@
         </div>
       </div>
     </div>
+    <PageComingSoon v-model="showComingSoon" />
   </section>
 </template>
 
@@ -124,6 +131,9 @@ const IMG3 = "/images/home/popular-image-3.webp";
 const IMG4 = "/images/home/popular-image-4.webp";
 const IMG5 = "/images/home/popular-image-5.webp";
 const IMG6 = "/images/home/popular-image-6.webp";
+import { ref } from "vue";
+
+const showComingSoon = ref(false);
 
 const row1 = [
   {

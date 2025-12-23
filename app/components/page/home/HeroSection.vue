@@ -39,6 +39,7 @@
       <div class="flex items-center gap-2 sm:gap-3">
         <button
           class="hidden cursor-pointer sm:inline-flex items-center gap-2 px-5 h-[48px] rounded-full border text-s-bold font-semibold border-white/30 hover:bg-white/10"
+          @click="showComingSoon = true"
         >
           <UiIcon :icon="SmartPhone02Icon" size="20" />
           <span class="hidden md:inline">Get app</span>
@@ -102,6 +103,7 @@
     </div>
 
     <div class="h-[max(env(safe-area-inset-bottom),0px)]"></div>
+    <PageComingSoon v-model="showComingSoon" />
   </section>
 </template>
 
@@ -109,6 +111,8 @@
 import { ref, onMounted, onBeforeUnmount, computed } from "vue";
 import { SparklesIcon, SmartPhone02Icon } from "@hugeicons/core-free-icons";
 import { useUserStore } from "@/stores/user";
+
+const showComingSoon = ref(false);
 
 const props = defineProps({
   image: { type: String, required: true },

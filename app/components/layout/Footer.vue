@@ -26,11 +26,27 @@
           />
         </div>
         <div class="flex items-center justify-between">
-          <UiButton :button-type="'black'" text="Subscribe" />
+          <UiButton
+            :button-type="'black'"
+            text="Subscribe"
+            @click="showComingSoon = true"
+          />
           <div class="flex items-center gap-4">
-            <Icon name="logos:facebook" class="text-[24px]" />
-            <Icon name="skill-icons:instagram" class="text-[24px]" />
-            <Icon name="streamline-flex:tiktok-solid" class="text-[24px]" />
+            <Icon
+              name="logos:facebook"
+              class="text-[24px] cursor-pointer"
+              @click="showComingSoon = true"
+            />
+            <Icon
+              name="skill-icons:instagram"
+              class="text-[24px] cursor-pointer"
+              @click="showComingSoon = true"
+            />
+            <Icon
+              name="streamline-flex:tiktok-solid"
+              class="text-[24px] cursor-pointer"
+              @click="showComingSoon = true"
+            />
           </div>
         </div>
       </div>
@@ -41,18 +57,18 @@
           <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
             Company
           </h1>
-          <div class="space-y-3">
+          <div class="space-y-3 cursor-pointer" @click="showComingSoon = true">
             <p class="text-s lg:text-m text-on-surface-variant">Home</p>
             <p class="text-s lg:text-m text-on-surface-variant">About Us</p>
             <p class="text-s lg:text-m text-on-surface-variant">Features</p>
             <p class="text-s lg:text-m text-on-surface-variant">FAQ’s</p>
           </div>
         </div>
-        <div class="space-y-4 hidden md:inline">
+        <div class="space-y-4 hidden md:inline cursor-pointer">
           <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
             Contact Us
           </h1>
-          <div class="space-y-3">
+          <div class="space-y-3" @click="showComingSoon = true">
             <p class="text-s lg:text-m text-on-surface-variant">Email</p>
             <p class="text-s lg:text-m text-on-surface-variant">Phone</p>
             <p class="text-s lg:text-m text-on-surface-variant">Whatsapp</p>
@@ -62,7 +78,7 @@
           <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
             Top Countries
           </h1>
-          <div class="space-y-3">
+          <div class="space-y-3" @click="showComingSoon = true">
             <p class="text-s lg:text-m text-on-surface-variant">Spain</p>
             <p class="text-s lg:text-m text-on-surface-variant">Italy</p>
             <p class="text-s lg:text-m text-on-surface-variant">Japan</p>
@@ -76,7 +92,7 @@
           <h1 class="text-m lg:text-heading-xs font-semibold font-montserrat">
             Top Countries
           </h1>
-          <div class="space-y-3">
+          <div class="space-y-3 cursor-pointer" @click="showComingSoon = true">
             <p class="text-s lg:text-m text-on-surface-variant">Spain</p>
             <p class="text-s lg:text-m text-on-surface-variant">Italy</p>
             <p class="text-s lg:text-m text-on-surface-variant">Japan</p>
@@ -103,20 +119,22 @@
           <div class="flex lg:items-center justify-center flex-col gap-3">
             <NuxtImg
               src="/images/icons/appstore.png"
-              class="w-[148px]"
+              class="w-[148px] cursor-pointer"
               alt="Download on the App Store"
               width="148"
               height="44"
               loading="lazy"
+              @click="showComingSoon = true"
             />
 
             <NuxtImg
               src="/images/icons/google.png"
-              class="w-[148px]"
+              class="w-[148px] cursor-pointer"
               alt="Get it on Google Play"
               width="148"
               height="44"
               loading="lazy"
+              @click="showComingSoon = true"
             />
           </div>
         </div>
@@ -140,6 +158,7 @@
 
     <PagePrivacyPolicy v-model="showPrivacyPolicy" />
     <PageTermsOfService v-model="showTermsOfService" />
+    <PageComingSoon v-model="showComingSoon" />
   </footer>
 </template>
 
@@ -148,6 +167,7 @@ import { ref } from "vue";
 
 const showPrivacyPolicy = ref(false);
 const showTermsOfService = ref(false);
+const showComingSoon = ref(false);
 </script>
 
 <style lang="scss" scoped></style>
