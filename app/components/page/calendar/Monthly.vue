@@ -107,12 +107,13 @@ const monthDays = computed(() => {
 });
 
 const monthLabel = computed(() =>
-  currentMonth.value.toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
-  })
+  currentMonth.value
+    .toLocaleDateString("en-US", {
+      month: "long",
+      year: "numeric",
+    })
+    .replace(" ", ", ")
 );
-
 const goPrevMonth = () => {
   currentMonth.value = new Date(
     currentMonth.value.getFullYear(),
@@ -132,8 +133,6 @@ const goNextMonth = () => {
 const onSeeAllActivities = (date) => {
   const key = formatLocalDate(date);
   const trips = itineraryByDate.value[key] || [];
-
-  console.log("See all activities for:", key, trips);
 };
 </script>
 
