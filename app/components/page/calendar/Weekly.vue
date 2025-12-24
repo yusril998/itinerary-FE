@@ -144,8 +144,10 @@ const goNextWeek = () => {
 </script>
 
 <template>
-  <div>
-    <div class="flex items-center justify-between md:justify-end gap-2 mb-4">
+  <div class="relative">
+    <div
+      class="flex items-center justify-between md:justify-end gap-2 mb-4 absolute -top-16 right-0"
+    >
       <button
         class="p-2 rounded-md border border-outline hover:bg-surface-variant cursor-pointer"
         @click="goPrevWeek"
@@ -167,7 +169,7 @@ const goNextWeek = () => {
       </button>
     </div>
 
-    <div class="w-full md:border border-outline rounded-xl overflow-x-auto">
+    <div class="w-full md:border border-outline rounded-xl overflow-hidden">
       <div class="grid grid-cols-8 sticky top-0 border-b border-outline z-10">
         <div class="p-3 text-center">
           <UiIcon :icon="Clock01Icon" size="20" class="hidden md:inline" />
@@ -179,7 +181,7 @@ const goNextWeek = () => {
           class="p-0 md:p-3 text-center py-2"
         >
           <div
-            class="text-xs md:text-sm flex flex-col md:flex-row md:gap-1"
+            class="text-xs md:text-sm flex flex-col justify-center md:flex-row md:gap-1"
             :class="isToday(d) ? 'font-bold text-primary' : ''"
           >
             <span>{{ d.date }}</span>

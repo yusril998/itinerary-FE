@@ -1,5 +1,10 @@
 <template>
   <NuxtLayout>
-    <NuxtPage />
+    <Suspense>
+      <NuxtPage />
+      <template #fallback>
+        <AppSkeleton />
+      </template>
+    </Suspense>
   </NuxtLayout>
 </template>
