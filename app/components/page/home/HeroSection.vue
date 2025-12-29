@@ -4,16 +4,15 @@
     class="relative mx-3 md:mx-5 mt-5 mb-[60px] md:mb-[100px] overflow-hidden text-white rounded-2xl sm:rounded-3xl flex flex-col justify-between h-[calc(100vh-40px)]"
   >
     <!-- BG parallax -->
-    <div
-      ref="bg"
-      class="absolute inset-0 -z-10 parallax-bg"
-      :style="{
-        backgroundImage: `url(${image})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-      }"
-    ></div>
+    <NuxtImg
+      src="/images/home/hero-image.webp"
+      alt="AI Travel Planner Hero Image"
+      preload
+      fetchpriority="high"
+      loading="eager"
+      format="webp"
+      class="absolute inset-0 -z-10 w-full h-full object-cover parallax-bg"
+    />
 
     <!-- Overlay: gradient -->
     <div

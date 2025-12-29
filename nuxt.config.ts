@@ -14,7 +14,7 @@ export default defineNuxtConfig({
 
   vite: {
     plugins: [tailwindcss()],
-    build: { target: "esnext", cssCodeSplit: true, minify: "esbuild" },
+    build: { target: "esnext", cssCodeSplit: false, minify: "esbuild" },
     optimizeDeps: { include: ["vue", "vue-router"] },
     define: {
       "import.meta.env.VITE_FIREBASE_APIKEY": JSON.stringify(
@@ -54,8 +54,27 @@ export default defineNuxtConfig({
   routeRules: {
     "/": { prerender: true },
     "/app/**": { ssr: false },
-    "/api/**": {
-      cors: true,
+    "/api/**": { cors: true },
+
+    "/_nuxt/**": {
+      headers: {
+        "cache-control": "public, max-age=31536000, immutable",
+      },
+    },
+    "/_ipx/**": {
+      headers: {
+        "cache-control": "public, max-age=31536000, immutable",
+      },
+    },
+    "/images/**": {
+      headers: {
+        "cache-control": "public, max-age=31536000, immutable",
+      },
+    },
+    "/fonts/**": {
+      headers: {
+        "cache-control": "public, max-age=31536000, immutable",
+      },
     },
   },
 
@@ -108,6 +127,12 @@ export default defineNuxtConfig({
       ],
 
       link: [
+        {
+          rel: "preload",
+          as: "image",
+          href: "/images/home/hero-image.webp",
+          fetchpriority: "high",
+        },
         { rel: "canonical", href: "https://app.goitinerary.xyz/" },
         {
           rel: "icon",
