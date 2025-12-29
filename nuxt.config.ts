@@ -14,7 +14,7 @@ export default defineNuxtConfig({
 
   vite: {
     plugins: [tailwindcss()],
-    build: { target: "esnext", cssCodeSplit: false, minify: "esbuild" },
+    build: { target: "esnext", cssCodeSplit: true, minify: "esbuild" },
     optimizeDeps: { include: ["vue", "vue-router"] },
     define: {
       "import.meta.env.VITE_FIREBASE_APIKEY": JSON.stringify(
@@ -52,7 +52,7 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    "/": { prerender: true },
+    "/": { prerender: false },
     "/app/**": { ssr: false },
     "/api/**": { cors: true },
 
@@ -155,6 +155,21 @@ export default defineNuxtConfig({
           href: "/favicon.ico",
         },
       ],
+    },
+  },
+  image: {
+    screens: {
+      sm: 320,
+      md: 640,
+      lg: 768,
+      xl: 1024,
+    },
+    presets: {
+      default: {
+        sizes: "sm:100vw md:50vw lg:580px",
+        quality: 70,
+        format: "webp",
+      },
     },
   },
 });
