@@ -7,9 +7,10 @@
     <NuxtImg
       src="/images/home/hero-image.webp"
       alt="AI Travel Planner Hero Image"
+      width="1920"
+      height="1080"
       preload
       fetchpriority="high"
-      loading="eager"
       format="webp"
       class="absolute inset-0 -z-10 w-full h-full object-cover parallax-bg"
     />
