@@ -62,36 +62,70 @@ export default defineNuxtConfig({
   // **Head global configuration untuk OG dan favicon**
   app: {
     head: {
-      title: "YourPacker",
+      title: "YourPacker – AI Travel Planner & Smart Trip Itinerary Generator",
       meta: [
         {
           name: "description",
           content:
-            "    AI takes care of the details, so you can focus on the adventure.",
+            "Plan your perfect trip with YourPacker, an AI-powered travel planner that creates smart itineraries, saves time, and helps you travel stress-free.",
         },
-        // Open Graph
-        { property: "og:title", content: "Your Packer" },
+        { name: "robots", content: "index, follow" },
+        {
+          property: "og:title",
+          content:
+            "YourPacker – AI Travel Planner & Smart Trip Itinerary Generator",
+        },
         {
           property: "og:description",
           content:
-            "    AI takes care of the details, so you can focus on the adventure.",
+            "Plan your perfect trip with AI. YourPacker builds smart itineraries so you can focus on the adventure.",
         },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: "https://goitinerary.xyz/" },
-        { name: "twitter:image", content: "/images/icons/logo.webp" },
-        // Twitter card
-        { name: "twitter:title", content: "Your Packer" },
+        { property: "og:url", content: "https://app.goitinerary.xyz/" },
+        {
+          property: "og:image",
+          content: "https://app.goitinerary.xyz/images/home/hero-image.webp",
+        },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:site_name", content: "YourPacker" },
+        { property: "og:locale", content: "en_US" },
+        { name: "twitter:card", content: "summary_large_image" },
+        {
+          name: "twitter:title",
+          content: "YourPacker – AI Travel Planner",
+        },
         {
           name: "twitter:description",
           content:
-            "    AI takes care of the details, so you can focus on the adventure.",
+            "AI-powered travel planning that creates smart itineraries for stress-free adventures.",
         },
-        { name: "twitter:image", content: "/images/icons/logo.webp" },
+        {
+          name: "twitter:image",
+          content: "https://app.goitinerary.xyz/images/home/hero-image.webp",
+        },
+        { name: "twitter:site", content: "@yourpacker" },
       ],
+
       link: [
-        // Favicon
-        { rel: "icon", type: "image/png", href: "/favicon.ico" },
-        { rel: "apple-touch-icon", href: "/favicon.ico" },
+        { rel: "canonical", href: "https://app.goitinerary.xyz/" },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "32x32",
+          href: "/favicon.ico",
+        },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "16x16",
+          href: "/favicon.ico",
+        },
+        {
+          rel: "apple-touch-icon",
+          sizes: "180x180",
+          href: "/favicon.ico",
+        },
       ],
     },
   },
