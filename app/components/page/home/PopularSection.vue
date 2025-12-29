@@ -65,9 +65,9 @@
           </button>
           <!-- text -->
           <div class="absolute bottom-0 left-0 p-4 sm:p-5 text-white">
-            <h3 class="text-base sm:text-lg md:text-xl font-semibold">
+            <h2 class="text-base sm:text-lg md:text-xl font-semibold">
               {{ d.title }}
-            </h3>
+            </h2>
             <p class="mt-1 text-white/85 text-xs sm:text-sm">
               {{ d.description }}
             </p>
@@ -111,9 +111,9 @@
             </svg>
           </button>
           <div class="absolute bottom-0 left-0 p-4 sm:p-5 text-white">
-            <h3 class="text-base sm:text-lg md:text-xl font-semibold">
+            <h2 class="text-base sm:text-lg md:text-xl font-semibold">
               {{ d.title }}
-            </h3>
+            </h2>
             <p class="mt-1 text-white/85 text-xs sm:text-sm">
               {{ d.description }}
             </p>
