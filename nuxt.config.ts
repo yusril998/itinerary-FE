@@ -81,6 +81,9 @@ export default defineNuxtConfig({
   // **Head global configuration untuk OG dan favicon**
   app: {
     head: {
+      htmlAttrs: {
+        lang: "en",
+      },
       title: "YourPacker – AI Travel Planner & Smart Trip Itinerary Generator",
       meta: [
         {
