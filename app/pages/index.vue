@@ -23,7 +23,7 @@ definePageMeta({
 });
 
 useHead({
-  title: "YourPacker | Travel PlanningMade Easy With AI",
+  title: "YourPacker – AI Travel Planner & Smart Trip Itinerary Generator",
   link: [{ rel: "preload", as: "image", href: "/images/home/hero-image.webp" }],
 });
 </script>
