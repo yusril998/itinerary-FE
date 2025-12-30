@@ -16,6 +16,8 @@
     "@nuxt/icon": "^2.0.0",
     "@nuxt/image": "^1.11.0",
     "@pinia/nuxt": "^0.11.2",
+    "@vueuse/components": "^14.1.0",
+    "@vueuse/core": "^14.1.0",
     "aos": "^2.3.4",
     "embla-carousel": "^8.6.0",
     "firebase": "^12.3.0",

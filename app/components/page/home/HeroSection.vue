@@ -28,11 +28,11 @@
       data-aos-once="true"
     >
       <NuxtImg
-        src="/images/icons/logo-2.webp"
+        src="/images/icons/logo.webp"
         class="w-[125px] md:w-[203px] object-cover"
         alt="Logo"
         width="203"
-        height="auto"
+        height="45"
       />
 
       <!-- Actions -->

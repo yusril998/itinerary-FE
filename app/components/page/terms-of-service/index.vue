@@ -18,7 +18,7 @@
       <div class="flex">
         <div>
           <NuxtImg
-            src="/images/icons/logo-2.webp"
+            src="/images/icons/logo.webp"
             class="w-[125px] md:w-[170px] object-cover mb-5"
             alt="Logo"
             width="170"

@@ -5,10 +5,11 @@
     >
       <div class="lg:max-w-[330px] flex-1 h-full">
         <NuxtImg
-          src="/images/icons/logo-2.webp"
+          src="/images/icons/logo.webp"
           class="w-[125px] md:w-[203px] h-auto mb-5"
           alt="YourPacker Logo"
           width="203"
+          height="45"
           loading="lazy"
         />
         <h1
