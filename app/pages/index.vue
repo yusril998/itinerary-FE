@@ -1,30 +1,44 @@
 <template>
-  <PageHomeHeroSection image="/images/home/hero-image.webp" :strength="600" />
+  <ClientOnly>
+    <PageHomeHeroSection image="/images/home/hero-image.webp" :strength="600" />
+  </ClientOnly>
 
   <div class="max-w-[1440px] mx-auto">
     <LazySection minHeight="400px">
-      <PageHomeHowItWorks />
+      <ClientOnly>
+        <PageHomeHowItWorks />
+      </ClientOnly>
     </LazySection>
 
     <LazySection minHeight="400px">
-      <PageHomeDifferentSection />
+      <ClientOnly>
+        <PageHomeDifferentSection />
+      </ClientOnly>
     </LazySection>
 
     <LazySection minHeight="400px">
-      <PageHomeOrganizeSection />
+      <ClientOnly>
+        <PageHomeOrganizeSection />
+      </ClientOnly>
     </LazySection>
 
     <LazySection minHeight="400px">
-      <LazyPageHomePopularSection />
+      <ClientOnly>
+        <LazyPageHomePopularSection />
+      </ClientOnly>
     </LazySection>
   </div>
 
   <LazySection minHeight="300px">
-    <LazyPageHomeBannerSection />
+    <ClientOnly>
+      <LazyPageHomeBannerSection />
+    </ClientOnly>
   </LazySection>
 
   <LazySection minHeight="300px">
-    <LazyLayoutFooter />
+    <ClientOnly>
+      <LazyLayoutFooter />
+    </ClientOnly>
   </LazySection>
 </template>
 
@@ -32,7 +46,7 @@
 import LazySection from "~/components/global/LazySection.vue";
 import { useHead } from "nuxt/app";
 
-definePageMeta({ layout: "blank" });
+definePageMeta({ layout: "blank", ssr: false });
 
 useHead({
   title: "YourPacker – AI Travel Planner & Smart Trip Itinerary Generator",
