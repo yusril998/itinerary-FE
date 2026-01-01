@@ -157,7 +157,7 @@ export default defineNuxtConfig({
         {
           rel: "preload",
           as: "font",
-          href: "/fonts/Montserrat-VariableFont_wght.woff2",
+          href: "/fonts/Sora-VariableFont_wght.woff2",
           type: "font/woff2",
           crossorigin: "anonymous",
         },
