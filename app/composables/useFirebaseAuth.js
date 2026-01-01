@@ -1,9 +1,4 @@
-import {
-  GoogleAuthProvider,
-  FacebookAuthProvider,
-  signInWithPopup,
-  signInWithRedirect,
-} from "firebase/auth";
+import { getFirebaseAuth } from "@/utils/firebase.client";
 import { useSession } from "./useSession";
 import { useUserStore } from "../stores/user";
 import { useRouter } from "vue-router";
@@ -24,17 +19,22 @@ export const useFirebaseAuth = () => {
 
   const loginWithGoogle = async () => {
     loadingFirebaseAuth.value = true;
-    error.value = null;
+    error.value = "";
 
     try {
+      const auth = await getFirebaseAuth();
+
+      const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } =
+        await import("firebase/auth");
+
       const provider = new GoogleAuthProvider();
 
       let result;
       if (isMobile()) {
-        await signInWithRedirect($auth, provider);
+        await signInWithRedirect(auth, provider);
         return;
       } else {
-        result = await signInWithPopup($auth, provider);
+        result = await signInWithPopup(auth, provider);
       }
 
       const user = result.user;
@@ -50,16 +50,14 @@ export const useFirebaseAuth = () => {
 
       userStore.setUser(res.user);
       router.push("/home");
-      error.value = "";
-      return res;
     } catch (err) {
       console.error("Login Google failed:", err);
-      if (err.code === "auth/popup-closed-by-user") {
+      if (err?.code === "auth/popup-closed-by-user") {
         error.value = "Maaf, proses login dibatalkan. Silakan coba lagi.";
-      } else if (err.code === "auth/cancelled-popup-request") {
+      } else if (err?.code === "auth/cancelled-popup-request") {
         error.value = "Terjadi konflik dengan popup lain. Silakan coba lagi.";
       } else {
-        error.value = err.message || "Terjadi kesalahan. Silakan coba lagi.";
+        error.value = err?.message || "Terjadi kesalahan. Silakan coba lagi.";
       }
     } finally {
       loadingFirebaseAuth.value = false;
