@@ -154,6 +154,35 @@ export default defineNuxtConfig({
           sizes: "180x180",
           href: "/favicon.ico",
         },
+        {
+          rel: "preload",
+          as: "font",
+          href: "/fonts/Montserrat-VariableFont_wght.woff2",
+          type: "font/woff2",
+          crossorigin: "anonymous",
+        },
+      ],
+      style: [
+        {
+          innerHTML: `
+            @font-face {
+              font-family: "Montserrat";
+              src: url("/fonts/Montserrat-VariableFont_wght.woff2") format("woff2");
+              font-weight: 100 900;
+              font-display: swap;
+            }
+            @font-face {
+              font-family: "Sora";
+              src: url("/fonts/Sora-VariableFont_wght.woff2") format("woff2");
+              font-weight: 100 900;
+              font-display: swap;
+            }
+            html {
+              font-family: "Montserrat", system-ui, sans-serif;
+            }
+          `,
+          processTemplateParams: true,
+        },
       ],
     },
   },

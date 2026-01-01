@@ -110,7 +110,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, computed } from "vue";
 import { SparklesIcon, SmartPhone02Icon } from "@hugeicons/core-free-icons";
-import { useUserStore } from "@/stores/user";
+import { useAuthState } from "@/composables/useAuthState";
 
 const showComingSoon = ref(false);
 
@@ -122,8 +122,7 @@ const props = defineProps({
 const root = ref(null);
 const bg = ref(null);
 const innerWidth = ref(1024);
-const userStore = useUserStore();
-const isLoggedIn = computed(() => !!userStore.user?.email);
+const { isLoggedIn } = useAuthState();
 
 const brands = [
   "/images/icons/trip.webp",

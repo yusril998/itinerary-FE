@@ -3,27 +3,6 @@
 /* @plugin "flowbite/plugin"; */
 /* @source "../../node_modules/flowbite"; */
 
-/* Tailwind v4: define token tema */
-@layer base {
-  @font-face {
-    font-family: "Montserrat";
-    src: url("/fonts/Montserrat-VariableFont_wght.woff2") format("woff2");
-    font-weight: 100 900;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: "Sora";
-    src: url("/fonts/Sora-VariableFont_wght.woff2") format("woff2");
-    font-weight: 100 900;
-    font-display: swap;
-  }
-
-  html {
-    font-family: "Montserrat", system-ui, sans-serif;
-  }
-}
-
 /* scoped style khusus input custom */
 input:focus,
 textarea:focus,
@@ -94,37 +73,21 @@ select:focus {
   --text-heading-l: 28px;
 }
 
-/* assets/css/main.css */
-/* Page transitions */
-.page-enter-active,
-.page-leave-active {
-  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.page-enter-from,
-.page-leave-to {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-/* Layout transitions */
-.layout-enter-active,
-.layout-leave-active {
-  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.layout-enter-from,
-.layout-leave-to {
-  opacity: 0;
-  transform: translateY(8px);
-}
-
-/* Optional: smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
 /* Custom Shadow */
 @layer utilities {
   .shadow-mobile {
     @apply shadow-[0px_-4px_12px_rgba(0,0,0,0.08)] md:shadow-none;
+  }
+
+  .page-transition {
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .layout-transition {
+    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .smooth-scroll {
+    scroll-behavior: smooth;
   }
 }

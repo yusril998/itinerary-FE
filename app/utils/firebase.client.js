@@ -1,0 +1,23 @@
+let firebaseApp;
+let firebaseAuth;
+
+export async function getFirebaseAuth() {
+  if (firebaseAuth) return firebaseAuth;
+
+  const { initializeApp } = await import("firebase/app");
+  const { getAuth } = await import("firebase/auth");
+
+  const firebaseConfig = {
+    apiKey: import.meta.env.VITE_FIREBASE_APIKEY,
+    authDomain: import.meta.env.VITE_FIREBASE_AUTHDOMAIN,
+    projectId: import.meta.env.VITE_FIREBASE_PROJECTID,
+    storageBucket: import.meta.env.VITE_FIREBASE_STORAGEBUCKET,
+    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGINGSENDERID,
+    appId: import.meta.env.VITE_FIREBASE_APPID,
+  };
+
+  firebaseApp = initializeApp(firebaseConfig);
+  firebaseAuth = getAuth(firebaseApp);
+
+  return firebaseAuth;
+}
