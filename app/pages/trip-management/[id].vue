@@ -80,8 +80,16 @@
       </p>
     </div>
 
-    <div class="fixed top-[86px] h-fit right-0">
-      <Map :locations="mapLocations" />
+    <div
+      class="fixed top-[86px] right-0 transition-all duration-300 ease-in-out"
+      :class="isMapExpanded ? 'w-[100vw]' : 'w-[42vw]'"
+    >
+      <Map
+        :locations="mapLocations"
+        :expanded="isMapExpanded"
+        @expand="isMapExpanded = true"
+        @collapse="isMapExpanded = false"
+      />
     </div>
   </section>
 
@@ -120,7 +128,7 @@ const tabs = ref([]);
 const activeCategory = ref("Itinerary");
 const loading = ref(false);
 const itineraryActiveTab = useState("itineraryActiveTab", () => "");
-
+const isMapExpanded = ref(false);
 const { getItineraryById, updateItinerary, itinerary } = useItinerary();
 const toastStore = useToastStore();
 const router = useRouter();

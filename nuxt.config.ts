@@ -178,7 +178,7 @@ export default defineNuxtConfig({
               font-display: swap;
             }
             html {
-              font-family: "Montserrat", system-ui, sans-serif;
+              font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
             }
           `,
           processTemplateParams: true,

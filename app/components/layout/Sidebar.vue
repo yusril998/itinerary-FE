@@ -1,7 +1,7 @@
 <template>
   <div
     :class="[
-      'bg-white flex flex-col transition-all duration-300 border border-r border-outline h-screen relative',
+      'bg-white flex flex-col transition-all duration-300 border border-r border-outline h-screen relative z-1',
       isOpen ? 'w-[240px]' : 'w-[80px]',
     ]"
   >
@@ -27,7 +27,7 @@
     </div>
 
     <button
-      class="absolute -right-4 top-16 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200 transition bg-white border border-outline cursor-pointer"
+      class="absolute z-1 -right-4 top-16 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200 transition bg-white border border-outline cursor-pointer"
       @click="isOpen = !isOpen"
     >
       <UiIcon
