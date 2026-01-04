@@ -12,6 +12,7 @@
       fetchpriority="high"
       format="webp"
       class="absolute inset-0 -z-10 w-full h-full object-cover hero-bg"
+      sizes="(max-width: 768px) 100vw, 1920px"
     />
 
     <!-- Overlay -->
@@ -31,7 +32,7 @@
 
       <div class="flex items-center gap-2 sm:gap-3">
         <button
-          class="hidden sm:inline-flex items-center gap-2 px-5 h-[48px] rounded-full border text-s-bold font-semibold border-white/30 hover:bg-white/10"
+          class="cursor-pointer hidden sm:inline-flex items-center gap-2 px-5 h-[48px] rounded-full border text-s-bold font-semibold border-white/30 hover:bg-white/10"
           @click="showComingSoon = true"
         >
           <UiIcon :icon="SmartPhone02Icon" size="20" />
@@ -40,19 +41,10 @@
         </button>
 
         <button
-          v-if="isLoggedIn"
           @click="$router.push('/profile')"
-          class="inline-flex items-center gap-2 px-5 h-[48px] rounded-full font-semibold bg-white text-gray-900 hover:opacity-90"
+          class="inline-flex items-center gap-2 px-5 h-[48px] rounded-full font-semibold bg-white text-gray-900 hover:opacity-90 cursor-pointer"
         >
-          Profile
-        </button>
-
-        <button
-          v-else
-          @click="$router.push('/auth')"
-          class="inline-flex items-center gap-2 px-5 h-[48px] rounded-full font-semibold bg-white text-gray-900 hover:opacity-90"
-        >
-          Sign up free
+          Start Journey
         </button>
       </div>
     </div>
@@ -85,32 +77,33 @@
         </div>
       </div>
     </div>
-
-    <PageComingSoon v-model="showComingSoon" />
+    <ClientOnly>
+      <PageComingSoon v-model="showComingSoon" />
+    </ClientOnly>
   </section>
 </template>
 
 <script setup>
 import { ref } from "vue";
 import { SparklesIcon, SmartPhone02Icon } from "@hugeicons/core-free-icons";
-import { useAuthState } from "@/composables/useAuthState";
 
 const showComingSoon = ref(false);
-const { isLoggedIn } = useAuthState();
 </script>
 
 <style scoped>
-.hero-bg {
-  transform: scale(1.08);
-}
-
-/* Animations */
-.fade-in {
-  animation: fadeIn 0.6s ease-out both;
-}
-
+.fade-in,
 .fade-up {
-  animation: fadeUp 0.6s ease-out both;
+  animation: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fade-in {
+    animation: fadeIn 0.6s ease-out both;
+  }
+
+  .fade-up {
+    animation: fadeUp 0.6s ease-out both;
+  }
 }
 
 @keyframes fadeIn {
@@ -132,6 +125,13 @@ const { isLoggedIn } = useAuthState();
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .fade-up {
+    animation: none !important;
   }
 }
 </style>
