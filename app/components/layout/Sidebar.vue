@@ -1,5 +1,7 @@
 <template>
   <div
+    ref="sidebarRef"
+    id="sidebar"
     :class="[
       'bg-white flex flex-col transition-all duration-300 border border-r border-outline h-screen relative z-1',
       isOpen ? 'w-[240px]' : 'w-[80px]',
@@ -114,12 +116,12 @@
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
+import { ref, onMounted, onBeforeUnmount } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
   Home12Icon,
   Calendar03Icon,
-  TrafficLightIcon,
+  // TrafficLightIcon,
   ShoppingBag01Icon,
   AiBrain02Icon,
   SparklesIcon,
@@ -144,6 +146,24 @@ const isActive = (url) => {
   const base = url.replace(/\/+$/, "") || "/";
   return cur === base || cur.startsWith(base + "/");
 };
+
+const sidebarRef = ref(null);
+let observer;
+
+onMounted(() => {
+  if (!sidebarRef.value) return;
+
+  observer = new ResizeObserver((entries) => {
+    const width = entries[0].contentRect.width;
+    document.documentElement.style.setProperty("--sidebar-width", `${width}px`);
+  });
+
+  observer.observe(sidebarRef.value);
+});
+
+onBeforeUnmount(() => {
+  observer?.disconnect();
+});
 
 watch(isOpen, (val) => {
   setTimeout(() => {
