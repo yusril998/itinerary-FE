@@ -127,11 +127,4 @@ const showComingSoon = ref(false);
     transform: none;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .fade-in,
-  .fade-up {
-    animation: none !important;
-  }
-}
 </style>
