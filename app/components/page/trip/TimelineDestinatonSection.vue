@@ -21,6 +21,7 @@
       :vehicle="item.vehicle"
       :transportation_cost_estimate="item.transportation_cost_estimate"
       :isViewOnly="isViewOnly"
+      :isLastItem="items.length === index + 1"
       @click="openDetail(item)"
       @edit="openEdit(item)"
       @delete="requestDelete(item.uuid)"

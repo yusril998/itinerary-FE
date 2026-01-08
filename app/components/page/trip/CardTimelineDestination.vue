@@ -1,34 +1,4 @@
 <template>
-  <div class="flex items-center gap-4" v-if="order !== 0">
-    <div
-      class="py-4 border-l ml-8 pl-4 border-dashed border-gray-300 text-inverse-surface text-sm"
-    >
-      {{ distanceKm }} KM
-    </div>
-    <div class="flex items-center gap-2" v-if="vehicle !== '-'">
-      <UiIcon
-        :icon="Car01Icon"
-        size="20"
-        v-if="vehicle === 'mobil' || vehicle === 'car'"
-      />
-      <UiIcon
-        :icon="Motorbike01Icon"
-        size="20"
-        v-if="vehicle === 'motor' || vehicle === 'motorbike'"
-      />
-      <div class="text-base font-medium capitalize">{{ vehicle }}</div>
-    </div>
-    <span v-if="transportation_cost_estimate !== '0'">-</span>
-    <div
-      class="flex items-center gap-2"
-      v-if="transportation_cost_estimate !== '0'"
-    >
-      <UiIcon :icon="Money02Icon" size="20" />
-      <div class="text-base font-medium capitalize">
-        {{ formatNumber(transportation_cost_estimate) }}
-      </div>
-    </div>
-  </div>
   <div
     v-if="type === 'hotel'"
     class="p-5 w-full border rounded-3xl border-outline flex items-center justify-between"
@@ -172,6 +142,36 @@
       </div>
     </div>
   </div>
+  <div class="flex items-center gap-4" v-if="!isLastItem">
+    <div
+      class="py-4 border-l ml-8 pl-4 border-dashed border-gray-300 text-inverse-surface text-sm"
+    >
+      {{ distanceKm }} KM
+    </div>
+    <div class="flex items-center gap-2" v-if="vehicle !== '-'">
+      <UiIcon
+        :icon="Car01Icon"
+        size="20"
+        v-if="vehicle === 'mobil' || vehicle === 'car'"
+      />
+      <UiIcon
+        :icon="Motorbike01Icon"
+        size="20"
+        v-if="vehicle === 'motor' || vehicle === 'motorbike'"
+      />
+      <div class="text-base font-medium capitalize">{{ vehicle }}</div>
+    </div>
+    <span v-if="transportation_cost_estimate !== '0'">-</span>
+    <div
+      class="flex items-center gap-2"
+      v-if="transportation_cost_estimate !== '0'"
+    >
+      <UiIcon :icon="Money02Icon" size="20" />
+      <div class="text-base font-medium capitalize">
+        {{ formatNumber(transportation_cost_estimate) }}
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup>
@@ -208,6 +208,7 @@ const props = defineProps({
   vehicle: { type: String, default: "" },
   transportation_cost_estimate: { type: Number, default: "" },
   isViewOnly: { type: Boolean, default: false },
+  isLastItem: { type: Boolean, default: false },
 });
 
 const resolvedThumbnail = ref("");

@@ -5,7 +5,7 @@
   >
     <!-- Backdrop -->
     <!-- <div
-      class="absolute inset-0 bg-black/20 pointer-events-auto"
+      class="absolute inset-0 pointer-events-auto"
       @click="handleClose"
     ></div> -->
 
