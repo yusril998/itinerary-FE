@@ -74,6 +74,7 @@
         v-if="filteredItems.length"
         :items="filteredItems"
         :trip="trip.value"
+        @open-direction="handleOpenDirection"
       />
       <p v-else class="text-on-surface-variant text-center mt-5">
         No items found for this category.
@@ -85,6 +86,7 @@
       :class="isMapExpanded ? 'w-[100vw]' : 'w-[42vw]'"
     >
       <Map
+        ref="mapRef"
         :locations="mapLocations"
         :expanded="isMapExpanded"
         @expand="isMapExpanded = true"
@@ -133,6 +135,7 @@ const { getItineraryById, updateItinerary, itinerary } = useItinerary();
 const toastStore = useToastStore();
 const router = useRouter();
 const route = useRoute();
+const mapRef = ref(null);
 
 watch(
   trip,
@@ -162,6 +165,17 @@ watch(active, (newIndex) => {
     itineraryActiveTab.value = trip.value.days[0].date;
   }
 });
+
+const handleOpenDirection = (item) => {
+  const index = mapLocations.value.findIndex(
+    (loc) => loc.lat === item.lat && loc.lon === item.lon
+  );
+
+  if (index !== -1) {
+    isMapExpanded.value = true;
+    mapRef.value?.openRouteByIndex(index);
+  }
+};
 
 const formatDateRange = (start, end) => {
   const startDate = new Date(start);

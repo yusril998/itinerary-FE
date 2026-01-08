@@ -40,6 +40,26 @@ const categoryIcons = {
   Attraction: "/markers/attraction-marker.png",
 };
 
+const openRouteByIndex = (index) => {
+  if (!props.locations.length) return;
+
+  let from, to;
+  if (index === props.locations.length - 1) {
+    from = props.locations[index - 1];
+    to = props.locations[index];
+  } else {
+    from = props.locations[index];
+    to = props.locations[index + 1];
+  }
+
+  emit("expand");
+  drawSingleRoute(from, to);
+};
+
+defineExpose({
+  openRouteByIndex,
+});
+
 const getCategoryIcon = (category) => {
   const iconUrl = categoryIcons[category] || "/markers/default.png";
   return L.icon({

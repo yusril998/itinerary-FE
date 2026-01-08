@@ -125,7 +125,7 @@
               :href="googleMapsUrl"
               target="_blank"
               class="flex gap-2"
-              @click.stop
+              @click.stop.prevent="$emit('direction')"
             >
               <UiIcon :icon="MapsIcon" size="20" />
               <span>Direction</span>
@@ -212,7 +212,7 @@ const props = defineProps({
 
 const resolvedThumbnail = ref("");
 const isLoadingImage = ref(true);
-const emit = defineEmits(["click", "edit", "delete"]);
+const emit = defineEmits(["click", "edit", "delete", "direction"]);
 
 watchEffect(async () => {
   if (props.photo && props.photo !== "") {

@@ -24,6 +24,7 @@
       @click="openDetail(item)"
       @edit="openEdit(item)"
       @delete="requestDelete(item.uuid)"
+      @direction="openDirection(item)"
       class="cursor-pointer"
     />
 
@@ -70,6 +71,12 @@ import ModalEditItem from "@/components/page/trip/ModalEditItem.vue";
 import { useToastStore } from "~/stores/toast";
 
 const itinerarySelectedId = useState("itinerarySelectedId");
+
+const emit = defineEmits(["open-direction"]);
+
+const openDirection = (item) => {
+  emit("open-direction", item);
+};
 
 const props = defineProps({
   items: {
