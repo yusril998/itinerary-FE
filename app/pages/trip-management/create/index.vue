@@ -51,7 +51,7 @@
       </div>
 
       <div class="w-full h-40 md:hidden inline">
-        <Map :locations="locations" />
+        <Map :locations="mapLocations" :expanded="isMapExpanded" />
       </div>
 
       <div class="md:flex items-center justify-between mb-5">
@@ -101,6 +101,7 @@
         v-if="filteredItems.length"
         :items="filteredItems"
         :trip="trip"
+        @open-direction="handleOpenDirection"
       />
       <p v-else class="text-on-surface-variant text-center mt-5">
         No items found for this category.
@@ -123,8 +124,17 @@
       @add-itinerary="handleAddItinerary"
     />
 
-    <div class="fixed top-[86px] h-fit right-0 hidden md:inline">
-      <Map :locations="locations" />
+    <div
+      class="fixed top-[86px] right-0 transition-all duration-300 ease-in-out"
+      :class="isMapExpanded ? 'w-[100vw]' : 'w-[42vw]'"
+    >
+      <Map
+        ref="mapRef"
+        :locations="mapLocations"
+        :expanded="isMapExpanded"
+        @expand="isMapExpanded = true"
+        @collapse="isMapExpanded = false"
+      />
     </div>
 
     <PageTripModalGenerateItinerary
@@ -182,7 +192,6 @@ const activeCategory = ref("Itinerary");
 const { saveItinerary, loading, isSuccess } = useItinerary();
 const router = useRouter();
 const toastStore = useToastStore();
-const locations = ref([]);
 const isSubmitting = ref(false);
 const openModalGenerate = ref(false);
 const isGenerateDone = ref(false);
@@ -194,6 +203,24 @@ const showActionMenu = ref(false);
 const actionMenuRef = ref(null);
 const actionTriggerRef = ref(null);
 const openBudgetTightModal = ref(false);
+const isMapExpanded = ref(false);
+const mapRef = ref(null);
+
+const mapLocations = computed(() => {
+  if (!trip.value?.days?.length) return [];
+
+  return trip.value.days.flatMap((day) =>
+    (day.items || [])
+      .filter((item) => item.lat && item.lon)
+      .map((item) => ({
+        title: item.title,
+        lat: Number(item.lat),
+        lon: Number(item.lon),
+        address: item.address,
+        category: item.category,
+      }))
+  );
+});
 
 watch(
   trip,
@@ -211,6 +238,19 @@ watch(active, (newIndex) => {
     itineraryActiveTab.value = selectedDate?.split("T")[0];
   }
 });
+
+const handleOpenDirection = (item) => {
+  const index = mapLocations.value.findIndex(
+    (loc) =>
+      Number(loc.lat) === Number(item.lat) &&
+      Number(loc.lon) === Number(item.lon)
+  );
+
+  if (index !== -1) {
+    isMapExpanded.value = true;
+    mapRef.value?.openRouteByIndex(index);
+  }
+};
 
 const handleSave = async () => {
   await saveItinerary();
@@ -335,16 +375,6 @@ onMounted(() => {
     tabs.value = trip.value.days.map((d) => ({ label: d.day }));
     const defaultDate = trip.value.days[0].date;
     itineraryActiveTab.value = defaultDate;
-
-    locations.value = trip.value.days.flatMap((day) =>
-      day.items.map((item) => ({
-        title: item.title,
-        lat: item.lat,
-        lon: item.lon,
-        address: item.address,
-        category: item.category,
-      }))
-    );
   }
 });
 

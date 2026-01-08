@@ -213,6 +213,8 @@ const isMobile = ref(false);
 const showPrivacyPolicy = ref(false);
 const showTermsOfService = ref(false);
 
+const backLinkMeta = computed(() => route.meta?.backLink);
+
 const props = defineProps({
   isShowLogo: {
     type: Boolean,
@@ -239,7 +241,25 @@ const backLink = computed(() => {
 });
 
 function goBack() {
-  router.back();
+  const meta = backLinkMeta.value;
+
+  if (typeof meta === "function") {
+    meta();
+    return;
+  }
+
+  if (typeof meta === "string") {
+    router.push(meta);
+    return;
+  }
+
+  if (meta === true) {
+    if (window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/");
+    }
+  }
 }
 
 function logout() {

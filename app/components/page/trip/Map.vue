@@ -70,21 +70,6 @@ const getCategoryIcon = (category) => {
   });
 };
 
-function getDistance(from, to) {
-  const R = 6371000; // meter
-  const toRad = (deg) => (deg * Math.PI) / 180;
-  const lat1 = toRad(from.lat);
-  const lat2 = toRad(to.lat);
-  const deltaLat = toRad(to.lat - from.lat);
-  const deltaLon = toRad(to.lon - from.lon);
-
-  const a =
-    Math.sin(deltaLat / 2) ** 2 +
-    Math.cos(lat1) * Math.cos(lat2) * Math.sin(deltaLon / 2) ** 2;
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c;
-}
-
 const drawSingleRoute = async (from, to) => {
   if (!map || !L) return;
 
@@ -119,13 +104,13 @@ const drawSingleRoute = async (from, to) => {
       if (!route) return;
 
       const steps = route.instructions.map((ins) => ins.text);
-      const distance = route.summary.totalDistance; // meter
+      const distance = route.summary.totalDistance;
       const distanceKm = distance / 1000;
 
       const modes = ["car", "motor", "walk"];
       const dataByMode = {};
       modes.forEach((mode) => {
-        const speed = mode === "car" ? 50 : mode === "motor" ? 40 : 5; // km/h
+        const speed = mode === "car" ? 50 : mode === "motor" ? 40 : 5;
         const timeInSeconds = (distanceKm / speed) * 3600;
         const price =
           mode === "car"
@@ -144,25 +129,32 @@ const drawSingleRoute = async (from, to) => {
 
       selectedRouteData.value = { from, to, modes, dataByMode };
 
-      // Tampilkan route default di map
       routingControl = L.Routing.control({
         waypoints: [L.latLng(from.lat, from.lon), L.latLng(to.lat, to.lon)],
         router,
         addWaypoints: false,
         draggableWaypoints: false,
-        fitSelectedRoutes: true,
+        fitSelectedRoutes: false,
         show: false,
         createMarker: () => null,
         routeLine: (route) => {
-          const line = L.Routing.line(route, {
+          return L.Routing.line(route, {
             styles: [{ color: "#36aef7", weight: 7, opacity: 0.9 }],
           });
-          line.on("click", () => console.log("Route clicked:", route.summary));
-          return line;
         },
       }).addTo(map);
 
-      // hapus control sementara
+      const bounds = L.latLngBounds([
+        [from.lat, from.lon],
+        [to.lat, to.lon],
+      ]);
+
+      map.fitBounds(bounds, {
+        paddingTopLeft: [300, 50],
+        paddingBottomRight: [100, 50],
+        animate: true,
+      });
+
       try {
         map.removeControl(control);
       } catch {}
@@ -176,37 +168,6 @@ const drawSingleRoute = async (from, to) => {
   } catch (err) {
     console.error("Error mengambil rute OSRM:", err);
   }
-};
-
-const drawFullRoute = () => {
-  if (!map || !L || props.locations.length < 2) return;
-  if (routingControl) {
-    try {
-      map.removeControl(routingControl);
-    } catch {}
-    routingControl = null;
-  }
-
-  const waypoints = props.locations.map((loc) => L.latLng(loc.lat, loc.lon));
-
-  routingControl = L.Routing.control({
-    waypoints,
-    router: L.Routing.osrmv1({
-      serviceUrl: "https://router.project-osrm.org/route/v1",
-    }),
-    addWaypoints: false,
-    draggableWaypoints: false,
-    fitSelectedRoutes: true,
-    show: false,
-    createMarker: () => null,
-    routeLine: (route) => {
-      const line = L.Routing.line(route, {
-        styles: [{ color: "#36aef7", weight: 7, opacity: 0.9 }],
-      });
-      line.on("click", () => console.log("Route clicked:", route.summary));
-      return line;
-    },
-  }).addTo(map);
 };
 
 const handleDestinationClick = (index) => {
@@ -244,7 +205,6 @@ const renderMarkers = () => {
       .addTo(map)
       .bindPopup(`<strong>${loc.title}</strong>`);
 
-    marker.on("click", () => handleDestinationClick(index));
     markers.push(marker);
     bounds.push([loc.lat, loc.lon]);
   });
@@ -280,7 +240,6 @@ onMounted(async () => {
   }
 
   renderMarkers();
-  drawFullRoute();
 });
 
 onBeforeUnmount(() => {
@@ -293,7 +252,6 @@ watch(
   () => props.locations,
   () => {
     renderMarkers();
-    drawFullRoute();
   },
   { deep: true }
 );

@@ -167,14 +167,7 @@ watch(active, (newIndex) => {
 });
 
 const handleOpenDirection = (item) => {
-  const index = mapLocations.value.findIndex(
-    (loc) => loc.lat === item.lat && loc.lon === item.lon
-  );
-
-  if (index !== -1) {
-    isMapExpanded.value = true;
-    mapRef.value?.openRouteByIndex(index);
-  }
+  router.push(`/trip-management/direction/${item.uuid}`);
 };
 
 const formatDateRange = (start, end) => {
