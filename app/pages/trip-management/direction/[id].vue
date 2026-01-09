@@ -196,8 +196,8 @@ const openInGoogleMaps = () => {
             >
               <UiIcon
                 :icon="getStepIcon(step)"
-                size="18"
-                class="text-primary mt-1"
+                size="24"
+                class="text-primary mt-1 flex-none"
               />
               <div class="flex-grow text-base">
                 <span class="font-medium">{{ step.instruction }}</span>
