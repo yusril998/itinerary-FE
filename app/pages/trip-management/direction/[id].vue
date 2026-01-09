@@ -106,7 +106,7 @@ const openInGoogleMaps = () => {
   <section class="gap-7 relative">
     <div class="fixed inset-0 z-1 flex justify-start pointer-events-none">
       <div
-        class="relative bg-white w-[400px] max-w-[90%] h-full p-4 border-l border-outline flex flex-col transform transition-transform duration-300 ease-in-out mt-[86px] pointer-events-auto ml-[var(--sidebar-width)] transition-[margin] duration-300 no-scrollbar overflow-y-auto z-0 pb-32"
+        class="relative bg-white w-[400px] max-w-[90%] h-full py-4 px-7 border-l border-outline flex flex-col transform transition-transform duration-300 ease-in-out mt-[86px] pointer-events-auto ml-[var(--sidebar-width)] transition-[margin] duration-300 no-scrollbar overflow-y-auto z-0 pb-32"
       >
         <div class="bg-white p-5 rounded-xl border border-outline h-fit">
           <h2 class="text-base font-semibold mb-4 flex gap-3">
@@ -120,7 +120,7 @@ const openInGoogleMaps = () => {
                 class="w-4 h-4 rounded-full border-2 border-primary mt-3 ml-1"
               />
               <div
-                class="border-r-2 border-primary border-dashed h-7 my-2 w-3"
+                class="border-r-2 border-surface border-dashed h-7 my-2 w-3"
               />
               <UiIcon :icon="Location01Icon" size="22" class="text-primary" />
             </div>
@@ -150,7 +150,7 @@ const openInGoogleMaps = () => {
                     : RunningShoesIcon
                 "
                 class="text-primary"
-                size="20"
+                size="22"
               />
               By {{ selectedMode }}
             </p>
