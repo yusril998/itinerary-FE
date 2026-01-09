@@ -11,7 +11,7 @@
     <div>
       <div class="mb-5 hidden md:flex items-center justify-start mt-1">
         <button
-          class="py-3 px-4 rounded-full border text-sm transition bg-black text-white"
+          class="py-3 px-4 rounded-full border border-on-surface text-sm transition flex gap-2 font-semibold"
           @click="handleUpdate"
           :class="
             !isChanged || loading
@@ -20,7 +20,13 @@
           "
           :disabled="!isChanged || loading"
         >
-          {{ loading ? "Updating..." : "Update Itinerary" }}
+          <UiIcon
+            :icon="Edit02Icon"
+            size="20"
+            class="text-on-surface-variant"
+            @click="handleUpdate"
+          />
+          {{ loading ? "Saving..." : "Edit Itinerary" }}
         </button>
       </div>
 
@@ -115,6 +121,7 @@ import {
   Money02Icon,
   LocationUser02Icon,
   PencilEdit02Icon,
+  Edit02Icon,
 } from "@hugeicons/core-free-icons";
 
 definePageMeta({

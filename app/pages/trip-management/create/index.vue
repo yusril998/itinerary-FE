@@ -82,7 +82,10 @@
                 size="24"
                 class="text-on-surface-variant"
               />
-              Rp{{ formatNumber(trip.suggest_budget) }}
+              <span v-if="trip.suggest_budget">{{
+                formatNumber(trip.suggest_budget)
+              }}</span>
+              <span v-else>{{ formatNumber(trip.budget) }}</span>
             </span>
           </div>
         </div>
@@ -240,16 +243,7 @@ watch(active, (newIndex) => {
 });
 
 const handleOpenDirection = (item) => {
-  const index = mapLocations.value.findIndex(
-    (loc) =>
-      Number(loc.lat) === Number(item.lat) &&
-      Number(loc.lon) === Number(item.lon)
-  );
-
-  if (index !== -1) {
-    isMapExpanded.value = true;
-    mapRef.value?.openRouteByIndex(index);
-  }
+  router.push(`/trip-management/direction/${item.uuid}`);
 };
 
 const handleSave = async () => {
