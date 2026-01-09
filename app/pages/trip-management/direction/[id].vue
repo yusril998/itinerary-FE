@@ -74,7 +74,7 @@ const readyMap = computed(() => {
 });
 
 const getStepIcon = (step) => {
-  const t = step.toLowerCase();
+  const t = step.instruction.toLowerCase();
   if (t.includes("u-turn")) return RefreshFreeIcons;
   if (t.includes("left")) return ArrowMoveUpLeftFreeIcons;
   if (t.includes("right")) return ArrowMoveUpRightFreeIcons;
@@ -187,7 +187,7 @@ const openInGoogleMaps = () => {
         </div>
 
         <div v-if="ready" class="mt-5">
-          <h3 class="font-semibold mb-3">Route Overview</h3>
+          <h3 class="font-semibold mb-3 text-lg">Route Overview</h3>
           <ol class="list-decimal list-inside space-y-3 text-sm">
             <li
               v-for="(step, i) in routeData.dataByMode[selectedMode].steps"
@@ -197,10 +197,17 @@ const openInGoogleMaps = () => {
               <UiIcon
                 :icon="getStepIcon(step)"
                 size="18"
-                class="text-primary"
+                class="text-primary mt-1"
               />
-              <div class="border-b border-gray-100 flex-grow pb-3">
-                {{ step }}
+              <div class="flex-grow text-base">
+                <span class="font-medium">{{ step.instruction }}</span>
+
+                <div class="flex w-full gap-2 items-center">
+                  <div class="text-inverse-surface text-sm flex-none">
+                    {{ step.distance }}m
+                  </div>
+                  <div class="border-b border-gray-200 flex-grow mt-1"></div>
+                </div>
               </div>
             </li>
           </ol>
