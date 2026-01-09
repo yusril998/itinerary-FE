@@ -112,7 +112,12 @@ const buildRoute = async (mode) => {
     const route = e.routes?.[0];
     if (!route) return;
 
-    const steps = route.instructions.map((i) => i.text);
+    // const steps = route.instructions.map((i) => i.text);
+    const steps = route.instructions.map((step) => ({
+      instruction: step.text,
+      distance: step.distance,
+    }));
+    console.log(steps);
     const distance = route.summary.totalDistance;
     const totalTime = route.summary.totalTime;
     const modes = ["car", "motor", "walk"];
