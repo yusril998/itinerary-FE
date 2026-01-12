@@ -23,7 +23,7 @@
 
     <button
       @click.stop="handleDelete"
-      class="absolute cursor-pointer top-3 right-3 bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+      class="absolute cursor-pointer top-3 right-3 bg-white text-danger text-xs p-2 rounded-[10px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
     >
       <UiIcon :icon="Delete01Icon" size="20" />
     </button>
