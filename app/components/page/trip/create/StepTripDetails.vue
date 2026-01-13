@@ -50,7 +50,7 @@
         :error="errors.startDate"
       />
 
-      <div class="hidden md:flex items-center justify-center self-center mt-1">
+      <div class="hidden md:flex items-center justify-center self-center mt-6">
         <UiIcon
           :icon="ArrowRight02Icon"
           size="24"
