@@ -73,11 +73,15 @@
     @confirm-close="confirmClose"
     @cancel-close="cancelClose"
   />
+
+  <PageTripCreateModalDurationWarning
+    v-model="showDurationWarning"
+    @confirm="handleCloseWarning"
+  />
 </template>
 
 <script setup>
 import { ref, watch } from "vue";
-import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { useToastStore } from "~/stores/toast";
 import { computed } from "vue";
 import {
@@ -129,6 +133,8 @@ const vibeOptions = ref(vibeOptionsData);
 const selectedVibes = ref([]);
 const firstOpen = ref(true);
 const initialBudget = ref("");
+const showDurationWarning = ref(false);
+
 const {
   filteredCities,
   filteredCitiesDest,
@@ -192,6 +198,24 @@ watch(stepTab, (val) => {
     initialBudget.value = budget.value;
   }
 });
+
+const tripDuration = computed(() => {
+  if (!startDate.value || !endDate.value) return 0;
+  const start = new Date(startDate.value);
+  const end = new Date(endDate.value);
+  const diffTime = Math.abs(end - start);
+  return Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+});
+
+watch(tripDuration, (newDuration) => {
+  if (newDuration > 7) {
+    showDurationWarning.value = true;
+  }
+});
+
+const handleCloseWarning = () => {
+  showDurationWarning.value = false;
+};
 
 const handleSearchStartingPoints = ({ query, country, lat, lon }) => {
   filterStartingPoints({ query, country, lat, lon });
@@ -348,7 +372,10 @@ const validateStep = (step) => {
 };
 
 const handleNext = () => {
-  if (!validateStep(stepTab.value)) {
+  if (!validateStep(stepTab.value)) return;
+
+  if (stepTab.value === 2 && tripDuration.value > 7) {
+    showDurationWarning.value = true;
     return;
   }
 

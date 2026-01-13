@@ -21,8 +21,8 @@
         <NuxtImg
           src="/icons/warning.svg"
           alt="Warning"
-          width="48"
-          height="48"
+          width="60"
+          height="60"
           loading="lazy"
         />
       </div>

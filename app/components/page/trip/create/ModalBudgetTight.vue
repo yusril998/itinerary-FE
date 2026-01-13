@@ -13,8 +13,8 @@
         <NuxtImg
           src="/icons/limit-budget.svg"
           alt="Limit budget"
-          width="48"
-          height="48"
+          width="60"
+          height="60"
           loading="lazy"
         />
       </div>

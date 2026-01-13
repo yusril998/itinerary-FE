@@ -13,19 +13,19 @@
         v-if="showActionMenu"
         class="mt-2 w-36 bg-white shadow-lg rounded-xl shadow-mobile overflow-hidden animate-fadeIn z-50 absolute right-0 text-sm"
       >
-        <button
+        <UiButton
           class="w-full text-left px-4 py-3 hover:bg-gray-100 text-sm flex items-center gap-2"
           @click="handleRegenerate"
         >
           Regenerate
-        </button>
+        </UiButton>
 
-        <button
+        <UiButton
           class="w-full text-left px-4 py-3 hover:bg-gray-100 text-sm flex items-center gap-2"
           @click="handleSave"
         >
           Save Itinerary
-        </button>
+        </UiButton>
       </div>
     </div>
     <div>

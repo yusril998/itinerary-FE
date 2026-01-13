@@ -11,7 +11,7 @@
 
     <!-- Modal Content -->
     <div
-      class="relative bg-white rounded-xl shadow-lg"
+      class="relative bg-white rounded-[24px] shadow-lg"
       :class="widthClass"
       :data-aos="animation"
       role="dialog"
