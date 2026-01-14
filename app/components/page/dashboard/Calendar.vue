@@ -191,12 +191,6 @@ function setPanelTo(d) {
   yearBase.value = Math.floor(currentYear.value / 12) * 12;
 }
 
-function toggle() {
-  if (props.disabled) return;
-  open.value = !open.value;
-  mode.value = "date";
-}
-
 function selectDate(day) {
   const dt = new Date(currentYear.value, currentMonth.value, day);
   const key = dt.toLocaleDateString("en-CA");
@@ -257,13 +251,6 @@ function pickMonth(i) {
 function pickYear(y) {
   currentYear.value = y;
   mode.value = "date";
-}
-
-function setToday() {
-  const dt = new Date();
-  selected.value = dt;
-  emit("update:modelValue", dt);
-  setPanelTo(dt);
 }
 
 function onClickOutside(e) {

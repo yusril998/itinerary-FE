@@ -93,14 +93,15 @@ function parseLocalDate(str) {
 }
 
 async function onCalendarSelect(payload) {
-  const uuids = payload.uuids;
+  if (!payload || !Array.isArray(payload.uuids)) return;
 
-  if (!uuids || uuids.length === 0) return;
+  const uuid = payload.uuids[0];
+  if (!uuid) return;
 
-  const uuid = uuids[0];
-  const trip = upcomingTrips.value.find((t) => t.uuid === uuid);
+  const detail = await getItineraryById(uuid);
+  if (!detail) return;
 
-  selectedTrip.value = trip;
+  selectedTrip.value = detail;
   showDetailModal.value = true;
 }
 </script>

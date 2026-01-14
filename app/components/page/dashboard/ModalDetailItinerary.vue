@@ -79,11 +79,8 @@
 
 <script setup>
 import { ref, watch } from "vue";
-import { useItinerary } from "@/composables/useItinerary";
 import TimelineDestinatonSection from "../trip/TimelineDestinatonSection.vue";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
-
-const { getItineraryById, itinerary } = useItinerary();
 
 const active = ref(0);
 const tabs = ref([]);
