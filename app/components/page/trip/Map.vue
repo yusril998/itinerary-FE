@@ -203,7 +203,7 @@ const renderMarkers = () => {
       icon: getCategoryIcon(loc.category),
     })
       .addTo(map)
-      .bindPopup(`<strong>${loc.title}</strong>`);
+      .bindPopup(`<strong>${loc.title}</strong><br>${loc.address || ""}`);
 
     markers.push(marker);
     bounds.push([loc.lat, loc.lon]);

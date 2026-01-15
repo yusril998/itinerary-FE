@@ -36,18 +36,18 @@
           :icon="SparklesIcon"
           :icon-position="'left'"
           text="Regenerate"
-          customClass="w-40"
+          customClass="w-40 !text-sm"
           @click="handleRegenerate"
         />
-        <span
-          :class="[
-            'py-3 px-4 rounded-full border text-sm cursor-pointer transition bg-primary text-white border-primary flex gap-2 items-center',
-          ]"
+        <UiButton
+          :loading="loading"
+          button-type="primary"
+          :icon="Bookmark01Icon"
+          :icon-position="'left'"
+          text="Save Itinerary"
+          customClass="!text-sm"
           @click="handleSave"
-        >
-          <UiIcon :icon="Bookmark01Icon" size="20" class="text-white" />
-          {{ loading ? "Saving..." : "Save Itinerary" }}
-        </span>
+        />
       </div>
 
       <div class="w-full h-40 md:hidden inline">

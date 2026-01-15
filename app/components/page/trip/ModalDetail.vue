@@ -2,15 +2,15 @@
   <transition name="drawer-slide">
     <div
       v-if="show"
-      class="fixed inset-0 z-50 flex justify-end"
+      class="fixed inset-0 z-60 flex justify-end"
       @click.self="close"
     >
-      <button
+      <!-- <button
         class="text-black hover:text-gray-600 w-10 h-10 bg-white mt-5 mr-5 font-bold rounded-full cursor-pointer hidden md:inline"
         @click="close"
       >
         ✕
-      </button>
+      </button> -->
       <div
         class="bg-white w-full md:w-[43vw] h-full sm:h-auto p-5 md:p-6 sm:p-8 shadow-lg relative overflow-y-auto md:rounded-l-[20px]"
       >
@@ -25,7 +25,7 @@
           <div class="flex mb-8">
             <div class="flex-grow flex gap-3 items-center">
               <div
-                class="flex-grow text-base md:text-2xl font-semibold items-center flex gap-3"
+                class="flex-grow text-base md:text-2xl font-semibold items-center flex gap-3 cursor-pointer"
               >
                 <UiIcon
                   :icon="ArrowLeft01Icon"
