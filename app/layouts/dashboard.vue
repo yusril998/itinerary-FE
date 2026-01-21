@@ -1,5 +1,7 @@
 <template>
-  <div class="h-screen bg-surface-tint flex flex-col md:flex-row">
+  <div
+    class="h-screen bg-surface-tint flex flex-col md:flex-row hide-scrollbar"
+  >
     <div class="hidden md:flex md:flex-col">
       <LazyLayoutSidebar />
     </div>
