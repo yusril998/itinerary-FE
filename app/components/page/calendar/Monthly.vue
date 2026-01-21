@@ -2,15 +2,48 @@
 import { ref, computed } from "vue";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { tripColors } from "@/datas/tripColors";
+import { useCalendar } from "@/composables/useCalendar";
+import { onMounted, watch } from "vue";
+
+const { calendarItems, getCalendarWidgetData, loading } = useCalendar();
 
 const currentMonth = ref(new Date());
 const selectedDate = ref(null);
+const showModal = ref(false);
+const modalDate = ref(null);
 
-const props = defineProps({
-  itineraries: {
-    type: Array,
-    default: () => [],
-  },
+const modalTrips = computed(() => {
+  if (!modalDate.value) return [];
+  return itineraryByDate.value[modalDate.value] || [];
+});
+
+const getMonthRange = (date) => {
+  const year = date.getFullYear();
+  const month = date.getMonth();
+
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+
+  return {
+    start: formatLocalDate(firstDay),
+    end: formatLocalDate(lastDay),
+  };
+};
+
+const fetchMonthlyCalendar = () => {
+  const month = formatMonth(currentMonth.value);
+
+  getCalendarWidgetData({
+    type: "monthly",
+    start_date: month,
+    end_date: month,
+  });
+};
+
+onMounted(fetchMonthlyCalendar);
+
+watch(currentMonth, () => {
+  fetchMonthlyCalendar();
 });
 
 const selectDate = (date) => {
@@ -48,13 +81,9 @@ const parseLocalDate = (dateStr) => {
 const itineraryByDate = computed(() => {
   const map = {};
 
-  props.itineraries.forEach((it) => {
-    const dates = expandItineraryDates(it);
-
-    dates.forEach((date) => {
-      if (!map[date]) map[date] = [];
-      map[date].push(it);
-    });
+  calendarItems.value.forEach((it) => {
+    if (!map[it.day_date]) map[it.day_date] = [];
+    map[it.day_date].push(it);
   });
 
   return map;
@@ -67,6 +96,12 @@ const isToday = (date) => {
     date.getMonth() === today.getMonth() &&
     date.getFullYear() === today.getFullYear()
   );
+};
+
+const formatMonth = (date) => {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  return `${y}-${m}`;
 };
 
 const expandItineraryDates = (itinerary) => {
@@ -131,9 +166,23 @@ const goNextMonth = () => {
 };
 
 const onSeeAllActivities = (date) => {
+  console.log(date);
   const key = formatLocalDate(date);
-  const trips = itineraryByDate.value[key] || [];
+  modalDate.value = key;
+  showModal.value = true;
 };
+
+const formattedModalTitle = computed(() => {
+  if (!modalDate.value) return "";
+
+  const date = new Date(modalDate.value);
+  return date.toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+});
 </script>
 
 <template>
@@ -184,7 +233,7 @@ const onSeeAllActivities = (date) => {
         >
           <div
             class="absolute inset-0 bottom-0 p-0 md:p-2 h-full items-center md:items-end text-sm font-medium flex flex-col gap-0.5 cursor-pointer justify-center md:justify-end"
-            @click="selectDate(d.date)"
+            @click.stop="onSeeAllActivities(d.date)"
           >
             <div
               :class="[
@@ -224,13 +273,13 @@ const onSeeAllActivities = (date) => {
                 getItineraryColor(it.uuid).border,
               ]"
             >
-              {{ it.trip_name }}
+              {{ it.title }}
             </div>
 
             <button
               v-if="(itineraryByDate[formatLocalDate(d.date)] || []).length > 3"
-              class="text-xs px-3 py-2 rounded-lg truncate font-medium border border-outline w-full text-inverse-surface text-left cursor-pointer hidden md:inline"
-              @click="onSeeAllActivities(d.date)"
+              class="text-xs px-3 py-2 rounded-lg truncate font-medium border border-outline w-full text-inverse-surface text-left cursor-pointer hidden md:inline relative z-10"
+              @click.stop="onSeeAllActivities(d.date)"
             >
               See all activities
             </button>
@@ -252,10 +301,46 @@ const onSeeAllActivities = (date) => {
           class="p-3 rounded text-xs font-medium"
           :class="[getItineraryColor(it.uuid).borderTop]"
         >
-          {{ it.trip_name }}
-          <div class="text-on-surface-variant text-xs mt-1">09:00 - 11:00</div>
+          {{ it.title }}
+          <div class="text-on-surface-variant text-xs mt-1">{{ it.time }}</div>
         </div>
       </div>
     </div>
   </div>
+
+  <UiModal
+    v-model="showModal"
+    :title="formattedModalTitle"
+    :drawer="true"
+    :is-footer="false"
+    width-class="max-w-xl"
+  >
+    <div
+      class="px-6 pb-6 space-y-3 max-h-[70vh] overflow-y-auto hide-scrollbar"
+    >
+      <div
+        v-for="it in modalTrips"
+        :key="it.uuid"
+        class="border border-outline rounded-lg"
+      >
+        <div
+          class="p-3 text-sm font-medium rounded-t-lg"
+          :class="[getItineraryColor(it.uuid).borderTop]"
+        >
+          {{ it.title }}
+        </div>
+
+        <div class="px-3 pb-3 text-xs text-on-surface-variant">
+          <div>{{ it.time }}</div>
+        </div>
+      </div>
+
+      <div
+        v-if="!modalTrips.length"
+        class="text-center text-sm text-on-surface-variant py-6"
+      >
+        No activities found
+      </div>
+    </div>
+  </UiModal>
 </template>

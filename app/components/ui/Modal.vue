@@ -1,7 +1,8 @@
 <template>
   <div
     v-if="isVisible"
-    class="fixed inset-0 z-50 flex items-center justify-center"
+    class="fixed inset-0 z-50 flex"
+    :class="isDrawerMode ? 'items-end' : 'items-center justify-center'"
   >
     <!-- Overlay blur -->
     <div
@@ -11,20 +12,33 @@
 
     <!-- Modal Content -->
     <div
-      class="relative bg-white rounded-[24px] shadow-lg"
-      :class="widthClass"
-      :data-aos="animation"
+      class="relative bg-white shadow-lg"
+      :class="[
+        widthClass,
+        isDrawerMode ? 'w-full rounded-t-[24px]' : 'rounded-[24px]',
+      ]"
+      :style="drawerStyle"
       role="dialog"
       aria-modal="true"
       :aria-label="title || 'Modal dialog'"
+      @touchstart="isDrawerMode && onTouchStart($event)"
+      @touchmove="isDrawerMode && onTouchMove($event)"
+      @touchend="isDrawerMode && onTouchEnd()"
     >
       <!-- Header -->
-      <div v-if="isHeader" class="flex justify-between items-center p-5">
+      <div
+        v-if="isHeader"
+        class="p-5"
+        :class="!isDrawerMode && 'flex justify-between items-center'"
+      >
+        <div v-if="isDrawerMode" class="flex justify-center pb-4 w-full">
+          <div class="w-12 h-1.5 rounded-full bg-outline mx-auto"></div>
+        </div>
         <h3 class="text-base md:text-2xl font-semibold text-on-surface">
           {{ title }}
         </h3>
         <button
-          v-if="showCloseButton"
+          v-if="showCloseButton && !isDrawerMode"
           class="text-[16px] p-2 rounded-full leading-none bg-surface-tint text-on-surface hover:text-primary cursor-pointer"
           @click="handleCloseModal"
           aria-label="Close dialog"
@@ -57,7 +71,7 @@
 </template>
 
 <script setup>
-import { watch, onMounted, onBeforeUnmount } from "vue";
+import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 
 const props = defineProps({
   showModal: {
@@ -97,9 +111,77 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
+  drawer: {
+    type: Boolean,
+    default: false,
+  },
+  drawerBreakpoint: {
+    type: Number,
+    default: 768,
+  },
 });
 
 const emit = defineEmits(["closeModal", "confirm", "update:modelValue"]);
+
+const isDragging = ref(false);
+const startY = ref(0);
+const translateY = ref(0);
+
+const isMobile = ref(false);
+
+const checkIsMobile = () => {
+  if (typeof window !== "undefined") {
+    isMobile.value = window.innerWidth < props.drawerBreakpoint;
+  }
+};
+
+onMounted(() => {
+  checkIsMobile();
+  window.addEventListener("resize", checkIsMobile);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("resize", checkIsMobile);
+});
+
+const onTouchStart = (e) => {
+  isDragging.value = true;
+  startY.value = e.touches[0].clientY;
+};
+
+const onTouchMove = (e) => {
+  if (!isDragging.value) return;
+
+  const currentY = e.touches[0].clientY;
+  const diff = currentY - startY.value;
+
+  if (diff > 0) {
+    translateY.value = diff;
+  }
+};
+
+const onTouchEnd = () => {
+  isDragging.value = false;
+
+  if (translateY.value > 120) {
+    handleCloseModal();
+  }
+
+  translateY.value = 0;
+};
+
+const isDrawerMode = computed(() => {
+  return props.drawer && isMobile.value;
+});
+
+const drawerStyle = computed(() => {
+  if (!isDrawerMode.value) return {};
+
+  return {
+    transform: `translateY(${translateY.value}px)`,
+    transition: isDragging.value ? "none" : "transform 0.25s ease",
+  };
+});
 
 const isVisible = computed(() => {
   return props.modelValue ?? props.showModal;

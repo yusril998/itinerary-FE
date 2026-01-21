@@ -5,8 +5,7 @@ import {
   ArrowLeft01Icon,
   ArrowRight01Icon,
 } from "@hugeicons/core-free-icons";
-
-const DEFAULT_ITINERARY_HOUR = 8;
+import { useCalendar } from "@/composables/useCalendar";
 
 const formatLocalDate = (date) => {
   const y = date.getFullYear();
@@ -36,41 +35,27 @@ const getWeekDates = (baseDate) => {
 
 const currentWeekDate = ref(new Date());
 const weekDates = ref(getWeekDates(currentWeekDate.value));
-const pad = (n) => String(n).padStart(2, "0");
 const now = ref({ hour: null, minute: null });
 const nowPosition = ref(0);
-const parseHour = (time) => {
-  return parseInt(time.split(":")[0]);
-};
+const { calendarItems, getCalendarWidgetData } = useCalendar();
 
 const HOUR_HEIGHT = 80;
 
-const props = defineProps({
-  itineraries: {
-    type: Array,
-    default: () => [],
-  },
-});
+const fetchWeeklyCalendar = () => {
+  const startDate = formatLocalDate(weekDates.value[0].full);
+  const endDate = formatLocalDate(weekDates.value[6].full);
 
-const randomTimeBetween = (minHour, maxHour) => {
-  const hour = Math.floor(Math.random() * (maxHour - minHour + 1)) + minHour;
-  return `${pad(hour)}:00`;
+  getCalendarWidgetData({
+    type: "weekly",
+    start_date: startDate,
+    end_date: endDate,
+  });
 };
 
-const normalizedItineraries = computed(() => {
-  return props.itineraries.map((it) => {
-    if (it.start_time && it.end_time) return it;
-
-    const startHour = Math.floor(Math.random() * 4) + 8;
-    const duration = Math.floor(Math.random() * 3) + 1;
-    const endHour = Math.min(startHour + duration, 12);
-
-    return {
-      ...it,
-      start_time: `${pad(startHour)}:00`,
-      end_time: `${pad(endHour)}:00`,
-    };
-  });
+onMounted(() => {
+  updateNowLine();
+  setInterval(updateNowLine, 60 * 1000);
+  fetchWeeklyCalendar();
 });
 
 const hours = Array.from({ length: 19 }, (_, i) => {
@@ -98,11 +83,6 @@ const updateNowLine = () => {
   nowPosition.value = (now.value.minute / 60) * 80;
 };
 
-onMounted(() => {
-  updateNowLine();
-  setInterval(updateNowLine, 60 * 1000);
-});
-
 const weekLabel = computed(() => {
   const start = weekDates.value[0].full;
   const end = weekDates.value[6].full;
@@ -117,29 +97,52 @@ const weekLabel = computed(() => {
   })}`;
 });
 
-const getItinerariesForCell = (date, hourLabel) => {
-  const targetDate = formatLocalDate(date);
+const parseTimeRange = (time) => {
+  const [start, end] = time.split("-");
+  const [sh, sm] = start.split(":").map(Number);
+  const [eh, em] = end.split(":").map(Number);
+
+  return {
+    startHour: sh,
+    startMinute: sm,
+    endHour: eh,
+    endMinute: em,
+    durationInMinutes: eh * 60 + em - (sh * 60 + sm),
+  };
+};
+
+const getEventStyle = (time) => {
+  const { durationInMinutes, startMinute } = parseTimeRange(time);
+
+  return {
+    minHeight: `${(durationInMinutes / 60) * HOUR_HEIGHT}px`,
+    marginTop: `${(startMinute / 60) * HOUR_HEIGHT}px`,
+  };
+};
+
+const getCalendarItemsForCell = (day, hourLabel) => {
+  const targetDate = formatLocalDate(day.full);
   const cellHour = parseInt(hourLabel.split(":")[0]);
 
-  return normalizedItineraries.value.filter((it) => {
-    const startHour = parseHour(it.start_time);
+  return calendarItems.value.filter((item) => {
+    if (item.day_date !== targetDate) return false;
 
-    return (
-      targetDate >= it.start_date &&
-      targetDate <= it.end_date &&
-      startHour === cellHour
-    );
+    const { startHour } = parseTimeRange(item.time);
+
+    return cellHour === startHour;
   });
 };
 
 const goPrevWeek = () => {
   currentWeekDate.value.setDate(currentWeekDate.value.getDate() - 7);
   weekDates.value = getWeekDates(currentWeekDate.value);
+  fetchWeeklyCalendar();
 };
 
 const goNextWeek = () => {
   currentWeekDate.value.setDate(currentWeekDate.value.getDate() + 7);
   weekDates.value = getWeekDates(currentWeekDate.value);
+  fetchWeeklyCalendar();
 };
 </script>
 
@@ -195,9 +198,9 @@ const goNextWeek = () => {
           <div
             v-for="(h, hi) in hours"
             :key="hi"
-            class="min-h-12 md:min-h-20 flex justify-center text-xs md:text-sm text-on-surface-variant md:text-on-surface items-end"
+            class="min-h-12 md:min-h-20 flex justify-center text-xs md:text-sm text-on-surface-variant md:text-on-surface items-start"
           >
-            <span class="mt-4 md:-mb-2">{{ h }}</span>
+            <span :class="hi > 0 && '-mt-2'">{{ h }}</span>
           </div>
         </div>
 
@@ -220,16 +223,17 @@ const goNextWeek = () => {
 
             <div class="space-y-1">
               <div
-                v-for="it in getItinerariesForCell(
-                  weekDates[indexHour % 7].full,
+                v-for="it in getCalendarItemsForCell(
+                  weekDates[indexHour % 7],
                   hours[Math.floor(indexHour / 7)]
                 )"
                 :key="it.uuid"
-                class="text-xs md:text-sm p-1 md:p-3 rounded bg-surface-tint md:mx-2 border-t-4 border-primary overflow-hidden text-ellipsis"
+                class="absolute left-0 right-0 text-xs md:text-sm p-2 rounded bg-surface-tint md:mx-2 border-t-4 border-primary z-10"
+                :style="getEventStyle(it.time)"
               >
-                <div class="font-semibold">{{ it.trip_name }}</div>
+                <div class="font-semibold">{{ it.title }}</div>
                 <div class="mt-1 text-on-surface-variant">
-                  {{ it.start_time }} - {{ it.end_time }}
+                  {{ it.time }}
                 </div>
               </div>
             </div>
