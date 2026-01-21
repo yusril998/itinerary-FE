@@ -115,7 +115,7 @@
         :icon="PlusSignIcon"
         :icon-position="'left'"
         text="Add itinerary"
-        customClass="w-auto mt-5"
+        customClass="w-auto mt-5 !text-sm"
         @click="openModalAddItinerary = true"
       />
     </div>

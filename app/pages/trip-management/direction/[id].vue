@@ -126,10 +126,10 @@ const openInGoogleMaps = () => {
             </div>
             <div class="w-full">
               <div class="border border-outline rounded-lg p-3 text-sm mb-3">
-                {{ from?.title }}
+                {{ from?.name }}
               </div>
               <div class="border border-outline rounded-lg p-3 text-sm">
-                {{ to?.title }}
+                {{ to?.name }}
               </div>
             </div>
           </div>
