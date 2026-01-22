@@ -9,6 +9,12 @@ export default {
     "./pages/**/*.{vue,js,ts}",
   ],
   theme: {
+    screens: {
+      sm: "320px",
+      md: "640px",
+      lg: "768px",
+      xl: "1024px",
+    },
     extend: {},
   },
   plugins: [],
