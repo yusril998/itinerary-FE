@@ -106,7 +106,7 @@ const openInGoogleMaps = () => {
   <section class="gap-7 relative">
     <div class="fixed inset-0 z-1 flex justify-start pointer-events-none">
       <div
-        class="relative bg-white w-full md:w-[400px] md:max-w-[90%] h-full py-4 px-4 md:px-7 border-l border-outline flex flex-col transform transition-transform duration-300 ease-in-out mt-[360px] pointer-events-auto ml-[var(--sidebar-width)] transition-[margin] duration-300 no-scrollbar overflow-y-auto z-0 pb-32"
+        class="relative bg-white w-full md:w-[400px] md:max-w-[90%] h-full py-4 px-4 md:px-7 border-l border-outline flex flex-col transform transition-transform duration-300 ease-in-out mt-[360px] md:mt-[86px] pointer-events-auto ml-[var(--sidebar-width)] transition-[margin] duration-300 no-scrollbar overflow-y-auto z-0 pb-32"
       >
         <div class="bg-white p-5 rounded-xl border border-outline h-fit">
           <h2 class="text-sm md:text-base font-semibold mb-4 flex gap-3">
