@@ -134,11 +134,12 @@
         <UiIcon :icon="Delete01Icon" size="20" />
         <h1 class="text-sm font-bold">Delete</h1>
       </div>
-      <div class="text-sm font-semibold">
-        <a :href="googleMapsUrl" target="_blank" class="flex gap-2" @click.stop>
-          <span>Direction</span>
-          <UiIcon :icon="MapsIcon" size="20" />
-        </a>
+      <div
+        class="text-sm font-semibold flex gap-1"
+        @click.stop.prevent="$emit('direction')"
+      >
+        <UiIcon :icon="MapsIcon" size="20" />
+        <span>Direction</span>
       </div>
     </div>
   </div>

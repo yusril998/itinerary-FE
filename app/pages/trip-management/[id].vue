@@ -30,7 +30,9 @@
         </button>
       </div>
 
-      <div class="w-full h-40 md:hidden block mt-3 mb-5">
+      <div
+        class="w-full h-40 md:hidden block mt-3 mb-5 rounded-[10px] overflow-hidden"
+      >
         <Map :locations="mapLocations" />
       </div>
 
@@ -39,28 +41,25 @@
           <h1 class="font-bold text-xl md:text-[28px] mb-3">
             {{ trip.trip_name }}
           </h1>
-          <div class="md:flex gap-6 text-sm md:text-base">
+          <div class="md:flex gap-6 text-sm md:text-base space-y-2">
             <span class="text-on-surface-variant flex gap-2 items-center">
               <UiIcon
                 :icon="Calendar01Icon"
-                size="24"
-                class="text-on-surface-variant"
+                class="text-on-surface-variant w-5 h-5 md:w-6 md:h-6"
               />
               {{ formatDateRange(trip.start_date, trip.end_date) }}
             </span>
             <span class="text-on-surface-variant flex gap-2 items-center">
               <UiIcon
                 :icon="LocationUser02Icon"
-                size="24"
-                class="text-on-surface-variant"
+                class="text-on-surface-variant w-5 h-5 md:w-6 md:h-6"
               />
               {{ trip.who }} {{ trip.who === "1" ? "Traveler" : "Travelers" }}
             </span>
             <span class="text-on-surface-variant flex gap-2 items-center">
               <UiIcon
                 :icon="Money02Icon"
-                size="24"
-                class="text-on-surface-variant"
+                class="text-on-surface-variant w-5 h-5 md:w-6 md:h-6"
               />
               Rp{{ formatNumber(trip.budget) }}
             </span>
@@ -88,7 +87,7 @@
     </div>
 
     <div
-      class="fixed top-[86px] right-0 transition-all duration-300 ease-in-out"
+      class="fixed top-[86px] right-0 transition-all duration-300 ease-in-out hidden md:inline"
       :class="isMapExpanded ? 'w-[100vw]' : 'w-[42vw]'"
     >
       <Map

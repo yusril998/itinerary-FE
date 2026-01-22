@@ -106,12 +106,12 @@ const openInGoogleMaps = () => {
   <section class="gap-7 relative">
     <div class="fixed inset-0 z-1 flex justify-start pointer-events-none">
       <div
-        class="relative bg-white w-[400px] max-w-[90%] h-full py-4 px-7 border-l border-outline flex flex-col transform transition-transform duration-300 ease-in-out mt-[86px] pointer-events-auto ml-[var(--sidebar-width)] transition-[margin] duration-300 no-scrollbar overflow-y-auto z-0 pb-32"
+        class="relative bg-white w-full md:w-[400px] md:max-w-[90%] h-full py-4 px-4 md:px-7 border-l border-outline flex flex-col transform transition-transform duration-300 ease-in-out mt-[360px] pointer-events-auto ml-[var(--sidebar-width)] transition-[margin] duration-300 no-scrollbar overflow-y-auto z-0 pb-32"
       >
         <div class="bg-white p-5 rounded-xl border border-outline h-fit">
-          <h2 class="text-base font-semibold mb-4 flex gap-3">
+          <h2 class="text-sm md:text-base font-semibold mb-4 flex gap-3">
             <UiIcon :icon="Route03FreeIcons" size="22" class="text-primary" />
-            Start & Destination
+            Start & Destinationdd
           </h2>
 
           <div class="flex gap-3 border-b border-outline pb-4">
@@ -125,10 +125,14 @@ const openInGoogleMaps = () => {
               <UiIcon :icon="Location01Icon" size="22" class="text-primary" />
             </div>
             <div class="w-full">
-              <div class="border border-outline rounded-lg p-3 text-sm mb-3">
+              <div
+                class="border border-outline rounded-lg p-3 text-xs md:text-sm mb-3"
+              >
                 {{ from?.name }}
               </div>
-              <div class="border border-outline rounded-lg p-3 text-sm">
+              <div
+                class="border border-outline rounded-lg p-3 text-xs md:text-sm"
+              >
                 {{ to?.name }}
               </div>
             </div>
@@ -136,10 +140,10 @@ const openInGoogleMaps = () => {
 
           <div
             v-if="ready && routeData.dataByMode[selectedMode]"
-            class="mt-5 space-y-3 text-sm"
+            class="mt-5 space-y-3 text-xs md:text-sm"
           >
             <p
-              class="capitalize text-base font-semibold flex gap-3 items-center"
+              class="capitalize text-sm md:text-base font-semibold flex gap-3 items-center"
             >
               <UiIcon
                 :icon="
@@ -187,7 +191,9 @@ const openInGoogleMaps = () => {
         </div>
 
         <div v-if="ready" class="mt-5">
-          <h3 class="font-semibold mb-3 text-lg">Route Overview</h3>
+          <h3 class="font-semibold mb-3 text-base md:text-lg">
+            Route Overview
+          </h3>
           <ol class="list-decimal list-inside space-y-3 text-sm">
             <li
               v-for="(step, i) in routeData.dataByMode[selectedMode].steps"
@@ -199,7 +205,7 @@ const openInGoogleMaps = () => {
                 size="24"
                 class="text-primary mt-1 flex-none"
               />
-              <div class="flex-grow text-base">
+              <div class="flex-grow text-sm md:text-base">
                 <span class="font-medium">{{ step.instruction }}</span>
 
                 <div class="flex w-full gap-2 items-center">
@@ -213,7 +219,7 @@ const openInGoogleMaps = () => {
           </ol>
 
           <button
-            class="w-full flex items-center justify-center gap-3 border border-neutral-on-surface rounded-full py-3 font-semibold transition text-sm cursor-pointer mt-5"
+            class="hidden w-full flex items-center justify-center gap-3 border border-neutral-on-surface rounded-full py-3 font-semibold transition text-sm cursor-pointer mt-5"
             @click="openInGoogleMaps"
           >
             <NuxtImg
