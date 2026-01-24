@@ -17,6 +17,31 @@ export const useFirebaseAuth = () => {
     return /Android|iPhone|iPad|iPod/i.test(ua);
   };
 
+  const mapUserResponse = (user) => {
+    return {
+      user_id: user.id,
+      firebase_uid: user.firebase_uid,
+      name: user.name,
+      email: user.email,
+      phone_number: user.phone_number,
+      is_verified: user.is_verified,
+      profile: {
+        id: user.data_profile?.id ?? null,
+        photo: user.data_profile?.photo ?? "",
+        banner: user.data_profile?.banner ?? "",
+        job_title: user.data_profile?.job_title ?? "",
+        birthday: user.data_profile?.birthday ?? null,
+        gender: user.data_profile?.gender ?? "",
+        address: user.data_profile?.address ?? "",
+        facebook: user.data_profile?.facebook ?? "",
+        instagram: user.data_profile?.instagram ?? "",
+        youtube: user.data_profile?.youtube ?? "",
+        tiktok: user.data_profile?.tiktok ?? "",
+        created_at: user.data_profile?.created_at ?? null,
+      },
+    };
+  };
+
   const loginWithGoogle = async () => {
     loadingFirebaseAuth.value = true;
     error.value = "";
@@ -48,7 +73,8 @@ export const useFirebaseAuth = () => {
         expires_at: res.access_token.expires_at,
       });
 
-      userStore.setUser(res.user);
+      const mappedUser = mapUserResponse(res.user);
+      userStore.setUser(mappedUser);
       router.push("/home");
     } catch (err) {
       console.error("Login Google failed:", err);
