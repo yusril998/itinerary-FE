@@ -17,7 +17,6 @@ useHead({
 
 const { itineraries, loading, pagination, getItineraries } = useItinerary();
 const route = useRoute();
-const router = useRouter();
 const openModalCreate = ref(false);
 const openModalGenerate = ref(false);
 const isGenerateDone = ref(false);
@@ -64,7 +63,7 @@ onMounted(async () => {
     {
       root: null,
       threshold: 0.1,
-    }
+    },
   );
 
   if (observerTarget.value) {
@@ -103,7 +102,7 @@ watch(
       openModalCreate.value = true;
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 </script>
 

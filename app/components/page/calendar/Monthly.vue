@@ -4,6 +4,7 @@ import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { tripColors } from "@/datas/tripColors";
 import { useCalendar } from "@/composables/useCalendar";
 import { onMounted, watch } from "vue";
+import { useRouter } from "vue-router";
 
 const { calendarItems, getCalendarWidgetData, loading } = useCalendar();
 
@@ -11,24 +12,12 @@ const currentMonth = ref(new Date());
 const selectedDate = ref(null);
 const showModal = ref(false);
 const modalDate = ref(null);
+const router = useRouter();
 
 const modalTrips = computed(() => {
   if (!modalDate.value) return [];
   return itineraryByDate.value[modalDate.value] || [];
 });
-
-const getMonthRange = (date) => {
-  const year = date.getFullYear();
-  const month = date.getMonth();
-
-  const firstDay = new Date(year, month, 1);
-  const lastDay = new Date(year, month + 1, 0);
-
-  return {
-    start: formatLocalDate(firstDay),
-    end: formatLocalDate(lastDay),
-  };
-};
 
 const fetchMonthlyCalendar = () => {
   const month = formatMonth(currentMonth.value);
@@ -45,11 +34,6 @@ onMounted(fetchMonthlyCalendar);
 watch(currentMonth, () => {
   fetchMonthlyCalendar();
 });
-
-const selectDate = (date) => {
-  const key = formatLocalDate(date);
-  selectedDate.value = selectedDate.value === key ? null : key;
-};
 
 const getTripsByDate = (date) => {
   return itineraryByDate.value[formatLocalDate(date)] || [];
@@ -71,11 +55,6 @@ const formatLocalDate = (date) => {
   const m = String(date.getMonth() + 1).padStart(2, "0");
   const d = String(date.getDate()).padStart(2, "0");
   return `${y}-${m}-${d}`;
-};
-
-const parseLocalDate = (dateStr) => {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return new Date(y, m - 1, d);
 };
 
 const itineraryByDate = computed(() => {
@@ -102,20 +81,6 @@ const formatMonth = (date) => {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
   return `${y}-${m}`;
-};
-
-const expandItineraryDates = (itinerary) => {
-  const dates = [];
-
-  let current = parseLocalDate(itinerary.start_date);
-  const end = parseLocalDate(itinerary.end_date);
-
-  while (current <= end) {
-    dates.push(formatLocalDate(current));
-    current.setDate(current.getDate() + 1);
-  }
-
-  return dates;
 };
 
 const monthDays = computed(() => {
@@ -147,13 +112,13 @@ const monthLabel = computed(() =>
       month: "long",
       year: "numeric",
     })
-    .replace(" ", ", ")
+    .replace(" ", ", "),
 );
 const goPrevMonth = () => {
   currentMonth.value = new Date(
     currentMonth.value.getFullYear(),
     currentMonth.value.getMonth() - 1,
-    1
+    1,
   );
 };
 
@@ -161,7 +126,7 @@ const goNextMonth = () => {
   currentMonth.value = new Date(
     currentMonth.value.getFullYear(),
     currentMonth.value.getMonth() + 1,
-    1
+    1,
   );
 };
 
@@ -183,6 +148,11 @@ const formattedModalTitle = computed(() => {
     year: "numeric",
   });
 });
+
+const redirectDetailPage = (uuid) => {
+  const parentUuid = uuid[0].uuid_parent;
+  router.push(`/trip-management/${parentUuid}`);
+};
 </script>
 
 <template>
@@ -279,7 +249,9 @@ const formattedModalTitle = computed(() => {
             <button
               v-if="(itineraryByDate[formatLocalDate(d.date)] || []).length > 3"
               class="text-xs px-3 py-2 rounded-lg truncate font-medium border border-outline w-full text-inverse-surface text-left cursor-pointer hidden md:inline relative z-10"
-              @click.stop="onSeeAllActivities(d.date)"
+              @click.stop="
+                redirectDetailPage(itineraryByDate[formatLocalDate(d.date)])
+              "
             >
               See all activities
             </button>
