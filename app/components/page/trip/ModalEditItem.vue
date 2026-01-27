@@ -32,15 +32,15 @@
         >
           <div class="flex items-center gap-5">
             <NuxtImg
-              :src="resolvedThumbnail"
+              :src="form.photo_url"
               alt="Thumbnail"
-              class="size-[62px] rounded-[12px] object-cover"
-              width="62"
-              height="62"
+              class="size-[72px] rounded-[12px] object-cover flex-none"
+              width="72"
+              height="72"
               loading="lazy"
             />
 
-            <div>
+            <div class="flex-grow">
               <div class="flex items-center gap-2 mb-1 md:mb-2">
                 <UiIcon
                   :icon="BedDoubleIcon"
@@ -72,7 +72,7 @@
               <div
                 class="text-inverse-surface font-medium text-xs md:text-base flex gap-2"
               >
-                <UiIcon :icon="Location01Icon" size="20" />
+                <UiIcon :icon="Location01Icon" size="20" class="flex-none" />
                 {{ form.address }}
               </div>
             </div>
@@ -169,7 +169,7 @@
 </template>
 
 <script setup>
-import { reactive, watch, ref, watchEffect } from "vue";
+import { reactive, watch } from "vue";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import {
   Location01Icon,
@@ -186,7 +186,6 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["close", "save", "open-add-itinerary"]);
-const resolvedThumbnail = ref("");
 const itineraryActiveTab = useState("itineraryActiveTab");
 
 const form = reactive({
@@ -198,6 +197,7 @@ const form = reactive({
   address: "",
   notes: "",
   date: "",
+  photo_url: "",
 });
 
 const errors = reactive({
@@ -216,6 +216,7 @@ watch(
       form.type = val.category || "";
       form.address = val.address || "";
       form.notes = val.notes || "";
+      form.photo_url = val.photo_url || "";
       form.date = itineraryActiveTab.value
         ? new Date(itineraryActiveTab.value)
         : "";
@@ -230,22 +231,8 @@ watch(
       }
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
-
-watchEffect(async () => {
-  if (!props.item?.name) return;
-  try {
-    const res = await $fetch(
-      `/api/unsplash?query=${encodeURIComponent(props.item.name)}`
-    );
-    if (res?.image) {
-      resolvedThumbnail.value = res.image;
-    }
-  } catch (e) {
-    console.error("Gagal memuat gambar Unsplash:", e);
-  }
-});
 
 const validate = () => {
   let isValid = true;

@@ -17,7 +17,7 @@
       :order="index"
       :distance-km="item.distance_km"
       :google-maps-url="item.google_maps_url"
-      :photo="item.photo"
+      :photo="item.photo_url"
       :vehicle="item.vehicle"
       :transportation_cost_estimate="item.transportation_cost_estimate"
       :isViewOnly="isViewOnly"
@@ -184,7 +184,7 @@ const handleSaveEdit = (updated) => {
   localStorage.setItem("tripResponse", JSON.stringify(trip));
 
   const index = props.items.findIndex(
-    (i) => i.uuid === selectedItem.value.uuid
+    (i) => i.uuid === selectedItem.value.uuid,
   );
   if (index !== -1) {
     props.items[index] = {
@@ -212,7 +212,7 @@ const handleAddItinerary = ({ recommendation, category }) => {
     cost_estimate: recommendation.cost_estimate || 0,
     distance_km: "0",
     google_maps_url: `https://www.google.com/maps?q=${encodeURIComponent(
-      recommendation.name + " " + recommendation.address
+      recommendation.name + " " + recommendation.address,
     )}`,
     lat: "0",
     lon: "0",
