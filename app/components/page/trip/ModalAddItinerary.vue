@@ -225,18 +225,11 @@ const handleSearchRecommendation = async () => {
 
     searchResults.value = res?.data ?? res ?? [];
 
+    // Backend V3 now returns 'photo_url'. We just map it to thumbnails.
     for (const item of searchResults.value) {
-      try {
-        const query = item.name || "travel";
-        const result = await $fetch(
-          `/api/unsplash?query=${encodeURIComponent(query)}`
-        );
-        thumbnails.value[item.uuid] =
-          result?.image ||
-          "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80";
-      } catch (e) {
-        console.warn("Gagal memuat gambar Unsplash:", e);
-      }
+      thumbnails.value[item.uuid] =
+        item.photo_url ||
+        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80";
     }
   } catch (e) {
     console.error(e);

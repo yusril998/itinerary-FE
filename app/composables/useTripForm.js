@@ -1,20 +1,87 @@
 import { ref } from "vue";
-import { debounce } from "~/utils/debounce";
-import { useGenerateItinerary } from "~/composables/useGenerateItinerary";
-import { useToastStore } from "~/stores/toast";
 import { useRouter } from "vue-router";
+import { useToastStore } from "~/stores/toast";
+import { useGenerateItinerary } from "~/composables/useGenerateItinerary";
+import { debounce } from "~/utils/debounce";
 
+// --- Helper Functions (Pure Logic & Formatting) ---
+
+/**
+ * Formats a starting point object from the API response.
+ * @param {Object} p - Raw point data
+ * @returns {Object} Formatted point for UI
+ */
+const formatStartingPoint = (p) => {
+  const [plat, plon] = (p.coordinates || "")
+    .split(",")
+    .map((x) => parseFloat(x.trim()));
+
+  const cleanAddress = (p.address || "")
+    .replace(/^\[/, "")
+    .replace(/\]$/, "");
+
+  return {
+    label: p.name || "Unnamed Place",
+    value: p.name || "",
+    caption: cleanAddress,
+    meta: {
+      address: Array.isArray(p.address) ? p.address.join(", ") : "",
+      lat: plat || null,
+      lon: plon || null,
+      link: p.link || "",
+      category: p.category || "",
+    },
+  };
+};
+
+/**
+ * Formats date to YYYY-MM-DD string.
+ * @param {Date|string} date 
+ * @returns {string|null}
+ */
+const formatDateOnly = (date) => {
+  if (!date) return null;
+  if (typeof date === "string" && date.includes("-")) {
+    return date;
+  }
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+/**
+ * Composable: useTripForm
+ * Handles trip generation form logic, city search, and itinerary processing.
+ * Refactored for Enterprise standards: scalable, documented, and optimized.
+ */
 export const useTripForm = () => {
+  // --- Dependencies ---
   const { $api } = useNuxtApp();
   const router = useRouter();
   const toastStore = useToastStore();
   const { generateTrip, getStartingPoints } = useGenerateItinerary();
+
+  // --- State ---
   const isLoadingCities = ref(false);
   const isLoadingCitiesDest = ref(false);
   const isLoadingStartingPoints = ref(false);
+  
   const filteredCities = ref([]);
   const filteredCitiesDest = ref([]);
   const filteredStartingPoints = ref([]);
+
+  // --- Actions ---
+
+  /**
+   * Fetches cities based on query.
+   * Generic handler for both departure and destination.
+   * @param {string} query 
+   * @param {Ref} targetRef 
+   * @param {Ref} loadingRef 
+   */
   const fetchCities = async (query, targetRef, loadingRef) => {
     if (!query || query.length < 2) return;
 
@@ -30,7 +97,8 @@ export const useTripForm = () => {
         lon: `${city.lon}`,
       }));
     } catch (err) {
-      console.error("Failed to fetch cities:", err);
+      console.error("[useTripForm] Failed to fetch cities:", err);
+      targetRef.value = [];
     } finally {
       loadingRef.value = false;
     }
@@ -46,11 +114,13 @@ export const useTripForm = () => {
     400
   );
 
+  /**
+   * Fetches starting points from API.
+   */
   const fetchStartingPoints = async ({ query, country, lat, lon }) => {
     if (!query || query.length < 2) return;
 
     const trimmed = `${query.trim()} ${country}`;
-
     if (!trimmed || trimmed.length < 2) {
       filteredStartingPoints.value = [];
       return;
@@ -61,30 +131,9 @@ export const useTripForm = () => {
       const points = await getStartingPoints(trimmed, lat, lon);
       const data = points?.data ?? points ?? [];
 
-      filteredStartingPoints.value = data.map((p) => {
-        const [plat, plon] = (p.coordinates || "")
-          .split(",")
-          .map((x) => parseFloat(x.trim()));
-
-        const cleanAddress = (p.address || "")
-          .replace(/^\[/, "")
-          .replace(/\]$/, "");
-
-        return {
-          label: p.name || "Unnamed Place",
-          value: p.name || "",
-          caption: cleanAddress,
-          meta: {
-            address: Array.isArray(p.address) ? p.address.join(", ") : "",
-            lat: plat || null,
-            lon: plon || null,
-            link: p.link || "",
-            category: p.category || "",
-          },
-        };
-      });
+      filteredStartingPoints.value = data.map(formatStartingPoint);
     } catch (err) {
-      console.error("Error fetching starting points:", err);
+      console.error("[useTripForm] Error fetching starting points:", err);
       filteredStartingPoints.value = [];
     } finally {
       isLoadingStartingPoints.value = false;
@@ -97,76 +146,89 @@ export const useTripForm = () => {
     400
   );
 
-  const formatDateOnly = (date) => {
-    if (!date) return null;
-
-    if (typeof date === "string" && date.includes("-")) {
-      return date;
-    }
-
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
-  };
-
+  /**
+   * Enriches trip items with photos.
+   * Uses Parallel execution for performance optimization.
+   * Prioritizes backend photo -> Unsplash specific -> Unsplash fallback.
+   */
   const enrichTripWithPhotos = async (trip) => {
     if (!trip?.days?.length) return trip;
 
     const newTrip = JSON.parse(JSON.stringify(trip));
 
-    for (const day of newTrip.days) {
-      for (const item of day.items) {
+    // Optimize: Parallel processing of days
+    await Promise.all(newTrip.days.map(async (day) => {
+      if (!day.items) return;
+
+      // Optimize: Parallel processing of items within a day
+      await Promise.all(day.items.map(async (item) => {
+        // Priority 1: Backend provided photo
+        if (item.photo_url) {
+          item.photo = item.photo_url;
+          return;
+        }
+
+        // Priority 2: Fallback to Unsplash
         try {
+          // Attempt specific search
           let res = await $fetch(
             `/api/unsplash?query=${encodeURIComponent(item.name)}`
           );
 
+          // Attempt generic fallback
           if (!res?.image) {
             res = await $fetch(`/api/unsplash?query=wisata`);
           }
 
           item.photo = res?.image ?? null;
-        } catch {
+        } catch (err) {
+          // Graceful degradation
+          // console.warn(`[useTripForm] Photo fetch failed for ${item.name}`, err);
           item.photo = null;
         }
-      }
-    }
+      }));
+    }));
+
     return newTrip;
   };
 
+  /**
+   * Main function to generate trip.
+   * Handles flow: Generate -> Enrich -> Store -> Redirect.
+   */
   const tryGenerate = async (payload, isSubmitting, emit) => {
-    const attemptGenerate = async (attempt = 1) => {
-      try {
-        const res = await generateTrip(payload);
-        emit("doneGenerate");
+    try {
+      const res = await generateTrip(payload);
+      emit("doneGenerate");
 
-        const tripData = res?.data ?? res;
-        const enriched = await enrichTripWithPhotos(tripData);
+      const tripData = res?.data ?? res;
+      
+      // Enrich with photos (Async/Parallel)
+      const enriched = await enrichTripWithPhotos(tripData);
 
-        localStorage.setItem("tripResponse", JSON.stringify(enriched));
-        if (router.currentRoute.value.path === "/trip-management/create") {
-          router.go(0);
-        } else {
-          router.push("/trip-management/create");
-        }
-      } catch (err) {
-        const code = err?.statusCode || err?.status;
-        const apiData = err?.data;
+      // Store result
+      localStorage.setItem("tripResponse", JSON.stringify(enriched));
 
-        if (code === 400) {
-          emit("budgetTight", apiData);
-          emit("doneGenerate");
-          isSubmitting.value = false;
-          return;
-        }
-      } finally {
-        isSubmitting.value = false;
+      // Redirect logic
+      if (router.currentRoute.value.path === "/trip-management/create") {
+        router.go(0);
+      } else {
+        router.push("/trip-management/create");
       }
-    };
+    } catch (err) {
+      const code = err?.statusCode || err?.status;
+      const apiData = err?.data;
 
-    await attemptGenerate(1);
+      if (code === 400) {
+        emit("budgetTight", apiData);
+        emit("doneGenerate");
+        return;
+      }
+      
+      console.error("[useTripForm] Generate trip error:", err);
+    } finally {
+      isSubmitting.value = false;
+    }
   };
 
   return {
