@@ -22,17 +22,11 @@
         >
           <div class="flex-none">
             <NuxtImg
-              :src="
-                index < activeStep
-                  ? '/icons/check.svg'
-                  : index === activeStep
-                    ? '/icons/loading-check.svg'
-                    : '/icons/uncheck.svg'
-              "
+              :src="getStepIcon(index)"
               alt="Check icon"
               class="w-10 md:w-12 h-10 md:h-12 mt-[2px]"
               :class="{
-                'animate-spin animate-pulse': index === activeStep,
+                'animate-spin animate-pulse': index === activeStep && index !== steps.length,
               }"
               width="48"
               height="48"
@@ -88,10 +82,14 @@ const props = defineProps({
 });
 const emit = defineEmits(["update:modelValue"]);
 
+// Constants for maintainability
+const STEP_INTERVAL_MS = 1000;
+const COMPLETION_DELAY_MS = 800;
+const WAIT_AT_STEP_INDEX = 2; // Waits at "Crafting your journey..."
+
 const isOpen = ref(props.modelValue);
 const activeStep = ref(0);
 let intervalId = null;
-const GENERATE_STEP = 2;
 
 const steps = [
   {
@@ -113,26 +111,37 @@ const steps = [
   { title: "Your itinerary is ready to go!", subtitle: "" },
 ];
 
+/**
+ * Helper to determine step icon state
+ */
+const getStepIcon = (index) => {
+  if (index < activeStep.value) return "/icons/check.svg";
+  if (index === activeStep.value) return "/icons/loading-check.svg";
+  return "/icons/uncheck.svg";
+};
+
 function startProgress() {
   activeStep.value = 0;
-  clearInterval(intervalId);
+  if (intervalId) clearInterval(intervalId);
 
   intervalId = setInterval(() => {
-    if (activeStep.value < GENERATE_STEP) {
+    // Stop at the "heavy lifting" step until API responds
+    if (activeStep.value < WAIT_AT_STEP_INDEX) {
       activeStep.value++;
     }
-  }, 1000);
+  }, STEP_INTERVAL_MS);
 }
 
 watch(
   () => props.isLoadingDone,
   (done) => {
     if (done) {
-      clearInterval(intervalId);
-      activeStep.value = GENERATE_STEP + 1;
+      if (intervalId) clearInterval(intervalId);
+      // Fast forward logic
+      activeStep.value = WAIT_AT_STEP_INDEX + 1;
       setTimeout(() => {
         activeStep.value = steps.length;
-      }, 800);
+      }, COMPLETION_DELAY_MS);
     }
   },
 );
@@ -147,6 +156,6 @@ watch(
 watch(isOpen, (val) => emit("update:modelValue", val));
 
 onBeforeUnmount(() => {
-  clearInterval(intervalId);
+  if (intervalId) clearInterval(intervalId);
 });
 </script>

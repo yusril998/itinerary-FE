@@ -226,22 +226,26 @@ watch(
     if (!val) return;
     loading.value = true;
     try {
-      const { data: result, error } = await useFetch(`/api/location`, {
-        query: { name: val },
-        key: "get-location",
-      });
-      if (!error.value) {
-        data.value = result.value;
+      const payload = {
+        name: props.name,
+        location: props.item?.address,
+      };
 
-        const payload = {
-          name: props.name,
-          location: props.item?.address,
-        };
-        detailData.value = await getDetailItinerary(payload);
+      const detailPromise = getDetailItinerary(payload);
+      const weatherPromise =
+        props.lat && props.lon
+          ? fetchWeather(props.lat, props.lon)
+          : Promise.resolve();
 
-        if (props.lat && props.lon) await fetchWeather(props.lat, props.lon);
-      } else {
-        console.error("Fetch error:", error.value);
+      const [detailRes] = await Promise.all([detailPromise, weatherPromise]);
+
+      detailData.value = detailRes;
+      data.value = {
+        images: detailRes.photo_urls || [],
+      };
+
+      if ((!props.lat || !props.lon) && detailRes.lat && detailRes.lon) {
+        await fetchWeather(detailRes.lat, detailRes.lon);
       }
     } catch (e) {
       console.error("Exception:", e);
