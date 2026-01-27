@@ -329,20 +329,22 @@ const handleAddItinerary = ({ recommendation, category }) => {
 
   const newItem = {
     address: recommendation.address,
-    address_detail: recommendation.address,
+    address_detail: recommendation.address_detail || recommendation.address,
     category,
     cost_estimate: recommendation.cost_estimate || 0,
-    distance_km: "0",
-    google_maps_url: `https://www.google.com/maps?q=${encodeURIComponent(
-      recommendation.name + " " + recommendation.address,
-    )}`,
-    lat: "0",
-    lon: "0",
+    distance_km: recommendation.distance_km || "0",
+    google_maps_url:
+      recommendation.google_maps_url ||
+      `https://www.google.com/maps?q=${encodeURIComponent(
+        recommendation.name + " " + recommendation.address,
+      )}`,
+    lat: recommendation.lat || "0",
+    lon: recommendation.lon || "0",
     name: recommendation.name,
-    notes: "-",
+    notes: recommendation.notes || "-",
     photo: "",
-    time: "",
-    title: recommendation.name,
+    time: recommendation.time || "",
+    title: recommendation.name || recommendation.title,
     uuid: crypto.randomUUID(),
   };
 
