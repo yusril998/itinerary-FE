@@ -221,7 +221,7 @@ const mapLocations = computed(() => {
         lon: Number(item.lon),
         address: item.address,
         category: item.category,
-      }))
+      })),
   );
 });
 
@@ -232,7 +232,7 @@ watch(
       localStorage.setItem("tripResponse", JSON.stringify(newTrip));
     }
   },
-  { deep: true }
+  { deep: true },
 );
 
 watch(active, (newIndex) => {
@@ -334,7 +334,7 @@ const handleAddItinerary = ({ recommendation, category }) => {
     cost_estimate: recommendation.cost_estimate || 0,
     distance_km: "0",
     google_maps_url: `https://www.google.com/maps?q=${encodeURIComponent(
-      recommendation.name + " " + recommendation.address
+      recommendation.name + " " + recommendation.address,
     )}`,
     lat: "0",
     lon: "0",
@@ -378,7 +378,7 @@ const formatDateRange = (start, end) => {
   const options = { day: "2-digit", month: "long" };
   return `${startDate.toLocaleDateString(
     "en-GB",
-    options
+    options,
   )} - ${endDate.toLocaleDateString("en-GB", options)}`;
 };
 
