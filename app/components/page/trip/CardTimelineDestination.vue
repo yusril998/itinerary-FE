@@ -16,14 +16,8 @@
     @click="$emit('click')"
   >
     <div class="flex items-start md:items-center gap-5">
-      <div
-        v-if="isLoadingImage"
-        class="animate-pulse w-full h-full bg-gray-300"
-      ></div>
-
       <NuxtImg
-        v-else
-        :src="photo ? photo : resolvedThumbnail"
+        :src="photo"
         alt="Thumbnail"
         class="size-[81px] md:size-[103px] rounded-[20px] object-cover"
         width="103"
@@ -191,7 +185,7 @@ import {
   Car01Icon,
 } from "@hugeicons/core-free-icons";
 import DropdownFlowbite from "../../ui/DropdownFlowbite.vue";
-import { ref, watchEffect } from "vue";
+import { ref } from "vue";
 import { formatNumber } from "@/utils/format";
 
 const props = defineProps({
@@ -212,33 +206,5 @@ const props = defineProps({
   isLastItem: { type: Boolean, default: false },
 });
 
-const resolvedThumbnail = ref("");
-const isLoadingImage = ref(true);
 const emit = defineEmits(["click", "edit", "delete", "direction"]);
-
-watchEffect(async () => {
-  if (props.photo && props.photo !== "") {
-    isLoadingImage.value = false;
-    resolvedThumbnail.value = props.photo;
-    return;
-  }
-
-  try {
-    isLoadingImage.value = true;
-
-    let query = props.name || "wisata";
-    let res = await $fetch(`/api/unsplash?query=${encodeURIComponent(query)}`);
-
-    if (!res?.image) {
-      res = await $fetch(`/api/unsplash?query=wisata`);
-    }
-
-    resolvedThumbnail.value = res?.image || "";
-  } catch (e) {
-    console.error("Gagal memuat gambar Unsplash:", e);
-    resolvedThumbnail.value = "";
-  } finally {
-    isLoadingImage.value = false;
-  }
-});
 </script>

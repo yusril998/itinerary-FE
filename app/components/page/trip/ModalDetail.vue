@@ -46,7 +46,7 @@
             </div> -->
           </div>
 
-          <GalleryLayout :images="data.images" />
+          <GalleryLayout :images="detailData.photo_urls" />
 
           <h2
             class="text-xl md:text-2xl font-semibold mb-2 md:mb-4 mt-5 md:mt-8"
@@ -171,8 +171,6 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import { ref, watch } from "vue";
 import { useFetch } from "#app";
 import {
-  Share01Icon,
-  CheckmarkCircle01Icon,
   StarIcon,
   BedDoubleIcon,
   Globe02Icon,
@@ -253,21 +251,23 @@ watch(
       loading.value = false;
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 watch(
   () => [props.lat, props.lon],
   async ([lat, lon]) => {
     if (lat && lon) await fetchWeather(lat, lon);
-  }
+  },
 );
 </script>
 
 <style scoped>
 .drawer-slide-enter-active,
 .drawer-slide-leave-active {
-  transition: transform 0.4s ease-in-out, opacity 0.3s ease-in-out;
+  transition:
+    transform 0.4s ease-in-out,
+    opacity 0.3s ease-in-out;
 }
 
 .drawer-slide-enter-from {
