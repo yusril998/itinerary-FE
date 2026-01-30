@@ -101,7 +101,11 @@
                 <UiIcon :icon="Globe02Icon" size="20" class="mt-[1px] w-5" />
                 <div>
                   <div class="mb-1">Website</div>
-                  <div class="font-light">{{ detailData.website }}</div>
+                  <div class="font-light">
+                    <a :href="detailData.website" target="_blank">{{
+                      detailData.website
+                    }}</a>
+                  </div>
                 </div>
               </div>
               <div class="flex gap-2" v-if="item.category === 'Hotel'">
@@ -128,7 +132,15 @@
             </div>
           </div>
 
-          <div v-if="activeTab === 1" class="py-5">
+          <div v-else-if="activeTab === 1" class="py-5">
+            <PageTripReviewsSection
+              :main-review="detailData.review_summary"
+              :rating="detailData.rating"
+              :google-maps-url="detailData.google_maps_url"
+            />
+          </div>
+
+          <div v-else-if="activeTab === 2" class="py-5">
             <PageTripWeatherSection
               :weather="weather"
               :weather-loading="weatherLoading"
@@ -199,7 +211,11 @@ const data = ref(null);
 const detailData = ref(null);
 const loading = ref(false);
 const activeTab = ref(0);
-const tabs = ref([{ label: "Overview" }, { label: "Weather" }]);
+const tabs = ref([
+  { label: "Overview" },
+  { label: "Reviews" },
+  { label: "Weather" },
+]);
 
 const {
   weather,
