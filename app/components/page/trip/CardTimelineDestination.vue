@@ -143,27 +143,11 @@
     >
       {{ distanceKm }} KM
     </div>
-    <div class="flex items-center gap-2" v-if="vehicle !== '-'">
-      <UiIcon
-        :icon="Car01Icon"
-        size="20"
-        v-if="vehicle === 'mobil' || vehicle === 'car'"
-      />
-      <UiIcon
-        :icon="Motorbike01Icon"
-        size="20"
-        v-if="vehicle === 'motor' || vehicle === 'motorbike'"
-      />
-      <div class="text-base font-medium capitalize">{{ vehicle }}</div>
-    </div>
-    <span v-if="transportation_cost_estimate !== '0'">-</span>
-    <div
-      class="flex items-center gap-2"
-      v-if="transportation_cost_estimate !== '0'"
-    >
+    
+    <div class="flex items-center gap-2">
       <UiIcon :icon="Money02Icon" size="20" />
       <div class="text-base font-medium capitalize">
-        {{ formatNumber(transportation_cost_estimate) }}
+        {{ formatNumber((props.accumulatedCost || 0)) }}
       </div>
     </div>
   </div>
@@ -202,6 +186,7 @@ const props = defineProps({
   photo: { type: String, default: "" },
   vehicle: { type: String, default: "" },
   transportation_cost_estimate: { type: Number, default: "" },
+  accumulatedCost: { type: Number, default: 0 },
   isViewOnly: { type: Boolean, default: false },
   isLastItem: { type: Boolean, default: false },
 });

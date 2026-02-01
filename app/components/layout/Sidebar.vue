@@ -96,7 +96,7 @@
           :icon-position="'left'"
           text="Create Itinerary"
           customClass="w-full mt-3"
-          @click="$router.push(`/trip-management?action=create`)"
+          @click="$router.push('/')"
         />
       </div>
 
@@ -116,13 +116,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from "vue";
+import { ref, onMounted, onBeforeUnmount, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
   Home12Icon,
-  Calendar03Icon,
-  // TrafficLightIcon,
-  ShoppingBag01Icon,
   AiBrain02Icon,
   SparklesIcon,
   ArrowLeft01Icon,
@@ -135,16 +132,13 @@ const route = useRoute();
 const router = useRouter();
 
 const listMenu = ref([
-  { name: "Home", url: "/home", icon: Home12Icon },
-  { name: "Trip Management", url: "/trip-management", icon: ShoppingBag01Icon },
-  { name: "Calendar", url: "/calendar", icon: Calendar03Icon },
-  // { name: "World Traffic", url: "/world-traffic", icon: TrafficLightIcon },
+  { name: "Home", url: "/", icon: Home12Icon },
 ]);
 
 const isActive = (url) => {
-  const cur = route.path.replace(/\/+$/, "") || "/";
-  const base = url.replace(/\/+$/, "") || "/";
-  return cur === base || cur.startsWith(base + "/");
+  if (url === "/" && route.path === "/") return true;
+  if (url !== "/" && route.path.startsWith(url)) return true;
+  return false;
 };
 
 const sidebarRef = ref(null);

@@ -1,6 +1,6 @@
 <template>
   <div
-    @click="$router.push(`/trip-management/${id}`)"
+    @click="$router.push(`/trip-management/create`)"
     class="relative overflow-hidden rounded-2xl w-full aspect-[4/2] md:aspect-[3/2] group cursor-pointer"
   >
     <div

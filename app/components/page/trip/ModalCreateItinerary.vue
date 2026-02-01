@@ -149,6 +149,10 @@ const {
   tryGenerate,
 } = useTripForm();
 
+const handleSearchStartingPoints = ({ query, country, lat, lon }) => {
+  filterStartingPoints({ query: query || "", country, lat, lon });
+};
+
 const errors = ref({
   tripName: "",
   who: "",
@@ -215,10 +219,6 @@ watch(tripDuration, (newDuration) => {
 
 const handleCloseWarning = () => {
   showDurationWarning.value = false;
-};
-
-const handleSearchStartingPoints = ({ query, country, lat, lon }) => {
-  filterStartingPoints({ query, country, lat, lon });
 };
 
 const handleCloseAttempt = () => {

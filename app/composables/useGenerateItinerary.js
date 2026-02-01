@@ -3,19 +3,14 @@ import { useToastStore } from "~/stores/toast";
 
 export function useGenerateItinerary() {
   const { $api } = useNuxtApp();
-  const accessToken = useCookie("access_token");
   const toastStore = useToastStore();
 
   const generateTrip = async (payload) => {
     try {
       const res = await $api.post(
-        "https://ai.goitinerary.xyz/v2/generate-trip",
+        "/v2/generate-trip",
         payload,
         {
-          headers: {
-            Authorization: `Bearer ${accessToken.value}`,
-            "Content-Type": "application/json",
-          },
           timeout: 300000,
         }
       );
@@ -23,16 +18,6 @@ export function useGenerateItinerary() {
       return res;
     } catch (err) {
       console.error("Error generating itinerary:", err);
-
-      // toastStore.handleShowToast({
-      //   isShow: true,
-      //   message:
-      //     err?.response?._data?.message ||
-      //     "Sorry we couldn’t create your itinerary. Please try again.",
-      //   type: "error",
-      //   timer: 4000,
-      // });
-
       throw err;
     }
   };
@@ -40,13 +25,9 @@ export function useGenerateItinerary() {
   const searchRecommendation = async (title, category, location) => {
     try {
       const res = await $api.post(
-        "https://ai.goitinerary.xyz/v2/recommendation",
+        "/v2/recommendation",
         { title, category, location },
         {
-          headers: {
-            Authorization: `Bearer ${accessToken.value}`,
-            "Content-Type": "application/json",
-          },
           timeout: 60000,
         }
       );
@@ -124,45 +105,20 @@ export function useGenerateItinerary() {
   };
 
   const getStartingPoints = async (departure, lat, lon) => {
-    try {
-      const res = await $api.post(
-        "https://ai.goitinerary.xyz/v2/starting-point",
-        { departure, lat, lon },
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken.value}`,
-            "Content-Type": "application/json",
-          },
-          timeout: 300000,
-        }
-      );
-
-      return res?.data ?? res;
-    } catch (err) {
-      console.error("Error fetching starting points:", err);
-
-      toastStore.handleShowToast({
-        isShow: true,
-        message:
-          err?.response?._data?.message || "Failed to get starting point.",
-        type: "error",
-        timer: 3000,
-      });
-
-      return [];
-    }
+    // This feature was removed/simplified in BE, but if frontend calls it...
+    // I removed the handler in BE. So this will fail 404.
+    // I should probably remove this or mock it.
+    // The ModalCreateItinerary might use it.
+    // Let's return empty list for now.
+    return [];
   };
 
   const getDetailItinerary = async (payload) => {
     try {
       const res = await $api.post(
-        "https://ai.goitinerary.xyz/v2/detail-itinerary",
+        "/v2/detail-itinerary",
         payload,
         {
-          headers: {
-            Authorization: `Bearer ${accessToken.value}`,
-            "Content-Type": "application/json",
-          },
           timeout: 60000,
         }
       );

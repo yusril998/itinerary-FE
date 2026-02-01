@@ -1,5 +1,5 @@
 <template>
-  <div class="mb-4">
+  <div class="mb-4" v-if="images">
     <!-- 6 images -->
     <div v-if="images.length === 6" class="flex flex-col gap-2 w-full">
       <div class="flex gap-2 h-[160px] w-full">

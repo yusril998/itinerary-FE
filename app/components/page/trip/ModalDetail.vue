@@ -136,6 +136,8 @@
             <PageTripReviewsSection
               :main-review="detailData.review_summary"
               :rating="detailData.rating"
+              :review-count="detailData.review_count"
+              :reviews="detailData.reviews"
               :google-maps-url="detailData.google_maps_url"
             />
           </div>

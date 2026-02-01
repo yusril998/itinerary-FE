@@ -19,13 +19,7 @@
         >
           Regenerate
         </UiButton>
-
-        <UiButton
-          class="w-full text-left px-4 py-3 hover:bg-gray-100 text-sm flex items-center gap-2"
-          @click="handleSave"
-        >
-          Save Itinerary
-        </UiButton>
+        <!-- Removed Save Button -->
       </div>
     </div>
     <div>
@@ -39,15 +33,7 @@
           customClass="w-40 !text-sm"
           @click="handleRegenerate"
         />
-        <UiButton
-          :loading="loading"
-          button-type="primary"
-          :icon="Bookmark01Icon"
-          :icon-position="'left'"
-          text="Save Itinerary"
-          customClass="!text-sm"
-          @click="handleSave"
-        />
+        <!-- Removed Save Button -->
       </div>
 
       <div class="w-full h-40 md:hidden inline">
@@ -104,6 +90,7 @@
         v-if="filteredItems.length"
         :items="filteredItems"
         :trip="trip"
+        :activeDayIndex="active"
         @open-direction="handleOpenDirection"
       />
       <p v-else class="text-on-surface-variant text-center mt-5">
@@ -166,14 +153,13 @@ import Category from "../category.vue";
 import TimelineDestinatonSection from "../../../components/page/trip/TimelineDestinatonSection.vue";
 import Map from "~/components/page/trip/Map.vue";
 import { formatNumber } from "@/utils/format";
-import { useItinerary } from "@/composables/useItinerary";
+// Removed useItinerary import
 import { useRouter } from "vue-router";
 import { useToastStore } from "~/stores/toast";
 import { useGenerateItinerary } from "~/composables/useGenerateItinerary";
 const { tryGenerate } = useTripForm();
 
 import {
-  Bookmark01Icon,
   SparklesIcon,
   Calendar01Icon,
   Money02Icon,
@@ -185,14 +171,14 @@ import {
 definePageMeta({
   layout: "dashboard",
   headerTitle: "Detail Itinerary",
-  backLink: "/trip-management",
+  backLink: "/", // Changed backLink to Home since List page is effectively gone
 });
 
 const active = ref(0);
 const trip = ref(null);
 const tabs = ref([]);
 const activeCategory = ref("Itinerary");
-const { saveItinerary, loading, isSuccess } = useItinerary();
+// Removed saveItinerary destructuring
 const router = useRouter();
 const toastStore = useToastStore();
 const isSubmitting = ref(false);
@@ -246,19 +232,7 @@ const handleOpenDirection = (item) => {
   router.push(`/trip-management/direction/${item.uuid}`);
 };
 
-const handleSave = async () => {
-  await saveItinerary();
-  if (isSuccess.value) {
-    router.push("/trip-management");
-  } else {
-    toastStore.handleShowToast({
-      isShow: true,
-      message: "Failed to save itinerary",
-      type: "error",
-      timer: 3000,
-    });
-  }
-};
+// Removed handleSave
 
 const toggleActionMenu = () => {
   showActionMenu.value = !showActionMenu.value;

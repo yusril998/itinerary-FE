@@ -31,21 +31,7 @@
       />
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <button
-          class="cursor-pointer hidden sm:inline-flex items-center gap-2 px-5 h-[48px] rounded-full border text-s-bold font-semibold border-white/30 hover:bg-white/10"
-          @click="showComingSoon = true"
-        >
-          <UiIcon :icon="SmartPhone02Icon" size="20" />
-          <span class="hidden md:inline">Get app</span>
-          <span class="md:hidden">App</span>
-        </button>
-
-        <button
-          @click="$router.push('/profile')"
-          class="inline-flex items-center gap-2 px-5 h-[48px] rounded-full font-semibold bg-white text-gray-900 hover:opacity-90 cursor-pointer"
-        >
-          Start Journey
-        </button>
+        <!-- Removed "Get App" and "Start Journey" link to profile -->
       </div>
     </div>
 
@@ -68,7 +54,7 @@
 
         <div class="mt-6 sm:mt-8 flex justify-center">
           <button
-            @click="$router.push('/trip-management')"
+            @click="$emit('start-planning')"
             class="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-medium shadow-lg hover:-translate-y-0.5 transition"
           >
             <UiIcon :icon="SparklesIcon" />
@@ -77,17 +63,13 @@
         </div>
       </div>
     </div>
-    <ClientOnly>
-      <PageComingSoon v-model="showComingSoon" />
-    </ClientOnly>
   </section>
 </template>
 
 <script setup>
-import { ref } from "vue";
-import { SparklesIcon, SmartPhone02Icon } from "@hugeicons/core-free-icons";
+import { SparklesIcon } from "@hugeicons/core-free-icons";
 
-const showComingSoon = ref(false);
+defineEmits(["start-planning"]);
 </script>
 
 <style scoped>

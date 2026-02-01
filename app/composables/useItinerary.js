@@ -1,16 +1,15 @@
 import { ref } from "vue";
 
 export const useItinerary = () => {
-  const { $api } = useNuxtApp();
-
   const loading = ref(false);
   const isSuccess = ref(false);
   const isError = ref(false);
   const errorMessage = ref("");
   const itineraries = ref([]);
   const itinerary = ref(null);
-  const pagination = ref({});
+  const pagination = ref({ page: 1, total_pages: 1 });
 
+  // Load from LocalStorage
   const getItineraries = async (page = 1, limit = 8, append = false) => {
     loading.value = true;
     isSuccess.value = false;
@@ -18,22 +17,38 @@ export const useItinerary = () => {
     errorMessage.value = "";
 
     try {
-      const res = await $api.get(`/itineraries?page=${page}&limit=${limit}`);
+      // Simulate API delay
+      await new Promise((resolve) => setTimeout(resolve, 500));
 
-      const newData = res?.data || [];
-      const newPagination = res?.pagination || {};
+      const storedTrip = localStorage.getItem("tripResponse");
+      const data = [];
+      if (storedTrip) {
+        try {
+          const parsed = JSON.parse(storedTrip);
+          // Ensure it has a uuid for keying
+          if (!parsed.uuid) parsed.uuid = "local-trip";
+          
+          // Map to match CardItinerary props if needed
+          // Card expects: trip_name, total_days, who, budget, uuid
+          // The stored trip usually has these fields from backend response
+          
+          // Calculate total days if missing
+          if (!parsed.total_days && parsed.days) {
+             parsed.total_days = parsed.days.length;
+          }
 
-      itineraries.value = append ? [...itineraries.value, ...newData] : newData;
+          data.push(parsed);
+        } catch (e) {
+          console.error("Error parsing stored trip", e);
+        }
+      }
 
-      pagination.value = newPagination;
+      itineraries.value = data;
       isSuccess.value = true;
     } catch (e) {
       console.error("Fetch itineraries error:", e);
       isError.value = true;
-      errorMessage.value =
-        e?.response?.data?.message ||
-        e?.message ||
-        "Terjadi kesalahan saat mengambil daftar itinerary.";
+      errorMessage.value = "Failed to load local itinerary.";
     } finally {
       loading.value = false;
     }
@@ -46,17 +61,17 @@ export const useItinerary = () => {
     itinerary.value = null;
 
     try {
-      const res = await $api.get(`/itineraries/${id}`);
-      itinerary.value = res || null;
-      isSuccess.value = true;
-      return res || null;
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      const storedTrip = localStorage.getItem("tripResponse");
+      if (storedTrip) {
+        const parsed = JSON.parse(storedTrip);
+        itinerary.value = parsed;
+        isSuccess.value = true;
+        return parsed;
+      }
+      return null;
     } catch (e) {
-      console.error("Fetch itinerary detail error:", e);
       isError.value = true;
-      errorMessage.value =
-        e?.response?.data?.message ||
-        e?.message ||
-        "Terjadi kesalahan saat mengambil detail itinerary.";
       return null;
     } finally {
       loading.value = false;
@@ -64,94 +79,41 @@ export const useItinerary = () => {
   };
 
   const saveItinerary = async () => {
-    isSuccess.value = false;
-    isError.value = false;
-    errorMessage.value = "";
-
-    const storedTrip = localStorage.getItem("tripResponse");
-    if (!storedTrip) {
-      isError.value = true;
-      errorMessage.value = "No trip data found in localStorage.";
-      return;
-    }
-
-    const trip = JSON.parse(storedTrip);
-
-    const payload = {
-      trip_name: trip.trip_name,
-      who: trip.who || 1,
-      budget: trip.suggest_budget,
-      departure: trip.departure,
-      destination: trip.destination,
-      start_date: trip.start_date,
-      end_date: trip.end_date,
-      starting_point: trip.starting_point,
-      eat_in_a_day: trip.eat_in_a_day,
-      destination_in_a_day: trip.destination_in_a_day,
-      travel_vibe: trip.travel_vibe,
-      days: trip.days,
-    };
-
+    // In this "No DB" version, saving is just ensuring it's in LocalStorage (which it is).
+    // We can simulate a success.
     loading.value = true;
-    try {
-      await $api.post("/itineraries", payload);
-      isSuccess.value = true;
-    } catch (e) {
-      console.error("Save itinerary error:", e);
-      isError.value = true;
-      errorMessage.value =
-        e?.response?.data?.message ||
-        e?.message ||
-        "Terjadi kesalahan saat menyimpan itinerary.";
-    } finally {
-      loading.value = false;
-    }
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    isSuccess.value = true;
+    loading.value = false;
   };
 
   const updateItinerary = async (id, payload) => {
-    loading.value = true;
-    isError.value = false;
-    isSuccess.value = false;
-    errorMessage.value = "";
-
+    // Update LocalStorage
     try {
-      await $api.put(`/itineraries/${id}`, payload);
-      isSuccess.value = true;
-    } catch (e) {
-      console.error("Update itinerary error:", e);
-      isError.value = true;
-      errorMessage.value =
-        e?.response?.data?.meta?.message ||
-        e?.response?.data?.message ||
-        e?.message ||
-        "Terjadi kesalahan saat memperbarui itinerary.";
-    } finally {
-      loading.value = false;
+        const storedTrip = localStorage.getItem("tripResponse");
+        if (storedTrip) {
+            const parsed = JSON.parse(storedTrip);
+            const updated = { ...parsed, ...payload };
+            localStorage.setItem("tripResponse", JSON.stringify(updated));
+            isSuccess.value = true;
+        }
+    } catch(e) {
+        isError.value = true;
     }
-
     return { isError, errorMessage };
   };
 
   const deleteItinerary = async (id) => {
     loading.value = true;
-    isError.value = false;
-    errorMessage.value = "";
-
     try {
-      await $api.delete(`/itineraries/${id}`);
-      isSuccess.value = true;
-    } catch (e) {
-      console.error("Delete itinerary error:", e);
-      isError.value = true;
-      errorMessage.value =
-        e?.response?.data?.meta?.message ||
-        e?.response?.data?.message ||
-        e?.message ||
-        "Terjadi kesalahan saat menghapus itinerary.";
+        localStorage.removeItem("tripResponse");
+        itineraries.value = [];
+        isSuccess.value = true;
+    } catch(e) {
+        isError.value = true;
     } finally {
-      loading.value = false;
+        loading.value = false;
     }
-
     return { isError, errorMessage };
   };
 

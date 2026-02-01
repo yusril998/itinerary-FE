@@ -39,6 +39,7 @@
       :error="errors.startingPoint"
       :disabled="isStartingPointDisabled"
       @search="handleSearchStartingPoint"
+      @open="() => handleSearchStartingPoint('')"
     />
 
     <div class="text-xxs md:text-xs text-on-surface-variant mt-1 flex gap-1">
@@ -54,7 +55,7 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
+import { computed, watch } from "vue";
 import { InformationCircleIcon } from "@hugeicons/core-free-icons";
 
 const props = defineProps({
@@ -85,13 +86,26 @@ const emit = defineEmits([
 ]);
 
 const handleSearchStartingPoint = (query) => {
-  const dest = localDestination.value || { value: "", lat: null, lon: null };
+  const dest = localDestination.value;
+  let destName = "";
+  let lat = null;
+  let lon = null;
+
+  if (dest) {
+    if (typeof dest === "string") {
+      destName = dest;
+    } else {
+      destName = dest.value || dest.label || "";
+      lat = dest.lat;
+      lon = dest.lon;
+    }
+  }
 
   emit("search-starting-point", {
-    query,
-    country: dest.value,
-    lat: dest.lat,
-    lon: dest.lon,
+    query: query || "",
+    country: destName,
+    lat: lat,
+    lon: lon,
   });
 };
 

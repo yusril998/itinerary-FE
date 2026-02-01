@@ -2,21 +2,10 @@ export default defineNuxtPlugin(() => {
   const api = $fetch.create({
     baseURL: import.meta.env.VITE_API_URL,
     headers: { "Content-Type": "application/json" },
-    timeout: 15_000,
+    timeout: 60_000, // Increased timeout for AI generation
 
     onRequest({ options }) {
-      try {
-        const accessToken = useCookie("access_token").value;
-
-        if (accessToken) {
-          options.headers = {
-            ...options.headers,
-            Authorization: `Bearer ${accessToken}`,
-          };
-        }
-      } catch (err) {
-        console.warn("Error reading access token:", err);
-      }
+      // No Auth headers needed
     },
 
     onResponse({ response }) {
@@ -30,18 +19,7 @@ export default defineNuxtPlugin(() => {
     },
 
     onResponseError({ request, response }) {
-      if (response?.status === 401 && request?.includes("/auth/me")) {
-        return;
-      }
-
-      if (response?.status === 401) {
-        const token = useCookie("access_token");
-        token.value = null;
-
-        if (process.client) {
-          navigateTo("/auth");
-        }
-      }
+       console.error("API Error:", response);
     },
   });
 

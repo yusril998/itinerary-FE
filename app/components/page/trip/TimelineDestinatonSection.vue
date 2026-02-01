@@ -20,6 +20,7 @@
       :photo="item.photo_url"
       :vehicle="item.vehicle"
       :transportation_cost_estimate="item.transportation_cost_estimate"
+      :accumulatedCost="calculateAccumulatedCost(index)"
       :isViewOnly="isViewOnly"
       :isLastItem="items.length === index + 1"
       @click="openDetail(item)"
@@ -92,7 +93,45 @@ const props = defineProps({
     type: Boolean,
     required: false,
   },
+  activeDayIndex: {
+    type: Number,
+    default: 0,
+  },
 });
+
+const calculateAccumulatedCost = (currentIndex) => {
+  let total = 0;
+
+  // 1. Sum costs from previous days
+  if (props.activeDayIndex > 0 && props.trip?.days) {
+    for (let d = 0; d < props.activeDayIndex; d++) {
+      const dayItems = props.trip.days[d].items || [];
+      dayItems.forEach((item) => {
+        total += Number(item.cost_estimate || 0);
+        total += Number(item.transportation_cost_estimate || 0);
+      });
+    }
+  }
+
+  // 2. Sum costs from current day up to the current item
+  const currentItem = props.items[currentIndex];
+  if (!currentItem) return total;
+
+  // Get the full list of items for the active day (to handle filtered views)
+  const currentDayItems = props.trip.days?.[props.activeDayIndex]?.items || [];
+
+  for (const item of currentDayItems) {
+    total += Number(item.cost_estimate || 0);
+    total += Number(item.transportation_cost_estimate || 0);
+
+    // Stop once we reach the current item
+    if (item.uuid === currentItem.uuid) {
+      break;
+    }
+  }
+
+  return total;
+};
 
 const toastStore = useToastStore();
 const selectedPlace = ref(null);

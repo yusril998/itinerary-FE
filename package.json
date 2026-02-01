@@ -1,5 +1,5 @@
 {
-  "name": "nuxt-app",
+  "name": "FE-ITINERARY-VUE-TA",
   "type": "module",
   "private": true,
   "scripts": {
@@ -7,7 +7,8 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "preinstall": "node preinstall.js"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "^1.1.0",
@@ -20,7 +21,6 @@
     "@vueuse/core": "^14.1.0",
     "aos": "^2.3.4",
     "embla-carousel": "^8.6.0",
-    "firebase": "^12.3.0",
     "flowbite": "^3.1.2",
     "leaflet": "^1.9.4",
     "leaflet-routing-machine": "^3.2.12",
